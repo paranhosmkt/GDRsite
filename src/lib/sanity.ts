@@ -283,7 +283,7 @@ export const localDefaultMaterials: SanityMaterial[] = [
     description: "Análise técnica sobre planejamento sucessório, eficiência tributária na locação de imóveis e os cuidados documentais prévios à constituição da sociedade.",
     badge: "Ler Artigo",
     date: "2026",
-    author: "Dr. Murilo Gouvêa dos Reis, Dr. Sérgio de Miranda e Dr. Luciano Daniel da Veiga",
+    author: "Dr. Murilo Gouvêa dos Reis e Dr. Luciano Daniel da Veiga",
     readTimeOrDuration: "10 min de leitura",
     imageUrl: "https://i.ibb.co/GvFdBdmF/Holding.jpg",
     slug: "holding-familiar-e-imobiliaria-quando-vale-a-pena-e-os-riscos-das-solucoes-de-prateleira"

@@ -619,22 +619,16 @@ export const ARTICLES_DATA: ArticleData[] = [
     description: "A busca por Holdings patrimoniais cresceu exponencialmente. Todavia, a disseminação de contratos padronizados tem produzido nulidades jurídicas e prejuízos fiscais. Conheça os pilares de uma estruturação segura.",
     badge: "Ler Artigo",
     date: "2026",
-    author: "Dr. Murilo Gouvêa dos Reis, Dr. Sérgio de Miranda e Dr. Luciano Daniel da Veiga",
+    author: "Dr. Murilo Gouvêa dos Reis e Dr. Luciano Daniel da Veiga",
     authorRole: "Sócios GDR • Especialistas em Direito Sucessório, Imobiliário e Tributário",
     authorBio: "Equipe multidisciplinar de sócios do Gouvêa dos Reis Advogados especializada na constituição personalizada de holdings patrimoniais, blindagem jurídica sucessória e governança corporativa familiar.",
-    authorImage: "https://cdn.sanity.io/images/xkc900rm/production/6628ec71555a4656571770e10983fc9af7c5a851-2640x3051.jpg",
+    authorImage: "https://cdn.sanity.io/images/xkc900rm/production/9729452190d4d3869eecafefbc3c9db5a230e50d-2640x3960.jpg",
     authors: [
       {
         name: "Dr. Murilo Gouvêa dos Reis",
         role: "Advogado Trabalhista e Empresarial • Sócio-Diretor Geral",
         image: "https://cdn.sanity.io/images/xkc900rm/production/9729452190d4d3869eecafefbc3c9db5a230e50d-2640x3960.jpg",
         bio: "Mestre em Relações Internacionais e Especialista em Direito do Trabalho. Formado pela International Academy for Leadership (Alemanha). Atua na governança corporativa e planejamento sucessório empresarial."
-      },
-      {
-        name: "Dr. Sérgio de Miranda",
-        role: "Advogado Imobiliário & Holding • Especialista Notarial",
-        image: "https://cdn.sanity.io/images/xkc900rm/production/6628ec71555a4656571770e10983fc9af7c5a851-2640x3051.jpg",
-        bio: "Pós-graduado em Direito Imobiliário e Notarial/Registral, associado ao IBRADIM e membro da Comissão de Direito Notarial da OAB/SC, com 25 anos de prática em contratos e holdings patrimoniais."
       },
       {
         name: "Dr. Luciano Daniel da Veiga",
