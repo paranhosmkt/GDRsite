@@ -76,3 +76,18 @@ body {
 .animate-pulse-gold {
   animation: pulseGold 3s infinite ease-in-out;
 }
+
+@keyframes alertBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(0.95);
+  }
+}
+
+.animate-alert-blink {
+  animation: alertBlink 1.1s infinite ease-in-out;
+}

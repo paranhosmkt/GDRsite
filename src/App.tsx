@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation, Link } from "react
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
+import FraudAlertModal from "./components/FraudAlertModal";
 import HomePage from "./pages/HomePage";
 import MaterialsPage from "./pages/MaterialsPage";
 import ArticlePage from "./pages/ArticlePage";
@@ -276,6 +277,7 @@ function AppLayout() {
 
       <Footer />
       <WhatsAppButton />
+      <FraudAlertModal />
     </div>
   );
 }
