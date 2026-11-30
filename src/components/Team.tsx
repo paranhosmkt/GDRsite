@@ -162,6 +162,14 @@ export default function Team() {
       imageRef: "https://i.ibb.co/RGR5KRq6/Everson-2.jpg",
       area: "Advogado | Relações Institucionais e Estratégia Jurídica",
       bio: "Graduado em Direito, Administração e Marketing, com MBA em Marketing e mestrado em Engenharia de Produção. Sua trajetória em empresas e no setor de tecnologia reúne experiência em estratégia, gestão e desenvolvimento de projetos.\n\nNo Gouvêa dos Reis Advogados, atua nas relações institucionais e na compreensão das demandas de empresas e organizações. Sua formação multidisciplinar contribui para aproximar a atuação jurídica do escritório dos desafios enfrentados por diferentes setores."
+    },
+    {
+      name: "Dra. Paula Richter",
+      role: "Advogada Imobiliária • OAB/SC 31.120",
+      email: "",
+      imageRef: "https://res.cloudinary.com/sejeqnlu/image/upload/f_auto/q_auto/Paula.jpg",
+      area: "Direito Civil, Imobiliário e Condominial — Soluções Extrajudiciais e Preventivas",
+      bio: "É advogada e atua nas áreas de Direito Civil, Imobiliário e Condominial, com foco em soluções extrajudiciais e preventivas. Ela assessora clientes de modo a antecipar riscos, estruturar operações com segurança jurídica e resolver conflitos de forma eficiente, evitando quando possível o desgaste e o custo de uma ação judicial.\n\nÉ pós-graduada em Direito Civil e Direito Processual Civil pela FMP/RS, em Direito Negocial e Imobiliário pela EBRADI e em Direito Condominial pela ESA.\n\nÉ mediadora e conciliadora judicial e extrajudicial certificada pelo Tribunal de Justiça do Rio Grande do Sul (TJRS) e pelo Tribunal de Justiça de Santa Catarina (TJSC). Também é especializada em negociação estratégica e Comunicação Não Violenta (CNV) e tem formação em Justiça Restaurativa pelo TJSC. Essa formação faz dela uma profissional preparada para conduzir negociações complexas e construir acordos sólidos e duradouros.\n\nNo Gouvêa dos Reis Advogados, é responsável pela área imobiliária e une técnica jurídica a uma atuação humanizada e inovadora, sempre comprometida com a excelência, a responsabilidade e a otimização dos serviços prestados aos clientes."
     }
   ];
 
@@ -514,9 +522,11 @@ export default function Team() {
                               <h5 className="font-sans font-medium text-gdr-dark text-sm sm:text-base mt-1 group-hover:text-gdr-beige transition-colors duration-300">
                                 {member.name}
                               </h5>
-                              <p className="text-[9.5px] font-mono text-gdr-dark/40 mt-1">
-                                {member.email}
-                              </p>
+                              {member.email && (
+                                <p className="text-[9.5px] font-mono text-gdr-dark/40 mt-1">
+                                  {member.email}
+                                </p>
+                              )}
                             </div>
 
                             {/* Expertise Domain */}
@@ -817,32 +827,36 @@ export default function Team() {
               </div>
 
               {/* Bottom bar links */}
-              <div className="pt-6 border-t border-gdr-border flex flex-wrap gap-4 items-center justify-between text-xs font-mono text-gdr-dark/60">
-                <div className="flex flex-col space-y-1">
-                  <span className="text-[8px] uppercase tracking-widest text-gdr-dark/40 font-bold block">
-                    Meio de Contato Oficial
-                  </span>
-                  <a 
-                    href={`mailto:${selectedMember.email}`}
-                    className="flex items-center space-x-2 text-gdr-dark hover:text-gdr-beige transition-colors duration-300"
-                  >
-                    <Mail className="w-3.5 h-3.5 text-gdr-beige shrink-0" />
-                    <span>{selectedMember.email}</span>
-                  </a>
-                </div>
-
-                {selectedMember.phone && (
-                  <div className="flex flex-col space-y-1">
-                    <span className="text-[8px] uppercase tracking-widest text-gdr-dark/40 font-bold block">
-                      Contato de Linha
-                    </span>
-                    <div className="flex items-center space-x-2 text-gdr-dark">
-                      <Phone className="w-3.5 h-3.5 text-gdr-beige shrink-0" />
-                      <span>{selectedMember.phone}</span>
+              {(selectedMember.email || selectedMember.phone) && (
+                <div className="pt-6 border-t border-gdr-border flex flex-wrap gap-4 items-center justify-between text-xs font-mono text-gdr-dark/60">
+                  {selectedMember.email && (
+                    <div className="flex flex-col space-y-1">
+                      <span className="text-[8px] uppercase tracking-widest text-gdr-dark/40 font-bold block">
+                        Meio de Contato Oficial
+                      </span>
+                      <a 
+                        href={`mailto:${selectedMember.email}`}
+                        className="flex items-center space-x-2 text-gdr-dark hover:text-gdr-beige transition-colors duration-300"
+                      >
+                        <Mail className="w-3.5 h-3.5 text-gdr-beige shrink-0" />
+                        <span>{selectedMember.email}</span>
+                      </a>
                     </div>
-                  </div>
-                )}
-              </div>
+                  )}
+
+                  {selectedMember.phone && (
+                    <div className="flex flex-col space-y-1">
+                      <span className="text-[8px] uppercase tracking-widest text-gdr-dark/40 font-bold block">
+                        Contato de Linha
+                      </span>
+                      <div className="flex items-center space-x-2 text-gdr-dark">
+                        <Phone className="w-3.5 h-3.5 text-gdr-beige shrink-0" />
+                        <span>{selectedMember.phone}</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
 
             </div>
           </div>
