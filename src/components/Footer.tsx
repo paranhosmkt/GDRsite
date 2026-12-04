@@ -200,12 +200,12 @@ export default function Footer() {
 
                   <div className="flex items-center space-x-2 pt-1 border-t border-white/5 mt-3 text-white/80">
                     <Phone className="w-3.5 h-3.5 text-gdr-beige shrink-0" />
-                    <span>{address.phone}</span>
+                    <a href={`tel:${address.phone.replace(/[^+\d]/g, "")}`} className="hover:text-gdr-beige transition-colors">{address.phone}</a>
                   </div>
 
                   <div className="flex items-center space-x-2 text-white/80">
                     <Mail className="w-3.5 h-3.5 text-gdr-beige shrink-0" />
-                    <span className="hover:text-gdr-beige hover:underline transition-colors cursor-pointer">{address.email}</span>
+                    <a href={`mailto:${address.email}`} className="hover:text-gdr-beige hover:underline transition-colors">{address.email}</a>
                   </div>
 
                   <div className="flex items-center space-x-2 text-white/50">
