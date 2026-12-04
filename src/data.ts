@@ -33,7 +33,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     id: "tributario",
     title: "Tributário",
     slug: "tributario",
-    description: "Planejamento fiscal preventivo inteligência analítica na recuperação de créditos e defesas de autuações excessivas.",
+    description: "Planejamento fiscal preventivo e inteligência analítica na recuperação de créditos e defesas de autuações excessivas.",
     extendedDescription: "Aliamos rigor técnico e criatividades legítimas sob a legislação para mapear oportunidades tributárias e contornar contingências fiscais de alta complexidade. Protegemos o patrimônio empresarial de modo transparente e proativo.",
     howWeAct: [
       "Planejamento tributário estratégico focado na elisão fiscal legítima",
