@@ -7,17 +7,17 @@
       "permanent": true
     },
     {
-      "source": "/tag/:path*",
+      "source": "/tag/(.*)",
       "destination": "/materiais",
       "permanent": true
     },
     {
-      "source": "/category/:path*",
+      "source": "/category/(.*)",
       "destination": "/materiais",
       "permanent": true
     },
     {
-      "source": "/categoria/:path*",
+      "source": "/categoria/(.*)",
       "destination": "/materiais",
       "permanent": true
     },
@@ -27,17 +27,17 @@
       "permanent": true
     },
     {
-      "source": "/feed/:path*",
+      "source": "/feed/(.*)",
       "destination": "/materiais",
       "permanent": true
     },
     {
-      "source": "/comments/feed",
+      "source": "/comments/(.*)",
       "destination": "/materiais",
       "permanent": true
     },
     {
-      "source": "/author/:path*",
+      "source": "/author/(.*)",
       "destination": "/equipe",
       "permanent": true
     },
@@ -47,7 +47,7 @@
       "permanent": true
     },
     {
-      "source": "/time/:path*",
+      "source": "/time/(.*)",
       "destination": "/equipe",
       "permanent": true
     },
@@ -57,12 +57,22 @@
       "permanent": true
     },
     {
+      "source": "/portfolio/blog/(.*)",
+      "destination": "/materiais",
+      "permanent": true
+    },
+    {
       "source": "/portfolio/contato",
       "destination": "/contato",
       "permanent": true
     },
     {
-      "source": "/portfolio/:path+",
+      "source": "/portfolio/contato/(.*)",
+      "destination": "/contato",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/(.+)",
       "destination": "/atuacao",
       "permanent": true
     },
