@@ -6,12 +6,21 @@ const SANITY_PROJECT_ID = (import.meta as any).env?.VITE_SANITY_PROJECT_ID || "x
 const SANITY_DATASET = (import.meta as any).env?.VITE_SANITY_DATASET || "production";
 const SANITY_API_VERSION = "v2023-05-25";
 
+// O Decap CMS (/admin) é a fonte oficial de conteúdo. As consultas ao Sanity ficam
+// desativadas: o projeto não libera CORS para o site, então toda chamada falhava
+// e atrasava o carregamento. Para reativar, mude para true e libere o domínio no Sanity.
+const SANITY_ENABLED = false;
+
 /**
  * Standard utility to run high-availability GROQ queries directly against the Sanity CDN API.
  * This has zero external dependencies, bypasses React 19 peer conflict issues,
  * and maintains extremely fast load times.
  */
 async function fetchSanityData<T>(groqQuery: string, fallbackData: T): Promise<T> {
+  if (!SANITY_ENABLED) {
+    return fallbackData;
+  }
+
   const encodedQuery = encodeURIComponent(groqQuery);
   const url = `https://${SANITY_PROJECT_ID}.apicdn.sanity.io/${SANITY_API_VERSION}/data/query/${SANITY_DATASET}?query=${encodedQuery}`;
 
