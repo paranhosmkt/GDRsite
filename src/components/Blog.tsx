@@ -297,7 +297,7 @@ export default function Blog({ targetMaterialId }: BlogProps = {}) {
               <X className="w-6 h-6" />
             </button>
             <iframe
-              src={activeVideo}
+              src={activeVideo.replace("://www.youtube.com/embed/", "://www.youtube-nocookie.com/embed/")}
               title="YouTube video player"
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
