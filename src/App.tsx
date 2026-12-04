@@ -9,6 +9,8 @@ import MaterialsPage from "./pages/MaterialsPage";
 import ArticlePage from "./pages/ArticlePage";
 import MaterialRouteHandler from "./pages/MaterialRouteHandler";
 import BioPage from "./pages/BioPage";
+import PrivacyPage from "./pages/PrivacyPage";
+import CookieConsent from "./components/CookieConsent";
 import { ArrowLeft, BookOpen, Users, Compass, Home } from "lucide-react";
 
 function checkIsBioRoute(pathname: string, hash: string, search: string): boolean {
@@ -202,6 +204,8 @@ function AppLayout() {
       document.title = "Portfólio | GDR Advogados";
     } else if (norm === "/contato" || norm === "/fale-conosco") {
       document.title = "Contato | GDR Advogados";
+    } else if (norm === "/privacidade") {
+      document.title = "Política de Privacidade | GDR Advogados";
     } else if (norm === "" || norm === "/") {
       document.title = "Gouvêa dos Reis Advogados | Advocacia Empresarial em Florianópolis";
     }
@@ -262,6 +266,9 @@ function AppLayout() {
         <Route path="/contato" element={<HomePage defaultSection="contato" />} />
         <Route path="/fale-conosco" element={<HomePage defaultSection="contato" />} />
 
+        {/* Política de Privacidade (LGPD) */}
+        <Route path="/privacidade" element={<PrivacyPage />} />
+
         {/* Bio Link Routes */}
         <Route path="/link" element={<BioPage />} />
         <Route path="/links" element={<BioPage />} />
@@ -286,6 +293,7 @@ export default function App() {
   return (
     <Router>
       <AppLayout />
+      <CookieConsent />
     </Router>
   );
 }
