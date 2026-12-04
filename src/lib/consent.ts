@@ -7,7 +7,7 @@
  * Para ativar o Google Analytics, informe abaixo o ID de medição do GA4 (ex.: "G-ABC123XYZ").
  * Enquanto estiver vazio, o banner continua registrando a escolha, mas nada é carregado.
  */
-export const GA_MEASUREMENT_ID = "";
+export const GA_MEASUREMENT_ID = "G-ERYJ1W69BF";
 
 export const CONSENT_VERSION = 1;
 export const OPEN_PREFERENCES_EVENT = "gdr:open-cookie-preferences";
