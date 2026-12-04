@@ -147,6 +147,11 @@ export default function PrivacyPage() {
               usado — por exemplo, páginas visitadas, tempo de navegação e cliques nos botões de contato. Sem a sua
               autorização, essa ferramenta não é carregada.
             </p>
+            <p className={p}>
+              Com essa mesma autorização, os dados do Google Analytics também podem ser usados para medir os resultados
+              dos anúncios do escritório no Google Ads — por exemplo, quantos contatos vieram de uma campanha. Não usamos
+              esses dados para personalizar anúncios.
+            </p>
           </Section>
 
           <Section id="finalidades" title="4. Para que usamos os dados e com qual base legal">
@@ -176,7 +181,7 @@ export default function PrivacyPage() {
                     <td className={td}>Legítimo interesse (art. 7º, IX)</td>
                   </tr>
                   <tr>
-                    <td className={td}>Estatísticas com cookies (Google Analytics)</td>
+                    <td className={td}>Estatísticas com cookies e medição de resultados de anúncios (Google Analytics e Google Ads)</td>
                     <td className={td}>Consentimento (art. 7º, I), que pode ser revogado a qualquer momento</td>
                   </tr>
                   <tr>
@@ -249,7 +254,8 @@ export default function PrivacyPage() {
               </li>
               <li className={li}>
                 <strong>Google</strong>, que fornece as fontes tipográficas do site (recebendo dados técnicos da conexão,
-                como o endereço IP), os vídeos do YouTube e, somente com a sua autorização, o Google Analytics;
+                como o endereço IP), os vídeos do YouTube e, somente com a sua autorização, o Google Analytics e a medição
+                de resultados de anúncios no Google Ads;
               </li>
               <li className={li}>
                 <strong>serviços de hospedagem de imagens</strong> (Cloudinary, Sanity, ImgBB e Unsplash), que recebem
