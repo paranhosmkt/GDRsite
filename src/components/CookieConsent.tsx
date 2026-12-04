@@ -122,8 +122,8 @@ export default function CookieConsent() {
                   </span>
                 </div>
                 <p className="mt-1.5 text-[13px] text-white/70 leading-relaxed">
-                  Medem visitas e cliques nos botões de contato de forma agregada, para melhorarmos o site.
-                  Opcionais: só são ativados com a sua autorização.
+                  Medem visitas, cliques nos botões de contato e resultados dos nossos anúncios de forma agregada,
+                  para melhorarmos o site. Não personalizam anúncios. Opcionais: só são ativados com a sua autorização.
                 </p>
               </label>
             </div>
