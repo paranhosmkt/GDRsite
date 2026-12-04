@@ -256,6 +256,11 @@ const staticPages: { route: string; title: string; description: string; canonica
     canonical: HOME_URL,
   },
   {
+    route: "privacidade",
+    title: "Política de Privacidade e Proteção de Dados",
+    description: "Como o Gouvêa dos Reis Advogados trata dados pessoais no site, uso de cookies e como exercer seus direitos previstos na LGPD.",
+  },
+  {
     route: "link",
     title: "Links Oficiais e Atendimento",
     description: "Canais rápidos de atendimento, WhatsApp e materiais do Gouvêa dos Reis Advogados.",
@@ -287,6 +292,7 @@ const today = new Date().toISOString().slice(0, 10);
 const sitemapEntries: { loc: string; lastmod?: string; priority: string }[] = [
   { loc: HOME_URL, lastmod: today, priority: "1.0" },
   { loc: "https://www.gdr.adv.br/materiais", lastmod: today, priority: "0.8" },
+  { loc: "https://www.gdr.adv.br/privacidade", lastmod: today, priority: "0.3" },
   ...Array.from(new Set(sitemapArticleUrls)).map((loc) => ({ loc, priority: "0.7" })),
 ];
 const sitemapXml =
