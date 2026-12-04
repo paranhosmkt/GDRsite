@@ -24,6 +24,7 @@ interface MetaData {
   type?: string;
   author?: string;
   publishDate?: string;
+  canonicalUrl?: string;
 }
 
 function escapeHtml(str: string): string {
@@ -40,6 +41,7 @@ function generateHtmlWithMeta(template: string, meta: MetaData): string {
   const safeDesc = escapeHtml(meta.description || "Gouvêa dos Reis Advogados — Advocacia Estratégica");
   const safeImg = meta.imageUrl.trim();
   const safeUrl = meta.url.trim();
+  const safeCanonical = (meta.canonicalUrl || meta.url).trim();
   const safeType = meta.type || "article";
   const fullTitle = `${safeTitle} | GDR Advogados`;
 
@@ -72,7 +74,7 @@ function generateHtmlWithMeta(template: string, meta: MetaData): string {
     <meta itemprop="description" content="${safeDesc}" />
     <meta itemprop="image" content="${safeImg}" />
     <link rel="image_src" href="${safeImg}" />
-    <link rel="canonical" href="${safeUrl}" />
+    <link rel="canonical" href="${safeCanonical}" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -129,6 +131,7 @@ function ensureDirAndWriteFile(filePath: string, content: string) {
 console.log("Starting static prerender of article and material pages for WhatsApp/OpenGraph...");
 
 let count = 0;
+const sitemapArticleUrls: string[] = [];
 
 // 1. Process all hardcoded articles in ARTICLES_DATA
 for (const article of ARTICLES_DATA) {
@@ -143,6 +146,7 @@ for (const article of ARTICLES_DATA) {
   };
 
   const renderedHtml = generateHtmlWithMeta(templateHtml, meta);
+  sitemapArticleUrls.push(meta.url);
 
   // Write to /artigo/[slug]/index.html and /artigo/[slug].html
   ensureDirAndWriteFile(path.join(distDir, "artigo", article.slug, "index.html"), renderedHtml);
@@ -191,6 +195,9 @@ if (fs.existsSync(materialsJsonPath)) {
       };
 
       const renderedHtml = generateHtmlWithMeta(templateHtml, meta);
+      if (item.slug && item.category === "artigos") {
+        sitemapArticleUrls.push(meta.url);
+      }
 
       ensureDirAndWriteFile(path.join(distDir, "artigo", targetSlug, "index.html"), renderedHtml);
       ensureDirAndWriteFile(path.join(distDir, "artigo", `${targetSlug}.html`), renderedHtml);
@@ -205,7 +212,8 @@ if (fs.existsSync(materialsJsonPath)) {
 }
 
 // 3. Process top-level pages
-const staticPages: { route: string; title: string; description: string }[] = [
+const HOME_URL = "https://www.gdr.adv.br/";
+const staticPages: { route: string; title: string; description: string; canonical?: string }[] = [
   {
     route: "materiais",
     title: "Materiais Educativos, Artigos e E-books",
@@ -215,21 +223,37 @@ const staticPages: { route: string; title: string; description: string }[] = [
     route: "blog",
     title: "Artigos e Análises Jurídicas",
     description: "Publicações técnicas, notícias jurídicas e análises sobre o cenário empresarial pelo GDR Advogados.",
+    canonical: "https://www.gdr.adv.br/materiais",
   },
   {
     route: "equipe",
     title: "Corpo Jurídico e Especialistas",
     description: "Conheça a equipe de advogados especialistas e diretores do Gouvêa dos Reis Advogados.",
+    canonical: HOME_URL,
   },
   {
     route: "sobre",
     title: "Sobre o Escritório",
-    description: "Mais de 25 anos de atuação jurídica estratégica, governança e defesa empresarial.",
+    description: "Desde 1967 em Florianópolis: advocacia full service para empresas, famílias e clientes individuais.",
+    canonical: HOME_URL,
+  },
+  {
+    route: "atuacao",
+    title: "Áreas de Atuação",
+    description: "Direito empresarial, tributário, trabalhista, imobiliário, administrativo, família e sucessões, LGPD e penal empresarial.",
+    canonical: HOME_URL,
+  },
+  {
+    route: "portfolio",
+    title: "Portfólio de Soluções Jurídicas",
+    description: "Soluções jurídicas do Gouvêa dos Reis Advogados: reforma tributária, NR-1, LGPD, remuneração variável e gestão de passivos.",
+    canonical: HOME_URL,
   },
   {
     route: "contato",
     title: "Fale com Nossos Especialistas",
     description: "Canais de atendimento direto e consultoria jurídica personalizada do GDR Advogados.",
+    canonical: HOME_URL,
   },
   {
     route: "link",
@@ -240,6 +264,7 @@ const staticPages: { route: string; title: string; description: string }[] = [
     route: "bio",
     title: "Links Oficiais e Atendimento",
     description: "Canais rápidos de atendimento, WhatsApp e materiais do Gouvêa dos Reis Advogados.",
+    canonical: "https://www.gdr.adv.br/link",
   },
 ];
 
@@ -249,11 +274,34 @@ for (const page of staticPages) {
     description: page.description,
     imageUrl: "https://res.cloudinary.com/sejeqnlu/image/upload/f_auto/q_auto/Gemini_Generated_Image_mj9hm9mj9hm9mj9h.jpg",
     url: `https://www.gdr.adv.br/${page.route}`,
+    canonicalUrl: page.canonical,
     type: "website",
   };
   const rendered = generateHtmlWithMeta(templateHtml, pageMeta);
   ensureDirAndWriteFile(path.join(distDir, page.route, "index.html"), rendered);
   ensureDirAndWriteFile(path.join(distDir, `${page.route}.html`), rendered);
 }
+
+// 4. Generate sitemap.xml with the indexable URLs
+const today = new Date().toISOString().slice(0, 10);
+const sitemapEntries: { loc: string; lastmod?: string; priority: string }[] = [
+  { loc: HOME_URL, lastmod: today, priority: "1.0" },
+  { loc: "https://www.gdr.adv.br/materiais", lastmod: today, priority: "0.8" },
+  ...Array.from(new Set(sitemapArticleUrls)).map((loc) => ({ loc, priority: "0.7" })),
+];
+const sitemapXml =
+  `<?xml version="1.0" encoding="UTF-8"?>\n` +
+  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  sitemapEntries
+    .map(
+      (e) =>
+        `  <url>\n    <loc>${escapeHtml(e.loc)}</loc>\n` +
+        (e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>\n` : "") +
+        `    <priority>${e.priority}</priority>\n  </url>`
+    )
+    .join("\n") +
+  `\n</urlset>\n`;
+fs.writeFileSync(path.join(distDir, "sitemap.xml"), sitemapXml, "utf-8");
+console.log(`Sitemap generated with ${sitemapEntries.length} URLs.`);
 
 console.log(`Prerender complete! Successfully generated ${count} article/material static pages with OpenGraph metadata.`);

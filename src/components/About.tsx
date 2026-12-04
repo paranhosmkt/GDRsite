@@ -57,7 +57,7 @@ export default function About() {
           
           <div className="lg:col-span-8">
             <p className="text-lg text-gdr-dark leading-relaxed font-light mb-6">
-              Fundado há mais de <span className="font-semibold text-gdr-dark">57 anos</span>, o escritório 
+              Fundado há mais de <span className="font-semibold text-gdr-dark">57 anos</span>, o escritório{" "}
               <span className="font-semibold font-cinzel tracking-widest text-[#0e0e0e] ml-1">Gouvêa dos Reis Advogados</span> se consolidou como um selo de excelência e segurança jurídica oferecendo advocacia Full Service para empresas, grupos de relevo e clientes individuais estratégicos.
             </p>
             <p className="text-sm text-gdr-dark/70 leading-relaxed font-light">

@@ -203,7 +203,7 @@ function AppLayout() {
     } else if (norm === "/contato" || norm === "/fale-conosco") {
       document.title = "Contato | GDR Advogados";
     } else if (norm === "" || norm === "/") {
-      document.title = "Gouvêa dos Reis — GDR Advogados";
+      document.title = "Gouvêa dos Reis Advogados | Advocacia Empresarial em Florianópolis";
     }
     
     const handleScroll = () => {

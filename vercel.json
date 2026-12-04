@@ -5,6 +5,120 @@
       "source": "/admin",
       "destination": "/admin/",
       "permanent": true
+    },
+    {
+      "source": "/tag/(.*)",
+      "destination": "/materiais",
+      "permanent": true
+    },
+    {
+      "source": "/category/(.*)",
+      "destination": "/materiais",
+      "permanent": true
+    },
+    {
+      "source": "/categoria/(.*)",
+      "destination": "/materiais",
+      "permanent": true
+    },
+    {
+      "source": "/feed",
+      "destination": "/materiais",
+      "permanent": true
+    },
+    {
+      "source": "/feed/(.*)",
+      "destination": "/materiais",
+      "permanent": true
+    },
+    {
+      "source": "/comments/(.*)",
+      "destination": "/materiais",
+      "permanent": true
+    },
+    {
+      "source": "/author/(.*)",
+      "destination": "/equipe",
+      "permanent": true
+    },
+    {
+      "source": "/time",
+      "destination": "/equipe",
+      "permanent": true
+    },
+    {
+      "source": "/time/(.*)",
+      "destination": "/equipe",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/blog",
+      "destination": "/materiais",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/blog/(.*)",
+      "destination": "/materiais",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/contato",
+      "destination": "/contato",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/contato/(.*)",
+      "destination": "/contato",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/(.+)",
+      "destination": "/atuacao",
+      "permanent": true
+    },
+    {
+      "source": "/news_sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/post-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/page-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
     }
   ],
   "rewrites": [

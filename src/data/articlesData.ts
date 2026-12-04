@@ -55,9 +55,9 @@ export const ARTICLES_DATA: ArticleData[] = [
     description: "Análise técnica sobre a Emenda Constitucional 141, o fim da escala 6x1, os reflexos de custos sem redução salarial, turnos 12x36, NR-1 e as estratégias preventivas para empresas.",
     badge: "Destaque Trabalhista",
     date: "2026",
-    author: "Dr. Murilo Gouvêa dos Reis e Dr. Mauro de Morais",
+    author: "Dr. Murilo Gouvêa dos Reis e Dr. Mauro de Moraes",
     authorRole: "Advogados Especialistas em Direito do Trabalho e Gestão Corporativa",
-    authorBio: "Dr. Murilo Gouvêa dos Reis é Mestre em Relações Internacionais, especialista em Direito do Trabalho e Sócio-Diretor Geral do GDR. Dr. Mauro de Morais é Pós-graduado em Direito e Processo do Trabalho e especialista em defesa patronal e consultoria trabalhista empresarial.",
+    authorBio: "Dr. Murilo Gouvêa dos Reis é Mestre em Relações Internacionais, especialista em Direito do Trabalho e Sócio-Diretor Geral do GDR. Dr. Mauro de Moraes é Pós-graduado em Direito e Processo do Trabalho e especialista em defesa patronal e consultoria trabalhista empresarial.",
     authorImage: "https://cdn.sanity.io/images/xkc900rm/production/9729452190d4d3869eecafefbc3c9db5a230e50d-2640x3960.jpg",
     authors: [
       {
@@ -68,7 +68,7 @@ export const ARTICLES_DATA: ArticleData[] = [
         email: "murilo@gdr.adv.br"
       },
       {
-        name: "Dr. Mauro de Morais",
+        name: "Dr. Mauro de Moraes",
         role: "Advogado Trabalhista • Defesa Patronal e Consultoria",
         image: "https://cdn.sanity.io/images/xkc900rm/production/1620b08205fc2eefe21cb6ac6c3b0f45d2e5cd8b-2640x2654.jpg",
         bio: "Bacharel em Direito pela PUCRS e Pós-graduado em Direito do Trabalho, Processo do Trabalho e Seguridade Social pela Fundação Escola Superior do Ministério Público (FMP). Atua na seara trabalhista contenciosa e consultiva do Gouvêa dos Reis Advogados.",
@@ -727,7 +727,7 @@ export const ARTICLES_DATA: ArticleData[] = [
     description: "Com mais de 400 mil afastamentos anuais por transtornos mentais, a saúde mental corporativa virou obrigação legal estrita na NR-1. Conheça as exigências do PGR/GRO e o ROI da prevenção jurídica.",
     badge: "Ler Artigo",
     date: "2026",
-    author: "Dra. Flávia, Dr. Murilo Gouvêa dos Reis e Dr. Mauro Moraes",
+    author: "Dra. Flávia, Dr. Murilo Gouvêa dos Reis e Dr. Mauro de Moraes",
     authorRole: "Psicóloga Organizacional • Advogados Especialistas em Direito do Trabalho",
     authorBio: "Equipe multidisciplinar combinando psicologia do trabalho e advocacia corporativa para implementação de programas de conformidade à NR-1, prevenção de passivos trabalhistas e saúde ocupacional.",
     authorImage: "https://cdn.sanity.io/images/xkc900rm/production/1620b08205fc2eefe21cb6ac6c3b0f45d2e5cd8b-2640x2654.jpg",
