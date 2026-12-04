@@ -103,7 +103,11 @@ function loadGoogleAnalytics(): void {
     window.dataLayer!.push(arguments);
   };
   window.gtag("js", new Date());
-  window.gtag("config", GA_MEASUREMENT_ID);
+  // Somente estatística: sem sinais do Google para publicidade ou personalização de anúncios.
+  window.gtag("config", GA_MEASUREMENT_ID, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+  });
 
   const script = document.createElement("script");
   script.async = true;
