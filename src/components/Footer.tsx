@@ -258,7 +258,7 @@ export default function Footer() {
               Política de Privacidade
             </Link>
             <span aria-hidden="true">&bull;</span>
-            <button type="button" onClick={openCookiePreferences} className="hover:text-gdr-beige transition-colors cursor-pointer">
+            <button type="button" onClick={openCookiePreferences} className="uppercase tracking-widest hover:text-gdr-beige transition-colors cursor-pointer">
               Preferências de cookies
             </button>
             <span aria-hidden="true">&bull;</span>
