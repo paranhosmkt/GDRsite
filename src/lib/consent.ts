@@ -72,7 +72,12 @@ export function openCookiePreferences(): void {
 /** Aplica a escolha salva ao abrir o site. Retorna a escolha, ou null se o visitante ainda não escolheu. */
 export function initConsent(): StoredConsent | null {
   const stored = readConsent();
-  if (stored) applyConsent(stored);
+  if (stored) {
+    applyConsent(stored);
+  } else {
+    // Sem autorização válida salva: garante que não sobrem cookies de estatística.
+    clearAnalyticsCookies();
+  }
   installContactTracking();
   return stored;
 }
