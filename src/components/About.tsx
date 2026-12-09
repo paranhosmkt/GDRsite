@@ -39,7 +39,7 @@ export default function About() {
 
   return (
     <section id="sobre" className="py-24 bg-gdr-gray border-y border-gdr-border relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-8 lg:px-12 relative z-10">
         
         {/* Editorial Title Block */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-16">
