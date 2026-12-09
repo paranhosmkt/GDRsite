@@ -12,7 +12,8 @@ interface HeroProps {
 const HERO_VIDEO = "/videos/hero.mp4";
 
 export default function Hero({ onLearnMore, onContact }: HeroProps) {
-  const [heroTitle, setHeroTitle] = useState("Segurança para avançar. Clareza para decidir. Parceria para crescer.");
+  const [heroTitle, setHeroTitle] = useState("Advocacia empresarial em Santa Catarina desde 1967");
+  const [heroTagline, setHeroTagline] = useState("Segurança para avançar. Clareza para decidir. Parceria para crescer.");
   const [btn1Label, setBtn1Label] = useState("Nossa Atuação");
   const [btn1Link, setBtn1Link] = useState("");
   const [btn2Label, setBtn2Label] = useState("Contato");
@@ -25,6 +26,7 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
     getPageTexts().then((texts) => {
       if (texts) {
         if (texts.hero_title) setHeroTitle(texts.hero_title);
+        if (texts.hero_tagline) setHeroTagline(texts.hero_tagline);
         if (texts.hero_button_1_label) setBtn1Label(texts.hero_button_1_label);
         if (texts.hero_button_1_link) setBtn1Link(texts.hero_button_1_link);
         if (texts.hero_button_2_label) setBtn2Label(texts.hero_button_2_label);
@@ -56,7 +58,10 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
     return () => media.removeEventListener("change", apply);
   }, [heroVideo]);
 
-  const sentences = heroTitle.split(".").map((s) => s.trim()).filter(Boolean);
+  // Destaque em itálico dourado no trecho "Santa Catarina", se ele estiver no título.
+  const HIGHLIGHT = "Santa Catarina";
+  const titleParts = heroTitle.split(HIGHLIGHT);
+  const sentences = heroTagline.split(".").map((s) => s.trim()).filter(Boolean);
 
   const handleBtn1Click = () => btn1Link ? window.open(btn1Link, "_self") : onLearnMore();
   const handleBtn2Click = () => btn2Link ? window.open(btn2Link, "_self") : onContact();
@@ -105,32 +110,41 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
               <div className="inline-flex items-center space-x-2 bg-white/5 border border-white/15 px-3.5 py-1.5 mb-5 backdrop-blur-sm">
                 <span className="w-1.5 h-1.5 rounded-full bg-gdr-beige animate-pulse" />
                 <span className="text-[9px] tracking-[0.3em] uppercase text-white/80 font-semibold font-sans">
-                  Atuando há mais de 57 anos na advocacia
+                  Full service para empresas e famílias
                 </span>
               </div>
  
-              {/* Sophisticated dual typography title (reduced size & simplified) */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-sans text-white font-light leading-[1.3] tracking-tight">
+              {/* Título principal (H1): serviço + região, para busca */}
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-sans text-white font-light leading-[1.2] tracking-tight max-w-xl">
+                {titleParts.map((part, idx) => (
+                  <React.Fragment key={idx}>
+                    {part}
+                    {idx < titleParts.length - 1 && (
+                      <span className="font-baskerville-italic text-gdr-beige">{HIGHLIGHT}</span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </h1>
+
+              {/* Assinatura da marca, abaixo do título */}
+              <p className="mt-5 text-lg sm:text-xl font-sans text-white/75 font-light leading-snug">
                 {sentences.map((sentence, idx) => {
                   const words = sentence.split(" ");
-                  if (words.length > 1) {
-                    const lastWord = words.pop();
-                    const remaining = words.join(" ");
-                    return (
-                      <React.Fragment key={idx}>
-                        {remaining} <span className="font-baskerville-italic text-gdr-beige">{lastWord}</span>.
-                        {idx < sentences.length - 1 && <br />}
-                      </React.Fragment>
-                    );
-                  }
+                  const lastWord = words.length > 1 ? words.pop() : null;
                   return (
                     <React.Fragment key={idx}>
-                      {sentence}.
-                      {idx < sentences.length - 1 && <br />}
+                      {lastWord ? (
+                        <>
+                          {words.join(" ")} <span className="font-baskerville-italic text-gdr-beige">{lastWord}</span>.
+                        </>
+                      ) : (
+                        <>{sentence}.</>
+                      )}
+                      {idx < sentences.length - 1 && " "}
                     </React.Fragment>
                   );
                 })}
-              </h1>
+              </p>
             </div>
 
             {/* Hero CTA buttons */}
