@@ -93,16 +93,16 @@ export default function Footer() {
               let customImageUrl = customSeal ? getSanityImageUrl(customSeal.image) : null;
               
               const defaultSeals = [
-                "https://i.ibb.co/PZ9KK4tR/selo08.png",
-                "https://i.ibb.co/DHSm3GHD/selo06.png",
-                "https://i.ibb.co/HfxvzdG1/selo05.png",
-                "https://i.ibb.co/8njXDFqM/selo04.png",
-                "https://i.ibb.co/LzwJd9pV/Advocacia5004.png",
-                "https://i.ibb.co/Xf7jr6PD/Selo-09.jpg",
-                "https://i.ibb.co/VGhJNVp/Advocacia5003.png",
-                "https://i.ibb.co/b5dkb7Pz/Advocacia500.png",
-                "https://i.ibb.co/pBvD38fg/Advocacia5002.png",
-                "https://i.ibb.co/WWxswnxZ/Centro-resgatando-vidas-selo.png"
+                "/images/selos/selo08.webp",
+                "/images/selos/selo06.webp",
+                "/images/selos/selo05.webp",
+                "/images/selos/selo04.webp",
+                "/images/selos/Advocacia5004.webp",
+                "/images/selos/Selo-09.webp",
+                "/images/selos/Advocacia5003.webp",
+                "/images/selos/Advocacia500.webp",
+                "/images/selos/Advocacia5002.webp",
+                "/images/selos/Centro-resgatando-vidas-selo.webp"
               ];
               
               if (!customImageUrl) {
@@ -123,6 +123,8 @@ export default function Footer() {
                     <img
                       src={customImageUrl}
                       alt={customSeal?.label || `Selo ${index + 1}`}
+                      loading="lazy"
+                      decoding="async"
                       className="max-h-full max-w-full object-contain grayscale opacity-80 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-300"
                       referrerPolicy="no-referrer"
                     />
