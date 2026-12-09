@@ -13,7 +13,6 @@ const HERO_VIDEO = "/videos/hero-ate-10MB.mp4";
 
 export default function Hero({ onLearnMore, onContact }: HeroProps) {
   const [heroTitle, setHeroTitle] = useState("Advocacia empresarial em Santa Catarina desde 1967");
-  const [heroTagline, setHeroTagline] = useState("Segurança para avançar. Clareza para decidir. Parceria para crescer.");
   const [btn1Label, setBtn1Label] = useState("Nossa Atuação");
   const [btn1Link, setBtn1Link] = useState("");
   const [btn2Label, setBtn2Label] = useState("Contato");
@@ -26,7 +25,6 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
     getPageTexts().then((texts) => {
       if (texts) {
         if (texts.hero_title) setHeroTitle(texts.hero_title);
-        if (texts.hero_tagline) setHeroTagline(texts.hero_tagline);
         if (texts.hero_button_1_label) setBtn1Label(texts.hero_button_1_label);
         if (texts.hero_button_1_link) setBtn1Link(texts.hero_button_1_link);
         if (texts.hero_button_2_label) setBtn2Label(texts.hero_button_2_label);
@@ -61,7 +59,6 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
   // Destaque em itálico dourado no trecho "Santa Catarina", se ele estiver no título.
   const HIGHLIGHT = "Santa Catarina";
   const titleParts = heroTitle.split(HIGHLIGHT);
-  const sentences = heroTagline.split(".").map((s) => s.trim()).filter(Boolean);
 
   const handleBtn1Click = () => btn1Link ? window.open(btn1Link, "_self") : onLearnMore();
   const handleBtn2Click = () => btn2Link ? window.open(btn2Link, "_self") : onContact();
@@ -69,7 +66,7 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
   return (
     <section
       id="hero"
-      className="relative min-h-[calc(100svh-60px)] bg-gdr-dark text-white pt-28 sm:pt-32 pb-10 flex flex-col justify-center overflow-hidden"
+      className="relative min-h-[calc(100svh-130px)] bg-gdr-dark text-white pt-28 sm:pt-32 pb-10 flex flex-col justify-center overflow-hidden"
     >
       {/* Vídeo de fundo, mais visível à direita */}
       {!videoFailed && (
@@ -89,7 +86,7 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
       )}
 
       {/* Fade do preto: sólido à esquerda, abrindo para o vídeo à direita */}
-      <div className="absolute inset-0 pointer-events-none bg-gdr-dark/70 lg:bg-transparent lg:bg-gradient-to-r lg:from-gdr-dark lg:from-30% lg:via-gdr-dark/75 lg:via-55% lg:to-gdr-dark/15" />
+      <div className="absolute inset-0 pointer-events-none bg-gdr-dark/75 lg:bg-transparent lg:bg-gradient-to-r lg:from-gdr-dark lg:from-35% lg:via-gdr-dark/80 lg:via-60% lg:to-gdr-dark/25" />
       <div className="absolute inset-x-0 bottom-0 h-40 pointer-events-none bg-gradient-to-t from-gdr-dark/80 to-transparent" />
 
       {/* Editorial delicate background grid (golden geometry line assets) */}
@@ -100,7 +97,7 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
         <div className="absolute top-2/3 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gdr-beige to-transparent" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full flex-grow flex flex-col justify-center pb-10 lg:pb-16">
+      <div className="max-w-7xl mx-auto px-8 lg:px-12 relative z-10 w-full flex-grow flex flex-col justify-center pb-10 lg:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Main Copy Area */}
@@ -117,26 +114,6 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
                   </React.Fragment>
                 ))}
               </h1>
-
-              {/* Assinatura da marca, abaixo do título */}
-              <p className="mt-5 text-lg sm:text-xl font-sans text-white/75 font-light leading-snug">
-                {sentences.map((sentence, idx) => {
-                  const words = sentence.split(" ");
-                  const lastWord = words.length > 1 ? words.pop() : null;
-                  return (
-                    <React.Fragment key={idx}>
-                      {lastWord ? (
-                        <>
-                          {words.join(" ")} <span className="font-baskerville-italic text-gdr-beige">{lastWord}</span>.
-                        </>
-                      ) : (
-                        <>{sentence}.</>
-                      )}
-                      {idx < sentences.length - 1 && " "}
-                    </React.Fragment>
-                  );
-                })}
-              </p>
             </div>
 
             {/* Hero CTA buttons */}
@@ -162,7 +139,7 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
       </div>
 
       {/* Down indicators */}
-      <div className="max-w-7xl mx-auto px-6 w-full flex justify-end items-center text-xs tracking-widest uppercase relative z-10">
+      <div className="max-w-7xl mx-auto px-8 lg:px-12 w-full flex justify-end items-center text-xs tracking-widest uppercase relative z-10">
         <button
           onClick={onLearnMore}
           className="flex items-center space-x-2 text-white/80 hover:text-gdr-beige transition-colors group cursor-pointer"
