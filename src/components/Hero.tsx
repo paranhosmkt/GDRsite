@@ -69,7 +69,7 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
   return (
     <section
       id="hero"
-      className="relative min-h-screen bg-gdr-dark text-white pt-36 sm:pt-40 lg:pt-44 pb-16 flex flex-col justify-center overflow-hidden"
+      className="relative min-h-[calc(100svh-60px)] bg-gdr-dark text-white pt-28 sm:pt-32 pb-10 flex flex-col justify-center overflow-hidden"
     >
       {/* Vídeo de fundo, mais visível à direita */}
       {!videoFailed && (
@@ -100,20 +100,12 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
         <div className="absolute top-2/3 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gdr-beige to-transparent" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full flex-grow flex flex-col justify-center">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full flex-grow flex flex-col justify-center pb-10 lg:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Main Copy Area */}
           <div className="lg:col-span-6 flex flex-col space-y-6 text-left">
             <div>
-              {/* Subtle gold badge */}
-              <div className="inline-flex items-center space-x-2 bg-white/5 border border-white/15 px-3.5 py-1.5 mb-5 backdrop-blur-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-gdr-beige animate-pulse" />
-                <span className="text-[9px] tracking-[0.3em] uppercase text-white/80 font-semibold font-sans">
-                  Full service para empresas e famílias
-                </span>
-              </div>
- 
               {/* Título principal (H1): serviço + região, para busca */}
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-sans text-white font-light leading-[1.2] tracking-tight max-w-xl">
                 {titleParts.map((part, idx) => (
@@ -170,8 +162,7 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
       </div>
 
       {/* Down indicators */}
-      <div className="max-w-7xl mx-auto px-6 w-full flex justify-between items-center text-xs text-white/50 tracking-widest uppercase relative z-10">
-        <span className="font-sans text-[10px]">Gouvêa dos Reis Advogados</span>
+      <div className="max-w-7xl mx-auto px-6 w-full flex justify-end items-center text-xs tracking-widest uppercase relative z-10">
         <button
           onClick={onLearnMore}
           className="flex items-center space-x-2 text-white/80 hover:text-gdr-beige transition-colors group cursor-pointer"
