@@ -110,10 +110,11 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
           <div className="lg:col-span-6 flex flex-col space-y-6 text-left">
             <div>
               {/* Título principal (H1): serviço + região, para busca */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-sans text-white font-light leading-[1.2] tracking-tight max-w-xl">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-sans text-white font-light leading-[1.2] tracking-tight max-w-xl text-balance">
                 {titleParts.map((part, idx) => (
                   <React.Fragment key={idx}>
-                    {part}
+                    {/* espaço fixo antes do ano: "desde 1967" nunca se separa */}
+                    {part.replace(/ (?=\d{4}\s*$)/, "\u00A0")}
                     {idx < titleParts.length - 1 && (
                       <span className="font-baskerville-italic text-gdr-beige">{HIGHLIGHT}</span>
                     )}
