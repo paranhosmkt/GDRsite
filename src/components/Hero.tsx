@@ -103,7 +103,7 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-8 lg:px-12 relative z-10 w-full flex-grow flex flex-col justify-center pb-10 lg:pb-16">
+      <div className="max-w-7xl mx-auto px-8 lg:px-12 relative z-10 w-full flex-grow flex flex-col justify-center pb-2 lg:pb-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Main Copy Area */}
