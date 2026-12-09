@@ -92,14 +92,14 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
       {/* Matriz de quadrados minúsculos e transparentes sobre o vídeo */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none opacity-[0.22]"
+        className="absolute inset-0 pointer-events-none opacity-[0.14]"
         style={{
-          backgroundImage: "linear-gradient(to right, rgba(216, 206, 188, 0.9) 2px, transparent 2px)",
-          backgroundSize: "22px 22px",
-          WebkitMaskImage: "linear-gradient(to bottom, #000 2px, transparent 2px)",
-          WebkitMaskSize: "22px 22px",
-          maskImage: "linear-gradient(to bottom, #000 2px, transparent 2px)",
-          maskSize: "22px 22px",
+          backgroundImage: "linear-gradient(to right, rgba(216, 206, 188, 0.9) 1px, transparent 1px)",
+          backgroundSize: "18px 18px",
+          WebkitMaskImage: "linear-gradient(to bottom, #000 1px, transparent 1px)",
+          WebkitMaskSize: "18px 18px",
+          maskImage: "linear-gradient(to bottom, #000 1px, transparent 1px)",
+          maskSize: "18px 18px",
         }}
       />
 
