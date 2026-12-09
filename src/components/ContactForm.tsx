@@ -4,7 +4,7 @@ import { ShieldAlert } from "lucide-react";
 export default function ContactForm() {
   return (
     <section id="contato" className="py-24 bg-white relative">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-8 lg:px-12">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
