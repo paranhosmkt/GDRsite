@@ -9,7 +9,7 @@ interface HeroProps {
 
 // Vídeo de fundo do hero. Coloque o arquivo em public/videos/ com este nome
 // (MP4 H.264, sem áudio, 10 a 20 s, idealmente abaixo de 4 MB).
-const HERO_VIDEO = "/videos/hero%20(3).mp4";
+const HERO_VIDEO = "/videos/hero-ate-10MB.mp4";
 
 export default function Hero({ onLearnMore, onContact }: HeroProps) {
   const [heroTitle, setHeroTitle] = useState("Advocacia empresarial em Santa Catarina desde 1967");
