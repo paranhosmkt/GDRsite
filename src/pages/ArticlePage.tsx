@@ -153,7 +153,7 @@ export default function ArticlePage() {
   return (
     <article className="pt-36 sm:pt-44 md:pt-48 pb-20 min-h-screen bg-white text-gdr-dark font-sans selection:bg-gdr-beige selection:text-gdr-dark">
       {/* Container */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Navigation Breadcrumb & Back */}
         <div className="mb-8 flex items-center justify-between border-b border-gdr-border pb-4">
           <Link
