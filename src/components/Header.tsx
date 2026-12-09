@@ -54,7 +54,6 @@ export default function Header({ activeSection }: HeaderProps) {
   const navItems = [
     { label: "Áreas de Atuação", id: "atuacao" },
     { label: "Profissionais", id: "equipe" },
-    { label: "Temas em Destaque", id: "portfolio" },
     { label: "Conhecimento", id: "materiais" },
     { label: "O Escritório", id: "sobre" },
   ];
@@ -109,7 +108,7 @@ export default function Header({ activeSection }: HeaderProps) {
                 width={344}
                 height={82}
                 fetchPriority="high"
-                className="h-8 sm:h-10 lg:h-11 w-auto object-contain transition-all duration-300"
+                className="h-7 sm:h-8 lg:h-9 w-auto object-contain transition-all duration-300"
                 onError={() => {
                   setHasLogoError(true);
                 }}
