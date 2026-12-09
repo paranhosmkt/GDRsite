@@ -7,10 +7,12 @@ interface HeaderProps {
   activeSection: string;
 }
 
+const HEADER_LOGO = "/images/logo/gdr-logo-cinza-escuro.svg";
+
 export default function Header({ activeSection }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [logoUrl, setLogoUrl] = useState<string | null>(null);
+  const [logoUrl, setLogoUrl] = useState<string | null>(HEADER_LOGO);
   const [hasLogoError, setHasLogoError] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -24,7 +26,7 @@ export default function Header({ activeSection }: HeaderProps) {
           return;
         }
       }
-      setLogoUrl("https://i.ibb.co/dsRmcWG3/Logo-GDR-2.png");
+      setLogoUrl(HEADER_LOGO);
     });
   }, []);
 
@@ -93,7 +95,10 @@ export default function Header({ activeSection }: HeaderProps) {
               <img
                 src={logoUrl}
                 alt="Gouvêa dos Reis Advogados"
-                className="h-24 w-auto object-contain transition-all duration-300"
+                width={344}
+                height={82}
+                fetchPriority="high"
+                className="h-10 sm:h-12 lg:h-14 w-auto object-contain transition-all duration-300"
                 onError={() => {
                   setHasLogoError(true);
                 }}
