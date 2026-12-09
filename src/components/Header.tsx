@@ -95,7 +95,7 @@ export default function Header({ activeSection }: HeaderProps) {
             : "bg-transparent py-6 md:py-8"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between font-sans">
+        <div className="max-w-7xl mx-auto px-8 lg:px-12 flex items-center justify-between font-sans">
           {/* Logo representation */}
           <div
             className="flex items-center space-x-3 cursor-pointer group"
