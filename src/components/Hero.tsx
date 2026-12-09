@@ -86,7 +86,7 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
       )}
 
       {/* Fade do preto: sólido à esquerda, abrindo para o vídeo à direita */}
-      <div className="absolute inset-0 pointer-events-none bg-gdr-dark/75 lg:bg-transparent lg:bg-gradient-to-r lg:from-gdr-dark lg:from-35% lg:via-gdr-dark/80 lg:via-60% lg:to-gdr-dark/25" />
+      <div className="absolute inset-0 pointer-events-none bg-gdr-dark/65 lg:bg-transparent lg:bg-gradient-to-r lg:from-gdr-dark/90 lg:from-35% lg:via-gdr-dark/65 lg:via-60% lg:to-gdr-dark/15" />
       <div className="absolute inset-x-0 bottom-0 h-40 pointer-events-none bg-gradient-to-t from-gdr-dark/80 to-transparent" />
 
       {/* Matriz de quadrados minúsculos e transparentes sobre o vídeo */}
