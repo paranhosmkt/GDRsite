@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import Hero from "../components/Hero";
 import About from "../components/About";
 import PracticeAreas from "../components/PracticeAreas";
+import AreasMarquee from "../components/AreasMarquee";
 import Team from "../components/Team";
 import Portfolio from "../components/Portfolio";
 import KeyFeatures from "../components/KeyFeatures";
@@ -55,6 +56,7 @@ export default function HomePage({ defaultSection }: HomePageProps = {}) {
         onLearnMore={() => scrollToSection("atuacao")}
         onContact={() => scrollToSection("contato")}
       />
+      <AreasMarquee />
       <About />
       <PracticeAreas />
       <Team />
