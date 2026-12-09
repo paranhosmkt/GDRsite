@@ -35,7 +35,7 @@ export default function PracticeAreas() {
 
   return (
     <section id="atuacao" className="py-24 bg-white relative">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-8 lg:px-12">
         
         {/* Editorial Heading */}
         <div className="text-center md:text-left mb-16 border-b border-gdr-border pb-8">
