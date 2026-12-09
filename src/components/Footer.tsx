@@ -72,7 +72,7 @@ export default function Footer() {
         <div className="absolute top-0 right-2/3 w-[1px] h-full bg-white" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-8 lg:px-12 relative z-10">
         
         {/* SECTOR A: SEALS AND CERTIFICATES (9 SELOS DO ESCRITÓRIO) */}
         <div className="border-b border-white/10 pb-12 mb-16">
