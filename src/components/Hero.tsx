@@ -89,13 +89,19 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
       <div className="absolute inset-0 pointer-events-none bg-gdr-dark/75 lg:bg-transparent lg:bg-gradient-to-r lg:from-gdr-dark lg:from-35% lg:via-gdr-dark/80 lg:via-60% lg:to-gdr-dark/25" />
       <div className="absolute inset-x-0 bottom-0 h-40 pointer-events-none bg-gradient-to-t from-gdr-dark/80 to-transparent" />
 
-      {/* Editorial delicate background grid (golden geometry line assets) */}
-      <div className="absolute inset-0 pointer-events-none opacity-10">
-        <div className="absolute top-0 left-1/4 w-[1px] h-full bg-gradient-to-b from-gdr-beige to-transparent" />
-        <div className="absolute top-0 left-2/3 w-[1px] h-full bg-gradient-to-b from-gdr-beige to-transparent" />
-        <div className="absolute top-1/3 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gdr-beige to-transparent" />
-        <div className="absolute top-2/3 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gdr-beige to-transparent" />
-      </div>
+      {/* Matriz de quadrados minúsculos e transparentes sobre o vídeo */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none opacity-[0.22]"
+        style={{
+          backgroundImage: "linear-gradient(to right, rgba(216, 206, 188, 0.9) 2px, transparent 2px)",
+          backgroundSize: "22px 22px",
+          WebkitMaskImage: "linear-gradient(to bottom, #000 2px, transparent 2px)",
+          WebkitMaskSize: "22px 22px",
+          maskImage: "linear-gradient(to bottom, #000 2px, transparent 2px)",
+          maskSize: "22px 22px",
+        }}
+      />
 
       <div className="max-w-7xl mx-auto px-8 lg:px-12 relative z-10 w-full flex-grow flex flex-col justify-center pb-10 lg:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
