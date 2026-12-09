@@ -314,7 +314,7 @@ export default function Team() {
 
   return (
     <section id="equipe" className="py-24 bg-white border-b border-gdr-border relative scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-8 lg:px-12">
         
         {/* Section Header */}
         <div className="text-center md:text-left mb-16 border-b border-gdr-border pb-8 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
