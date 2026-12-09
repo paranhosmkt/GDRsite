@@ -3,6 +3,7 @@ import { PRACTICE_AREAS } from "../data";
 import { PracticeArea } from "../types";
 import { Check, ChevronRight, FileText, Scale } from "lucide-react";
 import { getPracticeAreas } from "../lib/sanity";
+import { SELECT_AREA_EVENT } from "./AreasMarquee";
 
 export default function PracticeAreas() {
   const [areas, setAreas] = useState<PracticeArea[]>(PRACTICE_AREAS);
@@ -18,6 +19,16 @@ export default function PracticeAreas() {
         }
       }
     });
+  }, []);
+
+  // Abre a área clicada na faixa rolante abaixo do hero
+  useEffect(() => {
+    const onSelect = (event: Event) => {
+      const id = (event as CustomEvent<string>).detail;
+      if (id) setSelectedAreaId(id);
+    };
+    window.addEventListener(SELECT_AREA_EVENT, onSelect);
+    return () => window.removeEventListener(SELECT_AREA_EVENT, onSelect);
   }, []);
 
   const selectedArea = areas.find((area) => area.id === selectedAreaId) || areas[0] || PRACTICE_AREAS[0];
