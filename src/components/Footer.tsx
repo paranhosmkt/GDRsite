@@ -5,8 +5,10 @@ import { getPageAssets, getSanityImageUrl, SanitySeal, getOfficeAddresses } from
 import { OfficeAddress } from "../types";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 
+const FOOTER_LOGO = "/images/logo/gdr-logo-branco.svg";
+
 export default function Footer() {
-  const [logoUrl, setLogoUrl] = useState<string | null>(null);
+  const [logoUrl, setLogoUrl] = useState<string | null>(FOOTER_LOGO);
   const [hasLogoError, setHasLogoError] = useState(false);
   const [seals, setSeals] = useState<SanitySeal[]>([]);
   const [addresses, setAddresses] = useState<OfficeAddress[]>(OFFICE_ADDRESSES);
@@ -21,16 +23,16 @@ export default function Footer() {
           if (fLogo) {
             setLogoUrl(fLogo);
           } else {
-            setLogoUrl("https://i.ibb.co/BVfcbNR8/Logo-GDR-1.png");
+            setLogoUrl(FOOTER_LOGO);
           }
         } else {
-          setLogoUrl("https://i.ibb.co/BVfcbNR8/Logo-GDR-1.png");
+          setLogoUrl(FOOTER_LOGO);
         }
         if (assets.seals && assets.seals.length > 0) {
           setSeals(assets.seals);
         }
       } else {
-        setLogoUrl("https://i.ibb.co/BVfcbNR8/Logo-GDR-1.png");
+        setLogoUrl(FOOTER_LOGO);
       }
     });
 
@@ -155,7 +157,10 @@ export default function Footer() {
                   <img
                     src={logoUrl}
                     alt="Gouvêa dos Reis Advogados"
-                    className="max-h-32 w-auto object-contain brightness-0 invert opacity-90 hover:opacity-100 transition-opacity duration-300"
+                    width={344}
+                    height={82}
+                    loading="lazy"
+                    className="h-14 md:h-16 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-opacity duration-300"
                     onError={() => {
                       setHasLogoError(true);
                     }}
