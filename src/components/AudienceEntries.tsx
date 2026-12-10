@@ -10,13 +10,13 @@ import { SELECT_AREA_EVENT } from "./AreasMarquee";
 const ENTRIES = [
   {
     id: "empresas",
-    eyebrow: "Empresas",
     title: "Para empresas",
     description:
       "Consultivo e contencioso nas questões do dia a dia e nas decisões estratégicas do negócio.",
     image:
-      "https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&w=1200&q=70",
-    imageAlt: "Sala de reuniões corporativa com mesa longa e janelas amplas",
+      "https://images.unsplash.com/photo-1778594802738-afd08c515d0e?auto=format&fit=crop&w=1200&q=70",
+    imagePosition: "object-[center_75%]",
+    imageAlt: "Empresário de terno, de costas, olhando a cidade pela janela de vidro do escritório",
     cta: "Ver áreas para empresas",
     areaIds: [
       "trabalhista-empresarial",
@@ -31,13 +31,13 @@ const ENTRIES = [
   },
   {
     id: "familias",
-    eyebrow: "Famílias e patrimônio",
     title: "Para famílias e patrimônio",
     description:
       "Planejamento sucessório, organização do patrimônio e questões de família, tratados com discrição.",
     image:
-      "https://images.unsplash.com/photo-1559054109-82d938dac629?auto=format&fit=crop&w=1200&q=70",
-    imageAlt: "Família de três gerações sentada lado a lado, olhando a paisagem das montanhas",
+      "https://images.unsplash.com/photo-1629885342406-2c8bc2bd7e8b?auto=format&fit=crop&crop=focalpoint&fp-x=0.42&fp-y=0.6&fp-z=1.6&w=1100&h=1220&q=70",
+    imagePosition: "object-center",
+    imageAlt: "Família abraçada ao ar livre no fim de tarde, com um bebê sorrindo no colo do pai",
     cta: "Ver áreas para famílias",
     areaIds: [
       "sucessao-familiar",
@@ -73,16 +73,12 @@ export default function AudienceEntries() {
   return (
     <section id="para-quem" aria-labelledby="para-quem-titulo" className="bg-white py-20 lg:py-24">
       <div className="max-w-7xl mx-auto px-8 lg:px-12">
-        <div className="mb-10 lg:mb-12 border-l-2 border-gdr-beige pl-6">
-          <p className="text-[11px] uppercase tracking-[0.25em] text-gdr-dark/60 font-medium">
-            Como podemos ajudar
-          </p>
+        <div className="mb-8 lg:mb-10 border-l-2 border-gdr-beige pl-6">
           <h2
             id="para-quem-titulo"
-            className="mt-2 text-2xl sm:text-3xl font-sans font-light text-gdr-dark leading-tight"
+            className="text-lg sm:text-xl font-sans font-light text-gdr-dark leading-tight"
           >
-            Atuação para <span className="font-baskerville-italic text-gdr-beige">empresas</span> e{" "}
-            <span className="font-baskerville-italic text-gdr-beige">famílias</span>
+            Atuação para empresas e famílias
           </h2>
         </div>
 
@@ -95,25 +91,22 @@ export default function AudienceEntries() {
             return (
               <article
                 key={entry.id}
-                className="group relative min-h-[440px] lg:min-h-[500px] overflow-hidden bg-gdr-dark text-white flex flex-col justify-end"
+                className="group relative min-h-[480px] lg:min-h-[560px] overflow-hidden bg-gdr-dark text-white flex flex-col justify-end"
               >
                 <img
                   src={entry.image}
                   alt={entry.imageAlt}
                   loading="lazy"
                   decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
+                  className={`absolute inset-0 w-full h-full object-cover ${entry.imagePosition} transition-transform duration-[1200ms] ease-out group-hover:scale-105`}
                 />
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-gdr-dark via-gdr-dark/70 to-gdr-dark/10"
+                  className="absolute inset-0 bg-gradient-to-t from-gdr-dark from-10% via-gdr-dark/85 via-50% to-gdr-dark/30"
                   aria-hidden="true"
                 />
 
                 <div className="relative z-10 p-8 lg:p-10 space-y-5">
                   <div className="space-y-3">
-                    <p className="text-[11px] uppercase tracking-[0.25em] text-gdr-beige font-medium">
-                      {entry.eyebrow}
-                    </p>
                     <h3 className="text-2xl lg:text-3xl font-sans font-light leading-tight">
                       {entry.title}
                     </h3>
