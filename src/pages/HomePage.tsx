@@ -4,6 +4,7 @@ import Hero from "../components/Hero";
 import About from "../components/About";
 import PracticeAreas from "../components/PracticeAreas";
 import AreasMarquee from "../components/AreasMarquee";
+import AudienceEntries from "../components/AudienceEntries";
 import Team from "../components/Team";
 import Portfolio from "../components/Portfolio";
 import KeyFeatures from "../components/KeyFeatures";
@@ -57,6 +58,7 @@ export default function HomePage({ defaultSection }: HomePageProps = {}) {
         onContact={() => scrollToSection("contato")}
       />
       <AreasMarquee />
+      <AudienceEntries />
       <About />
       <PracticeAreas />
       <Team />
