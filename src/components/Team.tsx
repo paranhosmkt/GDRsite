@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Award, Search, ArrowRight } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FALLBACK_PROFESSIONALS, Professional, getProfessionals } from "../lib/team";
 
 type TeamMember = Professional;
@@ -175,7 +175,7 @@ export default function Team() {
                     </div>
 
                     <div className="pt-2 flex items-center space-x-3 text-[10px] tracking-widest uppercase font-mono text-gdr-beige font-semibold group-hover:translate-x-1.5 transition-transform duration-300">
-                      <span>Ver memorial</span>
+                      <Link to={`/profissionais/${activeFounder.slug}`} onClick={(e) => e.stopPropagation()}>Ver memorial</Link>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </div>
                   </div>
@@ -246,9 +246,9 @@ export default function Team() {
 
                             {/* View Full Bio Hover Overlay */}
                             <div className="absolute inset-0 bg-gdr-dark/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-3">
-                              <span className="text-[10px] tracking-widest text-white border border-white/30 px-3 py-1.5 hover:bg-white hover:text-gdr-dark transition-colors duration-300 uppercase font-sans font-medium">
+                              <Link to={`/profissionais/${member.slug}`} onClick={(e) => e.stopPropagation()} className="text-[10px] tracking-widest text-white border border-white/30 px-3 py-1.5 hover:bg-white hover:text-gdr-dark transition-colors duration-300 uppercase font-sans font-medium">
                                 Ver perfil
-                              </span>
+                              </Link>
                             </div>
                           </div>
 
@@ -332,9 +332,9 @@ export default function Team() {
 
                           {/* Hover Overlay */}
                           <div className="absolute inset-0 bg-gdr-dark/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-3">
-                            <span className="text-[10px] tracking-widest text-white border border-white/30 px-3 py-1.5 hover:bg-white hover:text-gdr-dark transition-colors duration-300 uppercase font-sans font-medium">
-                              Ver perfil
-                            </span>
+                            <Link to={`/profissionais/${member.slug}`} onClick={(e) => e.stopPropagation()} className="text-[10px] tracking-widest text-white border border-white/30 px-3 py-1.5 hover:bg-white hover:text-gdr-dark transition-colors duration-300 uppercase font-sans font-medium">
+                                Ver perfil
+                              </Link>
                           </div>
                         </div>
 
@@ -415,9 +415,9 @@ export default function Team() {
 
                           {/* Hover Overlay */}
                           <div className="absolute inset-0 bg-gdr-dark/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-3">
-                            <span className="text-[10px] tracking-widest text-white border border-white/30 px-3 py-1.5 hover:bg-white hover:text-gdr-dark transition-colors duration-300 uppercase font-sans font-medium">
-                              Ver perfil
-                            </span>
+                            <Link to={`/profissionais/${member.slug}`} onClick={(e) => e.stopPropagation()} className="text-[10px] tracking-widest text-white border border-white/30 px-3 py-1.5 hover:bg-white hover:text-gdr-dark transition-colors duration-300 uppercase font-sans font-medium">
+                                Ver perfil
+                              </Link>
                           </div>
                         </div>
 
