@@ -1,14 +1,60 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import {
-  FALLBACK_PROFESSIONALS,
-  Professional,
-  getProfessionals,
-  isLegalProfessional,
-} from "../lib/team";
+import { FALLBACK_PROFESSIONALS, Professional, getProfessionals } from "../lib/team";
 
-// Galeria da home: foto, nome e área de cada advogado, com link para a página individual.
+// Linha de apoio do cartão: área para advogados, cargo para a equipe administrativa.
+function cardSubtitle(p: Professional): string {
+  if (p.category === "founder") return "Sócio fundador · In memoriam";
+  if (p.category === "administrativo") return p.role;
+  return p.area;
+}
+
+// Cartão usado na home e na página de profissionais: foto, nome e área.
+export function ProfessionalCard({ professional: p }: { professional: Professional }) {
+  const alwaysGray = p.category === "founder";
+  return (
+    <Link to={`/profissionais/${p.slug}`} className="group block">
+      <div className="relative aspect-[4/5] overflow-hidden bg-gdr-gray">
+        <img
+          src={p.imageUrl}
+          alt={p.name}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          className={`absolute inset-0 w-full h-full object-cover object-top grayscale transition-all duration-700 ease-out group-hover:scale-[1.03] ${
+            alwaysGray ? "" : "group-hover:grayscale-0"
+          }`}
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-gdr-dark/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+          aria-hidden="true"
+        />
+      </div>
+      <div className="pt-4 space-y-1">
+        <h3 className="text-sm sm:text-base font-sans font-medium text-gdr-dark group-hover:text-gdr-beige transition-colors">
+          {p.name}
+        </h3>
+        <p className="text-[11px] sm:text-xs text-gdr-dark/60 leading-snug line-clamp-2">{cardSubtitle(p)}</p>
+      </div>
+    </Link>
+  );
+}
+
+// Grade de cartões com o mesmo espaçamento da home.
+export function ProfessionalGrid({ professionals }: { professionals: Professional[] }) {
+  return (
+    <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-x-6 lg:gap-y-10">
+      {professionals.map((p) => (
+        <li key={p.slug}>
+          <ProfessionalCard professional={p} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Galeria da home: somente o corpo jurídico, com link para a página de cada advogado.
 export default function TeamGallery() {
   const [team, setTeam] = useState<Professional[]>(FALLBACK_PROFESSIONALS);
 
@@ -16,7 +62,7 @@ export default function TeamGallery() {
     getProfessionals().then(setTeam);
   }, []);
 
-  const professionals = team.filter(isLegalProfessional);
+  const lawyers = team.filter((p) => p.category === "juridico");
 
   return (
     <section id="equipe" aria-labelledby="equipe-titulo" className="bg-white pb-20 lg:pb-24 scroll-mt-20">
@@ -27,7 +73,7 @@ export default function TeamGallery() {
               id="equipe-titulo"
               className="text-lg sm:text-xl font-sans font-light text-gdr-dark leading-tight"
             >
-              Profissionais
+              Corpo jurídico
             </h2>
           </div>
           <Link
@@ -39,34 +85,7 @@ export default function TeamGallery() {
           </Link>
         </div>
 
-        <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-x-6 lg:gap-y-10">
-          {professionals.map((p) => (
-            <li key={p.slug}>
-              <Link to={`/profissionais/${p.slug}`} className="group block">
-                <div className="relative aspect-[4/5] overflow-hidden bg-gdr-gray">
-                  <img
-                    src={p.imageUrl}
-                    alt={p.name}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className="absolute inset-0 w-full h-full object-cover object-top grayscale transition-all duration-700 ease-out group-hover:grayscale-0 group-hover:scale-[1.03]"
-                  />
-                  <div
-                    className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-gdr-dark/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div className="pt-4 space-y-1">
-                  <h3 className="text-sm sm:text-base font-sans font-medium text-gdr-dark group-hover:text-gdr-beige transition-colors">
-                    {p.name}
-                  </h3>
-                  <p className="text-[11px] sm:text-xs text-gdr-dark/60 leading-snug line-clamp-2">{p.area}</p>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <ProfessionalGrid professionals={lawyers} />
       </div>
     </section>
   );
