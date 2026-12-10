@@ -5,7 +5,7 @@ import About from "../components/About";
 import PracticeAreas from "../components/PracticeAreas";
 import AreasMarquee from "../components/AreasMarquee";
 import AudienceEntries from "../components/AudienceEntries";
-import Team from "../components/Team";
+import TeamGallery from "../components/TeamGallery";
 import Portfolio from "../components/Portfolio";
 import KeyFeatures from "../components/KeyFeatures";
 import ContactForm from "../components/ContactForm";
@@ -59,9 +59,9 @@ export default function HomePage({ defaultSection }: HomePageProps = {}) {
       />
       <AreasMarquee />
       <AudienceEntries />
+      <TeamGallery />
       <About />
       <PracticeAreas />
-      <Team />
       <Portfolio />
       <KeyFeatures />
       <ContactForm />
