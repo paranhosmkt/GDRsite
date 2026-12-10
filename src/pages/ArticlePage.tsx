@@ -22,7 +22,7 @@ import { findMaterialByIdOrSlug } from "../lib/sanity";
 function getYouTubeEmbedUrl(url?: string): string | null {
   if (!url) return null;
   const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
-  return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+  return match ? `https://www.youtube-nocookie.com/embed/${match[1]}` : null;
 }
 
 export default function ArticlePage() {

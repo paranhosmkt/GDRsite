@@ -4,6 +4,7 @@ import { Mail, Phone, Clock } from "lucide-react";
 import { getPageAssets, getSanityImageUrl, SanitySeal, getOfficeAddresses } from "../lib/sanity";
 import { OfficeAddress } from "../types";
 import { useLocation, useNavigate, Link } from "react-router-dom";
+import { openCookiePreferences } from "../lib/consent";
 
 const FOOTER_LOGO = "/images/logo/gdr-logo-branco.svg";
 
@@ -259,8 +260,16 @@ export default function Footer() {
             </Link>
           </div>
           
-          <div className="text-right text-[9px] text-[#fafafa]/30">
-            Termos de Uso &bull; Privacidade LGPD &bull; OAB Compliant
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-3 gap-y-1 text-[11px] text-[#fafafa]/60">
+            <Link to="/privacidade" className="hover:text-gdr-beige transition-colors">
+              Política de Privacidade
+            </Link>
+            <span aria-hidden="true">&bull;</span>
+            <button type="button" onClick={openCookiePreferences} className="uppercase tracking-widest hover:text-gdr-beige transition-colors cursor-pointer">
+              Preferências de cookies
+            </button>
+            <span aria-hidden="true">&bull;</span>
+            <span>OAB Compliant</span>
           </div>
         </div>
 

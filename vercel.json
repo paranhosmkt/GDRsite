@@ -95,6 +95,21 @@
       "source": "/page-sitemap.xml",
       "destination": "/sitemap.xml",
       "permanent": true
+    },
+    {
+      "source": "/politica-de-privacidade",
+      "destination": "/privacidade",
+      "permanent": true
+    },
+    {
+      "source": "/privacidade-lgpd",
+      "destination": "/privacidade",
+      "permanent": true
+    },
+    {
+      "source": "/lgpd",
+      "destination": "/privacidade",
+      "permanent": true
     }
   ],
   "headers": [
