@@ -31,6 +31,50 @@ function contentImage(item: SanityMaterial): string | undefined {
   return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : undefined;
 }
 
+// "Advogada Imobiliária • OAB/SC 31.120" -> "Advogada Imobiliária"
+function cleanRole(role?: string): string {
+  return (role || "")
+    .split("•")[0]
+    .replace(/\s*OAB\/[A-Z]{2}\s*[\d.]+/gi, "")
+    .trim();
+}
+
+function truncate(text: string, max: number): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
+}
+
+function absoluteUrl(src: string): string {
+  if (src.startsWith("http")) return src;
+  return `${window.location.origin}${src.startsWith("/") ? "" : "/"}${src}`;
+}
+
+// Cria ou atualiza uma tag <meta>/<link> do <head> e devolve uma função que desfaz a mudança.
+function setHeadTag(selector: string, create: () => HTMLElement, attr: string, value: string): () => void {
+  let el = document.head.querySelector<HTMLElement>(selector);
+  const existed = Boolean(el);
+  const previous = el?.getAttribute(attr) ?? null;
+  if (!el) {
+    el = create();
+    document.head.appendChild(el);
+  }
+  el.setAttribute(attr, value);
+  return () => {
+    if (!existed) el?.remove();
+    else if (previous !== null) el?.setAttribute(attr, previous);
+  };
+}
+
+function metaTag(key: "name" | "property", id: string) {
+  return () => {
+    const m = document.createElement("meta");
+    m.setAttribute(key, id);
+    return m;
+  };
+}
+
 function contentLink(item: SanityMaterial): string {
   if (item.category === "artigos" && item.slug) return `/artigo/${item.slug}`;
   return `/materiais/${item.slug || item.id}`;
@@ -63,11 +107,75 @@ export default function ProfessionalPage() {
     })).filter((g) => g.items.length > 0);
   }, [member, materials, team]);
 
+  // SEO: título, descrição, canonical, Open Graph e dados estruturados (os mesmos do prerender).
   useEffect(() => {
-    if (!member) return;
-    document.title = `${member.name} | Gouvêa dos Reis Advogados`;
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", `${member.name} — ${member.area}. Gouvêa dos Reis Advogados.`);
+    const undo: (() => void)[] = [];
+    const previousTitle = document.title;
+
+    if (!member) {
+      undo.push(setHeadTag('meta[name="robots"]', metaTag("name", "robots"), "content", "noindex"));
+      return () => undo.forEach((u) => u());
+    }
+
+    const url = `${window.location.origin}/profissionais/${member.slug}`;
+    const role = cleanRole(member.role);
+    const honorary = member.isHonorary || member.category === "founder";
+    const base = truncate(role ? `${member.name} – ${role}` : member.name, 58);
+    const title = `${base} | Gouvêa dos Reis Advogados`.length <= 70 ? `${base} | Gouvêa dos Reis Advogados` : `${base} | GDR Advogados`;
+    const description = truncate(
+      honorary
+        ? `${member.name}, sócio fundador do Gouvêa dos Reis Advogados em Florianópolis/SC. ${member.bio || ""}`
+        : `${member.name}${role ? `, ${role.toLowerCase()}` : ""} no Gouvêa dos Reis Advogados, em Florianópolis/SC.${member.area ? ` Atuação: ${member.area}.` : ""}`,
+      158
+    );
+    const image = absoluteUrl(member.imageUrl);
+
+    document.title = title;
+    undo.push(setHeadTag('meta[name="description"]', metaTag("name", "description"), "content", description));
+    undo.push(
+      setHeadTag('link[rel="canonical"]', () => Object.assign(document.createElement("link"), { rel: "canonical" }), "href", url)
+    );
+    undo.push(setHeadTag('meta[property="og:type"]', metaTag("property", "og:type"), "content", "profile"));
+    undo.push(setHeadTag('meta[property="og:title"]', metaTag("property", "og:title"), "content", title));
+    undo.push(setHeadTag('meta[property="og:description"]', metaTag("property", "og:description"), "content", description));
+    undo.push(setHeadTag('meta[property="og:url"]', metaTag("property", "og:url"), "content", url));
+    undo.push(setHeadTag('meta[property="og:image"]', metaTag("property", "og:image"), "content", image));
+
+    const person: Record<string, unknown> = {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": `${url}#person`,
+      name: member.name,
+      url,
+      image,
+      jobTitle: role || undefined,
+      description: member.bio ? truncate(member.bio, 300) : undefined,
+      email: member.email && !honorary ? `mailto:${member.email}` : undefined,
+      telephone: member.phone && !honorary ? member.phone : undefined,
+      worksFor: {
+        "@type": "LegalService",
+        name: "Gouvêa dos Reis Advogados",
+        url: `${window.location.origin}/`,
+        address: { "@type": "PostalAddress", addressLocality: "Florianópolis", addressRegion: "SC", addressCountry: "BR" },
+      },
+    };
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.dataset.seo = "professional";
+    script.textContent = JSON.stringify(person);
+    // O HTML pré-renderizado já traz o mesmo schema: evita duplicar na primeira carga.
+    const alreadyThere = Array.from(document.head.querySelectorAll('script[type="application/ld+json"]')).some((el) =>
+      (el.textContent || "").includes(`${url}#person`)
+    );
+    if (!alreadyThere) {
+      document.head.appendChild(script);
+      undo.push(() => script.remove());
+    }
+
+    return () => {
+      document.title = previousTitle;
+      undo.reverse().forEach((u) => u());
+    };
   }, [member]);
 
   if (!member) {
@@ -108,7 +216,10 @@ export default function ProfessionalPage() {
             <div className="relative aspect-[4/5] overflow-hidden bg-gdr-gray">
               <img
                 src={member.imageUrl}
-                alt={member.name}
+                alt={cleanRole(member.role) ? `${member.name}, ${cleanRole(member.role).toLowerCase()} do Gouvêa dos Reis Advogados` : member.name}
+                width={800}
+                height={1000}
+                fetchPriority="high"
                 referrerPolicy="no-referrer"
                 className={`absolute inset-0 w-full h-full object-cover object-top ${member.isHonorary ? "grayscale" : ""}`}
               />
