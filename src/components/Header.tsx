@@ -12,8 +12,8 @@ const HEADER_LOGO_LIGHT = "/images/logo/gdr-logo-branco.svg";
 
 // Rotas que abrem a home, cujo topo é o hero escuro com vídeo.
 const HOME_PATHS = new Set([
-  "/", "/sobre", "/atuacao", "/areas", "/areas-de-atuacao", "/equipe",
-  "/advogados", "/portfolio", "/contato", "/fale-conosco",
+  "/", "/sobre", "/atuacao", "/areas", "/areas-de-atuacao",
+  "/portfolio", "/contato", "/fale-conosco",
 ]);
 
 export default function Header({ activeSection }: HeaderProps) {
@@ -66,6 +66,8 @@ export default function Header({ activeSection }: HeaderProps) {
     setIsMobileMenuOpen(false);
     if (id === "materiais") {
       navigate("/materiais");
+    } else if (id === "equipe") {
+      navigate("/profissionais");
     } else {
       if (location.pathname !== "/") {
         navigate("/#" + id);
@@ -129,7 +131,7 @@ export default function Header({ activeSection }: HeaderProps) {
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center space-x-7">
             {navItems.map((item) => {
-              const isItemActive = activeSection === item.id || (item.id === "materiais" && (location.pathname.startsWith("/materiais") || location.pathname.startsWith("/blog") || location.pathname.startsWith("/artigo")));
+              const isItemActive = (activeSection === item.id && HOME_PATHS.has(location.pathname)) || (item.id === "equipe" && location.pathname.startsWith("/profissionais")) || (item.id === "materiais" && (location.pathname.startsWith("/materiais") || location.pathname.startsWith("/blog") || location.pathname.startsWith("/artigo")));
               return (
                 <button
                   key={item.id}
