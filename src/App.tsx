@@ -9,6 +9,8 @@ import MaterialsPage from "./pages/MaterialsPage";
 import ArticlePage from "./pages/ArticlePage";
 import MaterialRouteHandler from "./pages/MaterialRouteHandler";
 import BioPage from "./pages/BioPage";
+import ProfessionalsPage from "./pages/ProfessionalsPage";
+import ProfessionalPage from "./pages/ProfessionalPage";
 import { ArrowLeft, BookOpen, Users, Compass, Home } from "lucide-react";
 
 function checkIsBioRoute(pathname: string, hash: string, search: string): boolean {
@@ -159,7 +161,7 @@ function RouteFallback() {
             <span>Áreas de Atuação</span>
           </Link>
           <Link
-            to="/#equipe"
+            to="/profissionais"
             className="flex items-center space-x-3 p-3 bg-white border border-gdr-border hover:border-gdr-dark hover:bg-gdr-dark hover:text-white transition-all text-xs uppercase tracking-wider font-medium text-gdr-dark group"
           >
             <Users className="w-4 h-4 text-gdr-beige flex-shrink-0 group-hover:scale-110 transition-transform" />
@@ -196,8 +198,8 @@ function AppLayout() {
       document.title = "Sobre a GDR | Gouvêa dos Reis Advogados";
     } else if (norm === "/atuacao" || norm === "/areas" || norm === "/areas-de-atuacao") {
       document.title = "Áreas de Atuação | GDR Advogados";
-    } else if (norm === "/equipe" || norm === "/advogados") {
-      document.title = "Nossa Equipe | GDR Advogados";
+    } else if (norm === "/equipe" || norm === "/advogados" || norm === "/profissionais") {
+      document.title = "Profissionais | Gouvêa dos Reis Advogados";
     } else if (norm === "/portfolio") {
       document.title = "Portfólio | GDR Advogados";
     } else if (norm === "/contato" || norm === "/fale-conosco") {
@@ -207,7 +209,7 @@ function AppLayout() {
     }
     
     const handleScroll = () => {
-      const isHome = location.pathname === "/" || ["/sobre", "/atuacao", "/areas", "/equipe", "/advogados", "/portfolio", "/contato"].includes(norm);
+      const isHome = location.pathname === "/" || ["/sobre", "/atuacao", "/areas", "/portfolio", "/contato"].includes(norm);
       if (!isHome || isBioPage) return;
       const sections = ["hero", "sobre", "atuacao", "equipe", "portfolio", "contato"];
       const scrollPosition = window.scrollY + 250;
@@ -256,8 +258,10 @@ function AppLayout() {
         <Route path="/atuacao" element={<HomePage defaultSection="atuacao" />} />
         <Route path="/areas" element={<HomePage defaultSection="atuacao" />} />
         <Route path="/areas-de-atuacao" element={<HomePage defaultSection="atuacao" />} />
-        <Route path="/equipe" element={<HomePage defaultSection="equipe" />} />
-        <Route path="/advogados" element={<HomePage defaultSection="equipe" />} />
+        <Route path="/profissionais" element={<ProfessionalsPage />} />
+        <Route path="/profissionais/:slug" element={<ProfessionalPage />} />
+        <Route path="/equipe" element={<ProfessionalsPage />} />
+        <Route path="/advogados" element={<ProfessionalsPage />} />
         <Route path="/portfolio" element={<HomePage defaultSection="portfolio" />} />
         <Route path="/contato" element={<HomePage defaultSection="contato" />} />
         <Route path="/fale-conosco" element={<HomePage defaultSection="contato" />} />
