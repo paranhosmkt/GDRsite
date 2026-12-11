@@ -3,7 +3,8 @@ import { ArrowRight } from "lucide-react";
 import { PRACTICE_AREAS } from "../data";
 import { PracticeArea } from "../types";
 import { getPracticeAreas } from "../lib/sanity";
-import { SELECT_AREA_EVENT } from "./AreasMarquee";
+import { Link } from "react-router-dom";
+import { areaPath } from "../lib/areas";
 
 // Duas entradas logo abaixo do hero: quem chega entende em segundos
 // se o escritório atende uma empresa ou uma família.
@@ -61,8 +62,8 @@ export default function AudienceEntries() {
 
   const titleOf = (id: string) => areas.find((a) => a.id === id)?.title;
 
-  const openArea = (id: string) => {
-    window.dispatchEvent(new CustomEvent(SELECT_AREA_EVENT, { detail: id }));
+  // Rola até a grade de áreas de atuação.
+  const showAreas = () => {
     const target = document.getElementById("atuacao");
     if (target) {
       const top = target.getBoundingClientRect().top + window.scrollY - 85; // altura do cabeçalho
@@ -116,20 +117,19 @@ export default function AudienceEntries() {
                   <ul className="flex flex-wrap gap-x-4 gap-y-2 max-w-lg">
                     {entryAreas.map((area) => (
                       <li key={area.id}>
-                        <button
-                          type="button"
-                          onClick={() => openArea(area.id)}
-                          className="text-xs text-white/80 hover:text-gdr-beige underline-offset-4 hover:underline transition-colors cursor-pointer"
+                        <Link
+                          to={areaPath(area)}
+                          className="text-xs text-white/80 hover:text-gdr-beige underline-offset-4 hover:underline transition-colors"
                         >
                           {area.title}
-                        </button>
+                        </Link>
                       </li>
                     ))}
                   </ul>
 
                   <button
                     type="button"
-                    onClick={() => openArea(entry.areaIds[0])}
+                    onClick={showAreas}
                     className="inline-flex items-center gap-2 border border-white/50 hover:border-white hover:bg-white hover:text-gdr-dark px-5 py-3 text-[10px] sm:text-xs uppercase tracking-widest font-semibold transition-colors cursor-pointer"
                   >
                     {entry.cta}
