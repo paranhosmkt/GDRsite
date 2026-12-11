@@ -16,12 +16,10 @@ export const OFFICE_DESCRIPTION =
 export const OFFICE_IMAGE =
   "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=70";
 
-// Mesmo vídeo do topo da home (sem áudio). Se houver outro no CMS (heroVideo), ele é usado.
+// Mesmo vídeo do topo da home. Se houver outro no CMS (heroVideo), ele é usado.
+// Na home ele toca sempre mudo; na página do escritório o botão "Ativar áudio"
+// liga o som, que precisa estar no próprio arquivo.
 export const OFFICE_VIDEO = "/videos/hero-ate-10MB.mp4";
-
-// Documentário "Nossa história" no YouTube, com áudio: toca no lugar do vídeo
-// sem som quando o visitante clica em "Ativar áudio".
-export const OFFICE_DOCUMENTARY_ID = "wq9HqfMVVCU";
 
 export const OFFICE_INTRO =
   "Advocacia em Florianópolis desde 1967, com atendimento consultivo e contencioso para empresas, famílias e clientes individuais.";
