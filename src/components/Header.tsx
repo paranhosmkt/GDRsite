@@ -59,7 +59,11 @@ export default function Header({ activeSection }: HeaderProps) {
   ];
 
   // No topo da home o cabeçalho fica sobre o hero escuro: logo e textos em branco.
-  const onDarkHero = !isScrolled && !isMobileMenuOpen && HOME_PATHS.has(location.pathname);
+  // Páginas que começam com imagem escura: home e páginas de cada área de atuação.
+  const onDarkHero =
+    !isScrolled &&
+    !isMobileMenuOpen &&
+    (HOME_PATHS.has(location.pathname) || /^\/areas-de-atuacao\/[^/]+\/?$/.test(location.pathname));
   const currentLogo = logoUrl === HEADER_LOGO && onDarkHero ? HEADER_LOGO_LIGHT : logoUrl;
 
   const handleLinkClick = (id: string) => {
@@ -131,7 +135,7 @@ export default function Header({ activeSection }: HeaderProps) {
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center space-x-7">
             {navItems.map((item) => {
-              const isItemActive = (activeSection === item.id && HOME_PATHS.has(location.pathname)) || (item.id === "equipe" && location.pathname.startsWith("/profissionais")) || (item.id === "materiais" && (location.pathname.startsWith("/materiais") || location.pathname.startsWith("/blog") || location.pathname.startsWith("/artigo")));
+              const isItemActive = (activeSection === item.id && HOME_PATHS.has(location.pathname)) || (item.id === "equipe" && location.pathname.startsWith("/profissionais")) || (item.id === "atuacao" && location.pathname.startsWith("/areas-de-atuacao/")) || (item.id === "materiais" && (location.pathname.startsWith("/materiais") || location.pathname.startsWith("/blog") || location.pathname.startsWith("/artigo")));
               return (
                 <button
                   key={item.id}
