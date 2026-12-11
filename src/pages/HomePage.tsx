@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Hero from "../components/Hero";
-import About from "../components/About";
 import PracticeAreas from "../components/PracticeAreas";
 import AreasMarquee from "../components/AreasMarquee";
 import AudienceEntries from "../components/AudienceEntries";
@@ -60,7 +59,6 @@ export default function HomePage({ defaultSection }: HomePageProps = {}) {
       <AreasMarquee />
       <AudienceEntries />
       <TeamGallery />
-      <About />
       <PracticeAreas />
       <Portfolio />
       <KeyFeatures />
