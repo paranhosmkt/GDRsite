@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Menu, X, ChevronRight } from "lucide-react";
 import { getPageAssets, getSanityImageUrl } from "../lib/sanity";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { OFFICE_PATH, OFFICE_PATHS } from "../lib/office";
 
 interface HeaderProps {
   activeSection: string;
@@ -12,7 +13,7 @@ const HEADER_LOGO_LIGHT = "/images/logo/gdr-logo-branco.svg";
 
 // Rotas que abrem a home, cujo topo é o hero escuro com vídeo.
 const HOME_PATHS = new Set([
-  "/", "/sobre", "/atuacao", "/areas", "/areas-de-atuacao",
+  "/", "/atuacao", "/areas", "/areas-de-atuacao",
   "/portfolio", "/contato", "/fale-conosco",
 ]);
 
@@ -63,7 +64,9 @@ export default function Header({ activeSection }: HeaderProps) {
   const onDarkHero =
     !isScrolled &&
     !isMobileMenuOpen &&
-    (HOME_PATHS.has(location.pathname) || /^\/areas-de-atuacao\/[^/]+\/?$/.test(location.pathname));
+    (HOME_PATHS.has(location.pathname) ||
+      OFFICE_PATHS.has(location.pathname) ||
+      /^\/areas-de-atuacao\/[^/]+\/?$/.test(location.pathname));
   const currentLogo = logoUrl === HEADER_LOGO && onDarkHero ? HEADER_LOGO_LIGHT : logoUrl;
 
   const handleLinkClick = (id: string) => {
@@ -72,6 +75,8 @@ export default function Header({ activeSection }: HeaderProps) {
       navigate("/materiais");
     } else if (id === "equipe") {
       navigate("/profissionais");
+    } else if (id === "sobre") {
+      navigate(OFFICE_PATH);
     } else {
       if (location.pathname !== "/") {
         navigate("/#" + id);
@@ -135,7 +140,7 @@ export default function Header({ activeSection }: HeaderProps) {
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center space-x-7">
             {navItems.map((item) => {
-              const isItemActive = (activeSection === item.id && HOME_PATHS.has(location.pathname)) || (item.id === "equipe" && location.pathname.startsWith("/profissionais")) || (item.id === "atuacao" && location.pathname.startsWith("/areas-de-atuacao/")) || (item.id === "materiais" && (location.pathname.startsWith("/materiais") || location.pathname.startsWith("/blog") || location.pathname.startsWith("/artigo")));
+              const isItemActive = (activeSection === item.id && HOME_PATHS.has(location.pathname)) || (item.id === "equipe" && location.pathname.startsWith("/profissionais")) || (item.id === "sobre" && OFFICE_PATHS.has(location.pathname)) || (item.id === "atuacao" && location.pathname.startsWith("/areas-de-atuacao/")) || (item.id === "materiais" && (location.pathname.startsWith("/materiais") || location.pathname.startsWith("/blog") || location.pathname.startsWith("/artigo")));
               return (
                 <button
                   key={item.id}
