@@ -134,14 +134,6 @@ const FALLBACK_JURIDICO: TeamMember[] = [
     bio: "Com mais de 10 anos de experiência em Direito Público, especialista em Gestão e Compliance Público, especialista em Auditoria em Licitações e Contratos, especialista em Desenvolvimento e Gestão de Projetos de Interesse Público. Atuou no Assessoramento Jurídico da Auditoria Geral do Estado do Pará (AGE/PA), em relação aos Processos Administrativos, Auditorias e Controle Interno. Foi Coordenador do Setor de Contencioso Judicial na Procuradoria Jurídica do Instituto de Gestão Previdenciária e Proteção Social do Estado do Pará (IGEPPS) e também coordenou o Núcleo de Controle Interno do IGEPPS, contribuindo para a obtenção do selo Pró-Gestão RPPS do Ministério da Previdência Social."
   },
   {
-    name: "Dra. Luciana Castro",
-    role: "Advogada Trabalhista",
-    email: "luciana@gdr.adv.br",
-    imageRef: "/images/equipe/Luciana-800.webp",
-    area: "Contratos de Trabalho, Direito Societário e Cível Geral",
-    bio: "Advogada dinâmica, com atuação estratégica em assessoria jurídica empresarial, voltada ao atendimento de múltiplas demandas, com foco nas áreas Cível e Trabalhista. Possui experiência em mapeamento de riscos operacionais, prevenção de passivos, blindagem jurídica e desenvolvimento de estratégias contratuais voltadas à segurança e eficiência do negócio."
-  },
-  {
     name: "Dra. Jill Becker",
     role: "Advogada Previdenciário e DPO",
     email: "jill@gdr.adv.br",
