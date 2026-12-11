@@ -12,6 +12,8 @@ import BioPage from "./pages/BioPage";
 import ProfessionalsPage from "./pages/ProfessionalsPage";
 import ProfessionalPage from "./pages/ProfessionalPage";
 import AreaPage from "./pages/AreaPage";
+import OfficePage from "./pages/OfficePage";
+import { OFFICE_ALIASES, OFFICE_PATH } from "./lib/office";
 import { ArrowLeft, BookOpen, Users, Compass, Home } from "lucide-react";
 
 function checkIsBioRoute(pathname: string, hash: string, search: string): boolean {
@@ -66,11 +68,6 @@ function RouteFallback() {
 
   // Section aliases typed directly into the URL bar (e.g. /sobre, /equipe, /contato)
   const sectionMap: Record<string, string> = {
-    "sobre": "sobre",
-    "sobre-nos": "sobre",
-    "quem-somos": "sobre",
-    "quemsomos": "sobre",
-    "historia": "sobre",
     "atuacao": "atuacao",
     "areas": "atuacao",
     "areas-de-atuacao": "atuacao",
@@ -195,8 +192,6 @@ function AppLayout() {
       document.title = "Conheça os materiais do Gouvêa dos Reis Advogados";
     } else if (norm === "/materiais" || norm === "/blog" || norm === "/artigos") {
       document.title = "Blog & Materiais Jurídicos | GDR Advogados";
-    } else if (norm === "/sobre") {
-      document.title = "Sobre a GDR | Gouvêa dos Reis Advogados";
     } else if (norm === "/atuacao" || norm === "/areas" || norm === "/areas-de-atuacao") {
       document.title = "Áreas de Atuação | GDR Advogados";
     } else if (norm === "/equipe" || norm === "/advogados" || norm === "/profissionais") {
@@ -210,7 +205,7 @@ function AppLayout() {
     }
     
     const handleScroll = () => {
-      const isHome = location.pathname === "/" || ["/sobre", "/atuacao", "/areas", "/portfolio", "/contato"].includes(norm);
+      const isHome = location.pathname === "/" || ["/atuacao", "/areas", "/portfolio", "/contato"].includes(norm);
       if (!isHome || isBioPage) return;
       const sections = ["hero", "sobre", "atuacao", "equipe", "portfolio", "contato"];
       const scrollPosition = window.scrollY + 250;
@@ -255,7 +250,10 @@ function AppLayout() {
         <Route path="/artigo/:slug" element={<ArticlePage />} />
 
         {/* Section Routes Accessible via Direct URL */}
-        <Route path="/sobre" element={<HomePage defaultSection="sobre" />} />
+        <Route path={OFFICE_PATH} element={<OfficePage />} />
+        {OFFICE_ALIASES.map((p) => (
+          <Route key={p} path={p} element={<OfficePage />} />
+        ))}
         <Route path="/atuacao" element={<HomePage defaultSection="atuacao" />} />
         <Route path="/areas" element={<HomePage defaultSection="atuacao" />} />
         <Route path="/areas-de-atuacao" element={<HomePage defaultSection="atuacao" />} />
