@@ -4,6 +4,7 @@ import { Mail, Phone, Clock } from "lucide-react";
 import { getPageAssets, getSanityImageUrl, SanitySeal, getOfficeAddresses } from "../lib/sanity";
 import { OfficeAddress } from "../types";
 import { useLocation, useNavigate, Link } from "react-router-dom";
+import { OFFICE_PATH } from "../lib/office";
 
 const FOOTER_LOGO = "/images/logo/gdr-logo-branco.svg";
 
@@ -46,6 +47,8 @@ export default function Footer() {
   const handleLinkClick = (id: string) => {
     if (id === "materiais") {
       navigate("/materiais");
+    } else if (id === "sobre") {
+      navigate(OFFICE_PATH);
     } else {
       if (location.pathname !== "/") {
         navigate("/#" + id);
