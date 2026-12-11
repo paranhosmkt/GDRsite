@@ -11,6 +11,18 @@ import {
   areaSeoTitle,
   matchesAreaTeam,
 } from "../src/lib/areas";
+import {
+  OFFICE_ALIASES,
+  OFFICE_DESCRIPTION,
+  OFFICE_HISTORY,
+  OFFICE_INTRO,
+  OFFICE_MISSION,
+  OFFICE_PATH,
+  OFFICE_PHILOSOPHY,
+  OFFICE_TITLE,
+  OFFICE_VALUES,
+  OFFICE_VISION,
+} from "../src/lib/office";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -642,6 +654,56 @@ if (practiceAreas.length > 0) {
 }
 console.log(`Prerendered ${sitemapAreaUrls.length} practice area pages.`);
 
+// 2d. Página "O Escritório" (história, filosofia, missão, visão e valores) e seus endereços antigos
+const officeUrl = `${SITE_URL}${OFFICE_PATH}`;
+{
+  const p = (t: string) => `<p>${escapeHtml(t)}</p>`;
+  const officeHtml =
+    `<main class="max-w-7xl mx-auto px-8 pt-36 pb-16">` +
+    `<h1>Gouvêa dos Reis Advogados</h1>${p(OFFICE_INTRO)}` +
+    `<h2>Nossa história</h2>${OFFICE_HISTORY.map(p).join("")}` +
+    `<h2>Filosofia</h2><h3>${escapeHtml(OFFICE_PHILOSOPHY.heading)}</h3>${p(OFFICE_PHILOSOPHY.text)}` +
+    `<h2>Missão</h2>${p(OFFICE_MISSION)}` +
+    `<h2>Visão</h2>${p(OFFICE_VISION)}` +
+    `<h2>Valores</h2><ul>${OFFICE_VALUES.map((v) => `<li><strong>${escapeHtml(v.title)}</strong>: ${escapeHtml(v.text)}</li>`).join("")}</ul>` +
+    `</main>`;
+  const officePage = generateHtmlWithMeta(templateHtml, {
+    title: OFFICE_TITLE,
+    rawTitle: true,
+    description: OFFICE_DESCRIPTION,
+    imageUrl: DEFAULT_SHARE_IMAGE,
+    url: officeUrl,
+    type: "website",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "@id": `${officeUrl}#webpage`,
+        url: officeUrl,
+        name: OFFICE_TITLE,
+        description: OFFICE_DESCRIPTION,
+        inLanguage: "pt-BR",
+        about: { ...ORGANIZATION_REF, foundingDate: "1967" },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "O escritório", item: officeUrl },
+        ],
+      },
+    ],
+    bodyHtml: officeHtml,
+  });
+  for (const route of [OFFICE_PATH, ...OFFICE_ALIASES]) {
+    const name = route.replace(/^\//, "");
+    ensureDirAndWriteFile(path.join(distDir, name, "index.html"), officePage);
+    ensureDirAndWriteFile(path.join(distDir, `${name}.html`), officePage);
+  }
+}
+console.log("Prerendered office page.");
+
 // 3. Process top-level pages
 const HOME_URL = "https://www.gdr.adv.br/";
 const staticPages: { route: string; title: string; description: string; canonical?: string }[] = [
@@ -661,12 +723,6 @@ const staticPages: { route: string; title: string; description: string; canonica
     title: "Profissionais",
     description: "Conheça os advogados e a equipe do Gouvêa dos Reis Advogados.",
     canonical: "https://www.gdr.adv.br/profissionais",
-  },
-  {
-    route: "sobre",
-    title: "Sobre o Escritório",
-    description: "Desde 1967 em Florianópolis: advocacia full service para empresas, famílias e clientes individuais.",
-    canonical: HOME_URL,
   },
   {
     route: "atuacao",
@@ -719,6 +775,7 @@ const sitemapEntries: { loc: string; lastmod?: string; priority: string }[] = [
   { loc: HOME_URL, lastmod: today, priority: "1.0" },
   { loc: "https://www.gdr.adv.br/materiais", lastmod: today, priority: "0.8" },
   { loc: "https://www.gdr.adv.br/profissionais", lastmod: today, priority: "0.8" },
+  { loc: officeUrl, lastmod: today, priority: "0.8" },
   ...sitemapProfessionalUrls.map((loc) => ({ loc, lastmod: today, priority: "0.7" })),
   ...sitemapAreaUrls.map((loc) => ({ loc, lastmod: today, priority: "0.8" })),
   ...Array.from(new Set(sitemapArticleUrls)).map((loc) => ({ loc, priority: "0.7" })),
