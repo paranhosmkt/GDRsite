@@ -4,6 +4,7 @@ import { Mail, Phone, Clock } from "lucide-react";
 import { getPageAssets, getSanityImageUrl, SanitySeal, getOfficeAddresses } from "../lib/sanity";
 import { OfficeAddress } from "../types";
 import { useLocation, useNavigate, Link } from "react-router-dom";
+import { OFFICE_PATH } from "../lib/office";
 
 const FOOTER_LOGO = "/images/logo/gdr-logo-branco.svg";
 
@@ -46,6 +47,8 @@ export default function Footer() {
   const handleLinkClick = (id: string) => {
     if (id === "materiais") {
       navigate("/materiais");
+    } else if (id === "sobre") {
+      navigate(OFFICE_PATH);
     } else {
       if (location.pathname !== "/") {
         navigate("/#" + id);
@@ -72,7 +75,7 @@ export default function Footer() {
         <div className="absolute top-0 right-2/3 w-[1px] h-full bg-white" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-8 lg:px-12 relative z-10">
         
         {/* SECTOR A: SEALS AND CERTIFICATES (9 SELOS DO ESCRITÓRIO) */}
         <div className="border-b border-white/10 pb-12 mb-16">

@@ -42,7 +42,7 @@ export default function Portfolio() {
 
   return (
     <section id="portfolio" className="py-24 bg-gdr-gray border-y border-gdr-border relative scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-8 lg:px-12">
         
         {/* Editorial Title Header */}
         <div className="text-center md:text-left mb-16 border-b border-gdr-border pb-8">

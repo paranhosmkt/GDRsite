@@ -2,12 +2,20 @@ import React, { useState, useEffect } from "react";
 import { Menu, X, ChevronRight } from "lucide-react";
 import { getPageAssets, getSanityImageUrl } from "../lib/sanity";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { OFFICE_PATH, OFFICE_PATHS } from "../lib/office";
 
 interface HeaderProps {
   activeSection: string;
 }
 
 const HEADER_LOGO = "/images/logo/gdr-logo-cinza-escuro.svg";
+const HEADER_LOGO_LIGHT = "/images/logo/gdr-logo-branco.svg";
+
+// Rotas que abrem a home, cujo topo é o hero escuro com vídeo.
+const HOME_PATHS = new Set([
+  "/", "/atuacao", "/areas", "/areas-de-atuacao",
+  "/portfolio", "/contato", "/fale-conosco",
+]);
 
 export default function Header({ activeSection }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -43,19 +51,32 @@ export default function Header({ activeSection }: HeaderProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // "Contato" é o sexto item do menu e aparece como botão de destaque.
   const navItems = [
-    { label: "Início", id: "hero" },
-    { label: "Sobre a GDR", id: "sobre" },
     { label: "Áreas de Atuação", id: "atuacao" },
-    { label: "Equipe", id: "equipe" },
-    { label: "Portfólio", id: "portfolio" },
-    { label: "Materiais", id: "materiais" },
+    { label: "Profissionais", id: "equipe" },
+    { label: "Conhecimento", id: "materiais" },
+    { label: "O Escritório", id: "sobre" },
   ];
+
+  // No topo da home o cabeçalho fica sobre o hero escuro: logo e textos em branco.
+  // Páginas que começam com imagem escura: home e páginas de cada área de atuação.
+  const onDarkHero =
+    !isScrolled &&
+    !isMobileMenuOpen &&
+    (HOME_PATHS.has(location.pathname) ||
+      OFFICE_PATHS.has(location.pathname) ||
+      /^\/areas-de-atuacao\/[^/]+\/?$/.test(location.pathname));
+  const currentLogo = logoUrl === HEADER_LOGO && onDarkHero ? HEADER_LOGO_LIGHT : logoUrl;
 
   const handleLinkClick = (id: string) => {
     setIsMobileMenuOpen(false);
     if (id === "materiais") {
       navigate("/materiais");
+    } else if (id === "equipe") {
+      navigate("/profissionais");
+    } else if (id === "sobre") {
+      navigate(OFFICE_PATH);
     } else {
       if (location.pathname !== "/") {
         navigate("/#" + id);
@@ -85,7 +106,7 @@ export default function Header({ activeSection }: HeaderProps) {
             : "bg-transparent py-6 md:py-8"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between font-sans">
+        <div className="max-w-7xl mx-auto px-8 lg:px-12 flex items-center justify-between font-sans">
           {/* Logo representation */}
           <div
             className="flex items-center space-x-3 cursor-pointer group"
@@ -93,12 +114,12 @@ export default function Header({ activeSection }: HeaderProps) {
           >
             {logoUrl && !hasLogoError ? (
               <img
-                src={logoUrl}
+                src={currentLogo || HEADER_LOGO}
                 alt="Gouvêa dos Reis Advogados"
                 width={344}
                 height={82}
                 fetchPriority="high"
-                className="h-10 sm:h-12 lg:h-14 w-auto object-contain transition-all duration-300"
+                className="h-7 sm:h-8 lg:h-9 w-auto object-contain transition-all duration-300"
                 onError={() => {
                   setHasLogoError(true);
                 }}
@@ -117,18 +138,22 @@ export default function Header({ activeSection }: HeaderProps) {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8">
+          <nav className="hidden lg:flex items-center space-x-7">
             {navItems.map((item) => {
-              const isItemActive = activeSection === item.id || (item.id === "materiais" && (location.pathname.startsWith("/materiais") || location.pathname.startsWith("/blog") || location.pathname.startsWith("/artigo")));
+              const isItemActive = (activeSection === item.id && HOME_PATHS.has(location.pathname)) || (item.id === "equipe" && location.pathname.startsWith("/profissionais")) || (item.id === "sobre" && OFFICE_PATHS.has(location.pathname)) || (item.id === "atuacao" && location.pathname.startsWith("/areas-de-atuacao/")) || (item.id === "materiais" && (location.pathname.startsWith("/materiais") || location.pathname.startsWith("/blog") || location.pathname.startsWith("/artigo")));
               return (
                 <button
                   key={item.id}
                   id={`nav-link-${item.id}`}
                   onClick={() => handleLinkClick(item.id)}
                   className={`text-xs uppercase tracking-widest font-medium transition-all duration-300 relative py-2 ${
-                    isItemActive
-                      ? "text-gdr-dark"
-                      : "text-gdr-dark/60 hover:text-gdr-dark"
+                    onDarkHero
+                      ? isItemActive
+                        ? "text-white"
+                        : "text-white/75 hover:text-white"
+                      : isItemActive
+                        ? "text-gdr-dark"
+                        : "text-gdr-dark/60 hover:text-gdr-dark"
                   }`}
                 >
                   {item.label}
@@ -147,7 +172,11 @@ export default function Header({ activeSection }: HeaderProps) {
             <button
               id="cta-agendar"
               onClick={() => handleLinkClick("contato")}
-              className="hidden sm:inline-flex items-center space-x-2 bg-gdr-dark hover:bg-gdr-beige text-white hover:text-gdr-dark font-sans text-xs uppercase tracking-widest px-5 py-3 transition-all duration-300 border border-gdr-dark group"
+              className={`hidden sm:inline-flex items-center space-x-2 font-sans text-xs uppercase tracking-widest px-5 py-3 transition-all duration-300 border group ${
+                onDarkHero
+                  ? "bg-transparent border-white/60 text-white hover:bg-white hover:text-gdr-dark hover:border-white"
+                  : "bg-gdr-dark border-gdr-dark text-white hover:bg-gdr-beige hover:text-gdr-dark"
+              }`}
             >
               <span>Contato</span>
               <ChevronRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -157,7 +186,7 @@ export default function Header({ activeSection }: HeaderProps) {
             <button
               id="mobile-menu-toggle"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 text-gdr-dark hover:text-gdr-beige transition-colors focus:outline-none"
+              className={`lg:hidden p-2 hover:text-gdr-beige transition-colors focus:outline-none ${onDarkHero ? "text-white" : "text-gdr-dark"}`}
               aria-label="Alternar Menu"
             >
               {isMobileMenuOpen ? (

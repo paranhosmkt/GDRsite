@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { ArrowDown } from "lucide-react";
 import { getPageTexts, getPageAssets, getSanityImageUrl } from "../lib/sanity";
 
@@ -7,13 +7,19 @@ interface HeroProps {
   onContact: () => void;
 }
 
+// Vídeo de fundo do hero. Coloque o arquivo em public/videos/ com este nome
+// (MP4 H.264, sem áudio, 10 a 20 s, idealmente abaixo de 4 MB).
+const HERO_VIDEO = "/videos/hero-ate-10MB.mp4";
+
 export default function Hero({ onLearnMore, onContact }: HeroProps) {
-  const [heroTitle, setHeroTitle] = useState("Segurança para avançar. Clareza para decidir. Parceria para crescer.");
+  const [heroTitle, setHeroTitle] = useState("Advocacia empresarial em Santa Catarina desde 1967");
   const [btn1Label, setBtn1Label] = useState("Nossa Atuação");
   const [btn1Link, setBtn1Link] = useState("");
   const [btn2Label, setBtn2Label] = useState("Contato");
   const [btn2Link, setBtn2Link] = useState("");
-  const [heroImage, setHeroImage] = useState("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1200");
+  const [heroVideo, setHeroVideo] = useState(HERO_VIDEO);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     getPageTexts().then((texts) => {
@@ -26,13 +32,33 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
       }
     });
     getPageAssets().then((assets) => {
-      if (assets?.heroImage) {
-        setHeroImage(getSanityImageUrl(assets.heroImage));
+      const customVideo = (assets as { heroVideo?: string } | null)?.heroVideo;
+      if (customVideo) {
+        setHeroVideo(getSanityImageUrl(customVideo));
       }
-    })
+    });
   }, []);
 
-  const sentences = heroTitle.split(".").map((s) => s.trim()).filter(Boolean);
+  // Respeita quem pediu menos movimento no sistema: o vídeo fica parado.
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => {
+      const video = videoRef.current;
+      if (!video) return;
+      if (media.matches) {
+        video.pause();
+      } else {
+        video.play().catch(() => {});
+      }
+    };
+    apply();
+    media.addEventListener("change", apply);
+    return () => media.removeEventListener("change", apply);
+  }, [heroVideo]);
+
+  // Destaque em itálico dourado no trecho "Santa Catarina", se ele estiver no título.
+  const HIGHLIGHT = "Santa Catarina";
+  const titleParts = heroTitle.split(HIGHLIGHT);
 
   const handleBtn1Click = () => btn1Link ? window.open(btn1Link, "_self") : onLearnMore();
   const handleBtn2Click = () => btn2Link ? window.open(btn2Link, "_self") : onContact();
@@ -40,90 +66,79 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
   return (
     <section
       id="hero"
-      className="relative min-h-screen bg-white pt-36 sm:pt-40 lg:pt-44 pb-16 flex flex-col justify-center overflow-hidden"
+      className="relative min-h-[calc(100svh-130px)] bg-gdr-dark text-white pt-28 sm:pt-32 pb-10 flex flex-col justify-center overflow-hidden"
     >
-      {/* Editorial delicate background grid (golden geometry line assets) */}
-      <div className="absolute inset-0 pointer-events-none opacity-20">
-        <div className="absolute top-0 left-1/4 w-[1px] h-full bg-gradient-to-b from-gdr-beige to-transparent" />
-        <div className="absolute top-0 left-2/3 w-[1px] h-full bg-gradient-to-b from-gdr-beige to-transparent" />
-        <div className="absolute top-1/3 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gdr-beige to-transparent" />
-        <div className="absolute top-2/3 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gdr-beige to-transparent" />
-      </div>
+      {/* Vídeo de fundo, mais visível à direita */}
+      {!videoFailed && (
+        <video
+          ref={videoRef}
+          className="absolute inset-y-0 right-0 h-full w-full lg:w-[78%] object-cover pointer-events-none"
+          src={heroVideo}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          tabIndex={-1}
+          onError={() => setVideoFailed(true)}
+        />
+      )}
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full flex-grow flex flex-col justify-center">
+      {/* Fade do preto: sólido à esquerda, abrindo para o vídeo à direita */}
+      <div className="absolute inset-0 pointer-events-none bg-gdr-dark/75 lg:bg-transparent lg:bg-gradient-to-r lg:from-gdr-dark lg:from-35% lg:via-gdr-dark/80 lg:via-60% lg:to-gdr-dark/25" />
+      <div className="absolute inset-x-0 bottom-0 h-40 pointer-events-none bg-gradient-to-t from-gdr-dark/80 to-transparent" />
+
+      {/* Matriz de quadrados minúsculos e transparentes sobre o vídeo */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none opacity-[0.14]"
+        style={{
+          backgroundImage: "linear-gradient(to right, rgba(216, 206, 188, 0.9) 1px, transparent 1px)",
+          backgroundSize: "18px 18px",
+          WebkitMaskImage: "linear-gradient(to bottom, #000 1px, transparent 1px)",
+          WebkitMaskSize: "18px 18px",
+          maskImage: "linear-gradient(to bottom, #000 1px, transparent 1px)",
+          maskSize: "18px 18px",
+        }}
+      />
+
+      <div className="max-w-7xl mx-auto px-8 lg:px-12 relative z-10 w-full flex-grow flex flex-col justify-center pb-2 lg:pb-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Main Copy Area */}
           <div className="lg:col-span-6 flex flex-col space-y-6 text-left">
             <div>
-              {/* Subtle gold badge */}
-              <div className="inline-flex items-center space-x-2 bg-gdr-gray border border-gdr-border px-3.5 py-1.5 mb-5">
-                <span className="w-1.5 h-1.5 rounded-full bg-gdr-beige animate-pulse" />
-                <span className="text-[9px] tracking-[0.3em] uppercase text-gdr-dark/80 font-semibold font-sans">
-                  Atuando há mais de 57 anos na advocacia
-                </span>
-              </div>
- 
-              {/* Sophisticated dual typography title (reduced size & simplified) */}
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-sans text-gdr-dark font-light leading-[1.35] tracking-tight">
-                {sentences.map((sentence, idx) => {
-                  const words = sentence.split(" ");
-                  if (words.length > 1) {
-                    const lastWord = words.pop();
-                    const remaining = words.join(" ");
-                    return (
-                      <React.Fragment key={idx}>
-                        {remaining} <span className="font-baskerville-italic text-gdr-beige">{lastWord}</span>.
-                        {idx < sentences.length - 1 && <br />}
-                      </React.Fragment>
-                    );
-                  }
-                  return (
-                    <React.Fragment key={idx}>
-                      {sentence}.
-                      {idx < sentences.length - 1 && <br />}
-                    </React.Fragment>
-                  );
-                })}
+              {/* Título principal (H1): serviço + região, para busca */}
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-sans text-white font-light leading-[1.2] tracking-tight max-w-xl text-balance">
+                {titleParts.map((part, idx) => (
+                  <React.Fragment key={idx}>
+                    {/* espaço fixo antes do ano: "desde 1967" nunca se separa */}
+                    {part.replace(/ (?=\d{4}\s*$)/, "\u00A0")}
+                    {idx < titleParts.length - 1 && (
+                      <span className="font-baskerville-italic text-gdr-beige">{HIGHLIGHT}</span>
+                    )}
+                  </React.Fragment>
+                ))}
               </h1>
             </div>
 
-            {/* Explanatory subtitle */}
-            <p className="text-xs sm:text-sm text-gdr-dark/70 font-light max-w-lg leading-relaxed">
-              O Gouvêa dos Reis Advogados consolida uma trajetória impecável unindo rigor analítico, discrição absoluta e soluções jurídicas sob medida para viabilizar decisões vitais ao setor corporativo.
-            </p>
- 
             {/* Hero CTA buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 pt-2">
               <button
                 id="hero-cta-atuacao"
                 onClick={handleBtn1Click}
-                className="bg-gdr-dark hover:bg-gdr-beige hover:text-gdr-dark text-white text-[10px] sm:text-xs uppercase tracking-widest font-semibold py-3.5 px-6 border border-gdr-dark flex items-center justify-center space-x-2 transition-all duration-300 transition-colors cursor-pointer"
+                className="bg-gdr-beige hover:bg-white text-gdr-dark text-[10px] sm:text-xs uppercase tracking-widest font-semibold py-3.5 px-6 border border-gdr-beige hover:border-white flex items-center justify-center space-x-2 transition-all duration-300 transition-colors cursor-pointer"
               >
                 <span>{btn1Label}</span>
               </button>
               <button
                 id="hero-cta-reuniao"
                 onClick={handleBtn2Click}
-                className="bg-transparent hover:bg-gdr-gray text-gdr-dark text-[10px] sm:text-xs uppercase tracking-widest font-semibold py-3.5 px-6 border border-gdr-beige flex items-center justify-center space-x-2 transition-all duration-300 transition-colors cursor-pointer"
+                className="bg-transparent hover:bg-white hover:text-gdr-dark text-white text-[10px] sm:text-xs uppercase tracking-widest font-semibold py-3.5 px-6 border border-white/50 hover:border-white flex items-center justify-center space-x-2 transition-all duration-300 transition-colors cursor-pointer"
               >
                 <span>{btn2Label}</span>
               </button>
-            </div>
-          </div>
- 
-          {/* Premium Architectural and Editorial Frame on Right Side (Larger size) */}
-          <div className="lg:col-span-6 relative self-center">
-            {/* Elegant physical borders and picture offset layout resembling professional architectural portfolio boards */}
-            <div className="absolute inset-0 border border-gdr-beige/40 translate-x-4 translate-y-4 pointer-events-none" />
-            
-            <div className="relative aspect-[4/5] w-full border border-gdr-dark/10 bg-gdr-gray overflow-hidden shadow-sm group">
-              <img
-                src={heroImage}
-                alt="Sede Corporate Gouvêa dos Reis"
-                className="w-full h-full object-cover grayscale opacity-95 transition-all duration-750 group-hover:scale-105 group-hover:grayscale-0"
-                referrerPolicy="no-referrer"
-              />
             </div>
           </div>
 
@@ -131,11 +146,10 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
       </div>
 
       {/* Down indicators */}
-      <div className="max-w-7xl mx-auto px-6 w-full flex justify-between items-center text-xs text-gdr-dark/50 tracking-widest uppercase relative z-10">
-        <span className="font-sans text-[10px]">Gouvêa dos Reis Advogados</span>
+      <div className="max-w-7xl mx-auto px-8 lg:px-12 w-full flex justify-end items-center text-xs tracking-widest uppercase relative z-10">
         <button
           onClick={onLearnMore}
-          className="flex items-center space-x-2 text-gdr-dark hover:text-gdr-beige transition-colors group cursor-pointer"
+          className="flex items-center space-x-2 text-white/80 hover:text-gdr-beige transition-colors group cursor-pointer"
         >
           <span>Role para Explorar</span>
           <ArrowDown className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-y-1" />

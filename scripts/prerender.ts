@@ -2,6 +2,27 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { ARTICLES_DATA, getArticleBySlug } from "../src/data/articlesData";
+import {
+  areaContent,
+  areaHeading,
+  areaImage,
+  areaPath,
+  areaSeoDescription,
+  areaSeoTitle,
+  matchesAreaTeam,
+} from "../src/lib/areas";
+import {
+  OFFICE_ALIASES,
+  OFFICE_DESCRIPTION,
+  OFFICE_HISTORY,
+  OFFICE_INTRO,
+  OFFICE_MISSION,
+  OFFICE_PATH,
+  OFFICE_PHILOSOPHY,
+  OFFICE_TITLE,
+  OFFICE_VALUES,
+  OFFICE_VISION,
+} from "../src/lib/office";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -25,6 +46,12 @@ interface MetaData {
   author?: string;
   publishDate?: string;
   canonicalUrl?: string;
+  /** Substitui o JSON-LD padrão (Article/WebPage). */
+  jsonLd?: object[];
+  /** HTML estático colocado dentro de #root, lido pelos buscadores antes do React montar. */
+  bodyHtml?: string;
+  /** Título completo, sem o sufixo " | GDR Advogados". */
+  rawTitle?: boolean;
 }
 
 function escapeHtml(str: string): string {
@@ -36,6 +63,165 @@ function escapeHtml(str: string): string {
     .replace(/>/g, "&gt;");
 }
 
+
+// ---------- Profissionais (páginas individuais) ----------
+const SITE_URL = "https://www.gdr.adv.br";
+const DEFAULT_SHARE_IMAGE =
+  "https://res.cloudinary.com/sejeqnlu/image/upload/f_auto/q_auto/Gemini_Generated_Image_mj9hm9mj9hm9mj9h.jpg";
+
+interface TeamEntry {
+  name: string;
+  role?: string;
+  email?: string;
+  phone?: string;
+  imageRef?: any;
+  area?: string;
+  bio?: string;
+  credentials?: string[];
+  category?: string;
+  isHonorary?: boolean;
+}
+
+function normalizeText(value: string): string {
+  return (value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+function nameWords(name: string): string[] {
+  return normalizeText(name)
+    .split(/\s+/)
+    .filter((w) => w && !["dr", "dra", "dr.", "dra."].includes(w));
+}
+
+// Mesma regra de src/lib/team.ts: "Dra. Marja Severo" -> "marja-severo"
+function professionalSlug(name: string): string {
+  return nameWords(name)
+    .join(" ")
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function loadTeam(): TeamEntry[] {
+  const teamPath = path.resolve(rootDir, "public/admin/data/team_members.json");
+  if (!fs.existsSync(teamPath)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(teamPath, "utf-8"));
+    return Array.isArray(parsed) ? parsed : parsed.team || [];
+  } catch (e) {
+    console.warn("Could not parse team_members.json for prerendering:", e);
+    return [];
+  }
+}
+
+const TEAM = loadTeam();
+
+function containsWord(text: string, word: string): boolean {
+  return new RegExp(`(^|[^a-z0-9])${word}([^a-z0-9]|$)`).test(text);
+}
+
+// Mesma regra de isAuthoredBy em src/lib/team.ts.
+function isAuthoredBy(author: string, member: TeamEntry): boolean {
+  const text = normalizeText(author);
+  const words = nameWords(member.name);
+  if (!text || words.length === 0) return false;
+  const first = words[0];
+  const last = words[words.length - 1];
+  if (!containsWord(text, first)) return false;
+  const shares = TEAM.some((o) => o.name !== member.name && nameWords(o.name)[0] === first);
+  return !shares || containsWord(text, last);
+}
+
+function authorProfileUrl(author: string): string | null {
+  const matches = TEAM.filter((m) => isAuthoredBy(author, m));
+  return matches.length === 1 ? `${SITE_URL}/profissionais/${professionalSlug(matches[0].name)}` : null;
+}
+
+// "Dr. Murilo Gouvêa dos Reis e Dr. Mauro de Moraes" -> uma Person por autor, com link para o perfil quando for da equipe.
+function authorsJsonLd(author: string): object {
+  const names = author
+    .split(/,|\s+e\s+/)
+    .map((n) => n.trim())
+    .filter(Boolean);
+  const people = names.map((name) => {
+    const url = authorProfileUrl(name);
+    return url ? { "@type": "Person", name, url } : { "@type": "Person", name };
+  });
+  return people.length === 1 ? people[0] : people;
+}
+
+// JSON-LD padrão de artigos e páginas, montado como objeto (texto com quebra de linha não invalida o JSON).
+function defaultJsonLd(meta: MetaData): object {
+  const isArticle = (meta.type || "article") === "article";
+  const description = (meta.description || "Gouvêa dos Reis Advogados — Advocacia Estratégica").replace(/\s+/g, " ").trim();
+  const data: Record<string, any> = {
+    "@context": "https://schema.org",
+    "@type": isArticle ? "Article" : "WebPage",
+    headline: meta.title.replace(/\s+/g, " ").trim(),
+    description,
+    image: [meta.imageUrl.trim()],
+    url: meta.url.trim(),
+    publisher: {
+      "@type": "Organization",
+      name: "Gouvêa dos Reis Advogados",
+      url: "https://www.gdr.adv.br",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://res.cloudinary.com/sejeqnlu/image/upload/f_auto/q_auto/Gemini_Generated_Image_mj9hm9mj9hm9mj9h.jpg",
+      },
+    },
+  };
+  if (meta.author) data.author = authorsJsonLd(meta.author);
+  return data;
+}
+
+function teamImageUrl(ref: any): string {
+  const value = typeof ref === "string" ? ref : ref?.asset?._ref || ref?._ref || "";
+  if (!value) return DEFAULT_SHARE_IMAGE;
+  if (value.startsWith("http")) return value;
+  if (value.startsWith("/")) return `${SITE_URL}${value}`;
+  if (value.includes(".") && !value.startsWith("image-")) return `${SITE_URL}/${value}`;
+  const clean = value.replace(/^image-/, "");
+  const i = clean.lastIndexOf("-");
+  return i === -1 ? DEFAULT_SHARE_IMAGE : `https://cdn.sanity.io/images/xkc900rm/production/${clean.substring(0, i)}.${clean.substring(i + 1)}`;
+}
+
+// "Advogada Imobiliária • OAB/SC 31.120" -> "Advogada Imobiliária"
+function cleanRole(role?: string): string {
+  return (role || "")
+    .split("•")[0]
+    .replace(/\s*OAB\/[A-Z]{2}\s*[\d.]+/gi, "")
+    .trim();
+}
+
+function truncate(text: string, max: number): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
+}
+
+// Áreas citadas no perfil, para o campo knowsAbout do schema.
+function areaTopics(area?: string): string[] {
+  return (area || "")
+    .split(/,|\s+e\s+|\||;/)
+    .map((t) => t.replace(/\(.*?\)/g, "").trim())
+    .filter((t) => t.length > 2);
+}
+
+const ORGANIZATION_REF = {
+  "@type": "LegalService",
+  "@id": `${SITE_URL}/#organization`,
+  name: "Gouvêa dos Reis Advogados",
+  url: `${SITE_URL}/`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Florianópolis",
+    addressRegion: "SC",
+    addressCountry: "BR",
+  },
+};
+
 function generateHtmlWithMeta(template: string, meta: MetaData): string {
   const safeTitle = escapeHtml(meta.title);
   const safeDesc = escapeHtml(meta.description || "Gouvêa dos Reis Advogados — Advocacia Estratégica");
@@ -43,7 +229,7 @@ function generateHtmlWithMeta(template: string, meta: MetaData): string {
   const safeUrl = meta.url.trim();
   const safeCanonical = (meta.canonicalUrl || meta.url).trim();
   const safeType = meta.type || "article";
-  const fullTitle = `${safeTitle} | GDR Advogados`;
+  const fullTitle = meta.rawTitle ? safeTitle : `${safeTitle} | GDR Advogados`;
 
   let html = template;
 
@@ -83,25 +269,7 @@ function generateHtmlWithMeta(template: string, meta: MetaData): string {
     <meta name="twitter:image" content="${safeImg}" />
 
     <!-- Schema.org JSON-LD Structured Data for Rich Snippets -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "${safeType === "article" ? "Article" : "WebPage"}",
-      "headline": "${safeTitle}",
-      "description": "${safeDesc}",
-      "image": ["${safeImg}"],
-      "url": "${safeUrl}",
-      "publisher": {
-        "@type": "Organization",
-        "name": "Gouvêa dos Reis Advogados",
-        "url": "https://www.gdr.adv.br",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://res.cloudinary.com/sejeqnlu/image/upload/f_auto/q_auto/Gemini_Generated_Image_mj9hm9mj9hm9mj9h.jpg"
-        }
-      }${meta.author ? `,\n      "author": { "@type": "Person", "name": "${escapeHtml(meta.author)}" }` : ""}
-    }
-    </script>
+    ${(meta.jsonLd || [defaultJsonLd(meta)]).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n    ")}
   `;
 
   // Remove existing static OG and Twitter meta tags to prevent duplicates
@@ -116,6 +284,10 @@ function generateHtmlWithMeta(template: string, meta: MetaData): string {
 
   // Insert before </head>
   html = html.replace("</head>", `${ogTags}\n  </head>`);
+
+  if (meta.bodyHtml) {
+    html = html.replace('<div id="root"></div>', `<div id="root">${meta.bodyHtml}</div>`);
+  }
 
   return html;
 }
@@ -211,6 +383,327 @@ if (fs.existsSync(materialsJsonPath)) {
   }
 }
 
+// 2b. Página de cada profissional: meta, schema Person e conteúdo estático para os buscadores
+const sitemapProfessionalUrls: string[] = [];
+const allMaterials: any[] = (() => {
+  if (!fs.existsSync(materialsJsonPath)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(materialsJsonPath, "utf-8"));
+    return Array.isArray(parsed) ? parsed : parsed.materials || [];
+  } catch {
+    return [];
+  }
+})();
+
+for (const member of TEAM) {
+  if (!member?.name) continue;
+  const slug = professionalSlug(member.name);
+  const url = `${SITE_URL}/profissionais/${slug}`;
+  const role = cleanRole(member.role);
+  const image = teamImageUrl(member.imageRef);
+  const honorary = member.isHonorary || member.category === "founder";
+
+  const title = truncate(role ? `${member.name} – ${role}` : member.name, 58);
+  const description = truncate(
+    honorary
+      ? `${member.name}, sócio fundador do Gouvêa dos Reis Advogados em Florianópolis/SC. ${member.bio || ""}`
+      : `${member.name}${role ? `, ${role.toLowerCase()}` : ""} no Gouvêa dos Reis Advogados, em Florianópolis/SC.${member.area ? ` Atuação: ${member.area}.` : ""}`,
+    158
+  );
+
+  const content = allMaterials.filter((m) => m?.author && isAuthoredBy(m.author, member));
+  const contentLinks = content
+    .map((m) => {
+      const href = m.category === "artigos" && m.slug ? `/artigo/${m.slug}` : `/materiais/${m.slug || m.id}`;
+      return `<li><a href="${href}">${escapeHtml(m.title || "")}</a></li>`;
+    })
+    .join("");
+
+  const person: Record<string, any> = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${url}#person`,
+    name: member.name,
+    url,
+    image,
+    jobTitle: role || undefined,
+    description: member.bio ? truncate(member.bio, 300) : undefined,
+    email: member.email && !honorary ? `mailto:${member.email}` : undefined,
+    telephone: member.phone && !honorary ? member.phone : undefined,
+    worksFor: ORGANIZATION_REF,
+    knowsAbout: areaTopics(member.area).length ? areaTopics(member.area) : undefined,
+    hasCredential: member.credentials?.length
+      ? member.credentials.map((c) => ({ "@type": "EducationalOccupationalCredential", name: c }))
+      : undefined,
+  };
+  const profilePage = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": url,
+    url,
+    name: `${member.name} | Gouvêa dos Reis Advogados`,
+    inLanguage: "pt-BR",
+    mainEntity: { "@id": `${url}#person` },
+    isPartOf: { "@type": "WebSite", name: "Gouvêa dos Reis Advogados", url: `${SITE_URL}/` },
+  };
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Profissionais", item: `${SITE_URL}/profissionais` },
+      { "@type": "ListItem", position: 3, name: member.name, item: url },
+    ],
+  };
+
+  const bodyHtml =
+    `<main class="max-w-7xl mx-auto px-8 pt-36 pb-16">` +
+    `<nav><a href="/profissionais">Profissionais</a> / ${escapeHtml(member.name)}</nav>` +
+    `<img src="${image}" alt="${escapeHtml(member.name)}" width="400" height="500" />` +
+    (role ? `<p>${escapeHtml(role)}</p>` : "") +
+    `<h1>${escapeHtml(member.name)}</h1>` +
+    (member.area ? `<p>${escapeHtml(member.area)}</p>` : "") +
+    (member.bio ? `<h2>Trajetória</h2><p>${escapeHtml(member.bio)}</p>` : "") +
+    (member.credentials?.length
+      ? `<h2>Formação</h2><ul>${member.credentials.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>`
+      : "") +
+    (contentLinks ? `<h2>Conteúdos</h2><ul>${contentLinks}</ul>` : "") +
+    `</main>`;
+
+  const html = generateHtmlWithMeta(templateHtml, {
+    title: `${title} | Gouvêa dos Reis Advogados`.length <= 70 ? `${title} | Gouvêa dos Reis Advogados` : `${title} | GDR Advogados`,
+    rawTitle: true,
+    description,
+    imageUrl: image,
+    url,
+    type: "profile",
+    jsonLd: [JSON.parse(JSON.stringify(person)), profilePage, breadcrumbs],
+    bodyHtml,
+  });
+
+  ensureDirAndWriteFile(path.join(distDir, "profissionais", slug, "index.html"), html);
+  ensureDirAndWriteFile(path.join(distDir, "profissionais", `${slug}.html`), html);
+  sitemapProfessionalUrls.push(url);
+}
+
+// Página com todos os profissionais, com links rastreáveis para cada perfil
+if (TEAM.length > 0) {
+  const listHtml =
+    `<main class="max-w-7xl mx-auto px-8 pt-36 pb-16"><h1>Profissionais</h1><ul>` +
+    TEAM.filter((m) => m?.name)
+      .map(
+        (m) =>
+          `<li><a href="/profissionais/${professionalSlug(m.name)}">${escapeHtml(m.name)}</a>${m.area ? ` – ${escapeHtml(m.area)}` : ""}</li>`
+      )
+      .join("") +
+    `</ul></main>`;
+  const listUrl = `${SITE_URL}/profissionais`;
+  const listPage = generateHtmlWithMeta(templateHtml, {
+    title: "Profissionais | Gouvêa dos Reis Advogados",
+    rawTitle: true,
+    description:
+      "Conheça os advogados e a equipe do Gouvêa dos Reis Advogados, escritório de advocacia empresarial em Santa Catarina desde 1967.",
+    imageUrl: DEFAULT_SHARE_IMAGE,
+    url: listUrl,
+    type: "website",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": listUrl,
+        url: listUrl,
+        name: "Profissionais | Gouvêa dos Reis Advogados",
+        inLanguage: "pt-BR",
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: TEAM.filter((m) => m?.name).map((m, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            url: `${SITE_URL}/profissionais/${professionalSlug(m.name)}`,
+            name: m.name,
+          })),
+        },
+      },
+    ],
+    bodyHtml: listHtml,
+  });
+  ensureDirAndWriteFile(path.join(distDir, "profissionais", "index.html"), listPage);
+  ensureDirAndWriteFile(path.join(distDir, "profissionais.html"), listPage);
+}
+console.log(`Prerendered ${sitemapProfessionalUrls.length} professional profile pages.`);
+
+// 2c. Página de cada área de atuação: meta, schema Service e conteúdo estático para os buscadores
+const sitemapAreaUrls: string[] = [];
+const practiceAreas: any[] = (() => {
+  const areasPath = path.resolve(rootDir, "public/admin/data/practice_areas.json");
+  if (!fs.existsSync(areasPath)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(areasPath, "utf-8"));
+    return Array.isArray(parsed) ? parsed : parsed.areas || [];
+  } catch {
+    return [];
+  }
+})();
+
+practiceAreas.forEach((area, index) => {
+  if (!area?.id || !area?.title) return;
+  const url = `${SITE_URL}${areaPath(area)}`;
+  const heading = areaHeading(area);
+  const lawyers = TEAM.filter(
+    (m) => (m.category === "juridico" || m.category === "conselho") && matchesAreaTeam(area, m)
+  );
+  const related = areaContent(area, allMaterials);
+  const others = [1, 2, 3, 4]
+    .map((n) => practiceAreas[(index + n) % practiceAreas.length])
+    .filter((a) => a && a.id !== area.id);
+
+  const service = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: heading,
+    serviceType: heading,
+    description: area.extendedDescription || area.description,
+    url,
+    image: areaImage(area, 1200),
+    areaServed: { "@type": "State", name: "Santa Catarina" },
+    provider: ORGANIZATION_REF,
+    hasOfferCatalog: area.howWeAct?.length
+      ? {
+          "@type": "OfferCatalog",
+          name: `Como atuamos em ${heading}`,
+          itemListElement: area.howWeAct.map((item: string) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: item },
+          })),
+        }
+      : undefined,
+  };
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Áreas de atuação", item: `${SITE_URL}/areas-de-atuacao` },
+      { "@type": "ListItem", position: 3, name: area.title, item: url },
+    ],
+  };
+
+  const linkList = (items: string[]) => (items.length ? `<ul>${items.join("")}</ul>` : "");
+  const bodyHtml =
+    `<main class="max-w-7xl mx-auto px-8 pt-36 pb-16">` +
+    `<nav><a href="/areas-de-atuacao">Áreas de atuação</a> / ${escapeHtml(area.title)}</nav>` +
+    `<p>Área de atuação</p><h1>${escapeHtml(heading)}</h1>` +
+    (area.description ? `<p>${escapeHtml(area.description)}</p>` : "") +
+    (area.extendedDescription ? `<h2>Sobre a área</h2><p>${escapeHtml(area.extendedDescription)}</p>` : "") +
+    (area.howWeAct?.length
+      ? `<h2>Como atuamos</h2>${linkList(area.howWeAct.map((i: string) => `<li>${escapeHtml(i)}</li>`))}`
+      : "") +
+    (lawyers.length
+      ? `<h2>Profissionais da área</h2>${linkList(
+          lawyers.map((m) => `<li><a href="/profissionais/${professionalSlug(m.name)}">${escapeHtml(m.name)}</a></li>`)
+        )}`
+      : "") +
+    (related.length
+      ? `<h2>Conteúdos sobre ${escapeHtml(heading)}</h2>${linkList(
+          related.map((m: any) => {
+            const href = m.category === "artigos" && m.slug ? `/artigo/${m.slug}` : `/materiais/${m.slug || m.id}`;
+            return `<li><a href="${href}">${escapeHtml(m.title || "")}</a></li>`;
+          })
+        )}`
+      : "") +
+    `<h2>Outras áreas</h2>${linkList(others.map((a) => `<li><a href="${areaPath(a)}">${escapeHtml(a.title)}</a></li>`))}` +
+    `</main>`;
+
+  const html = generateHtmlWithMeta(templateHtml, {
+    title: areaSeoTitle(area),
+    rawTitle: true,
+    description: areaSeoDescription(area),
+    imageUrl: areaImage(area, 1200),
+    url,
+    type: "website",
+    jsonLd: [JSON.parse(JSON.stringify(service)), breadcrumbs],
+    bodyHtml,
+  });
+
+  ensureDirAndWriteFile(path.join(distDir, "areas-de-atuacao", areaPath(area).split("/").pop()!, "index.html"), html);
+  ensureDirAndWriteFile(path.join(distDir, "areas-de-atuacao", `${areaPath(area).split("/").pop()}.html`), html);
+  sitemapAreaUrls.push(url);
+});
+
+// /areas-de-atuacao mostra a home na grade de áreas; o HTML estático lista os links para cada área.
+if (practiceAreas.length > 0) {
+  const areasIndex = generateHtmlWithMeta(templateHtml, {
+    title: "Áreas de Atuação",
+    description:
+      "Áreas de atuação do Gouvêa dos Reis Advogados em Santa Catarina: empresarial, tributário, trabalhista, imobiliário, administrativo, família e sucessões, LGPD e penal empresarial.",
+    imageUrl: DEFAULT_SHARE_IMAGE,
+    url: `${SITE_URL}/areas-de-atuacao`,
+    canonicalUrl: `${SITE_URL}/`,
+    type: "website",
+    bodyHtml:
+      `<main class="max-w-7xl mx-auto px-8 pt-36 pb-16"><h1>Áreas de atuação</h1><ul>` +
+      practiceAreas
+        .filter((a) => a?.id && a?.title)
+        .map((a) => `<li><a href="${areaPath(a)}">${escapeHtml(areaHeading(a))}</a></li>`)
+        .join("") +
+      `</ul></main>`,
+  });
+  ensureDirAndWriteFile(path.join(distDir, "areas-de-atuacao", "index.html"), areasIndex);
+  ensureDirAndWriteFile(path.join(distDir, "areas-de-atuacao.html"), areasIndex);
+}
+console.log(`Prerendered ${sitemapAreaUrls.length} practice area pages.`);
+
+// 2d. Página "O Escritório" (história, filosofia, missão, visão e valores) e seus endereços antigos
+const officeUrl = `${SITE_URL}${OFFICE_PATH}`;
+{
+  const p = (t: string) => `<p>${escapeHtml(t)}</p>`;
+  const officeHtml =
+    `<main class="max-w-7xl mx-auto px-8 pt-36 pb-16">` +
+    `<h1>Gouvêa dos Reis Advogados</h1>${p(OFFICE_INTRO)}` +
+    `<h2>Nossa história</h2>${OFFICE_HISTORY.map(p).join("")}` +
+    `<h2>Filosofia</h2><h3>${escapeHtml(OFFICE_PHILOSOPHY.heading)}</h3>${p(OFFICE_PHILOSOPHY.text)}` +
+    `<h2>Missão</h2>${p(OFFICE_MISSION)}` +
+    `<h2>Visão</h2>${p(OFFICE_VISION)}` +
+    `<h2>Valores</h2><ul>${OFFICE_VALUES.map((v) => `<li><strong>${escapeHtml(v.title)}</strong>: ${escapeHtml(v.text)}</li>`).join("")}</ul>` +
+    `</main>`;
+  const officePage = generateHtmlWithMeta(templateHtml, {
+    title: OFFICE_TITLE,
+    rawTitle: true,
+    description: OFFICE_DESCRIPTION,
+    imageUrl: DEFAULT_SHARE_IMAGE,
+    url: officeUrl,
+    type: "website",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "@id": `${officeUrl}#webpage`,
+        url: officeUrl,
+        name: OFFICE_TITLE,
+        description: OFFICE_DESCRIPTION,
+        inLanguage: "pt-BR",
+        about: { ...ORGANIZATION_REF, foundingDate: "1967" },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "O escritório", item: officeUrl },
+        ],
+      },
+    ],
+    bodyHtml: officeHtml,
+  });
+  for (const route of [OFFICE_PATH, ...OFFICE_ALIASES]) {
+    const name = route.replace(/^\//, "");
+    ensureDirAndWriteFile(path.join(distDir, name, "index.html"), officePage);
+    ensureDirAndWriteFile(path.join(distDir, `${name}.html`), officePage);
+  }
+}
+console.log("Prerendered office page.");
+
 // 3. Process top-level pages
 const HOME_URL = "https://www.gdr.adv.br/";
 const staticPages: { route: string; title: string; description: string; canonical?: string }[] = [
@@ -227,15 +720,9 @@ const staticPages: { route: string; title: string; description: string; canonica
   },
   {
     route: "equipe",
-    title: "Corpo Jurídico e Especialistas",
-    description: "Conheça a equipe de advogados especialistas e diretores do Gouvêa dos Reis Advogados.",
-    canonical: HOME_URL,
-  },
-  {
-    route: "sobre",
-    title: "Sobre o Escritório",
-    description: "Desde 1967 em Florianópolis: advocacia full service para empresas, famílias e clientes individuais.",
-    canonical: HOME_URL,
+    title: "Profissionais",
+    description: "Conheça os advogados e a equipe do Gouvêa dos Reis Advogados.",
+    canonical: "https://www.gdr.adv.br/profissionais",
   },
   {
     route: "atuacao",
@@ -287,6 +774,10 @@ const today = new Date().toISOString().slice(0, 10);
 const sitemapEntries: { loc: string; lastmod?: string; priority: string }[] = [
   { loc: HOME_URL, lastmod: today, priority: "1.0" },
   { loc: "https://www.gdr.adv.br/materiais", lastmod: today, priority: "0.8" },
+  { loc: "https://www.gdr.adv.br/profissionais", lastmod: today, priority: "0.8" },
+  { loc: officeUrl, lastmod: today, priority: "0.8" },
+  ...sitemapProfessionalUrls.map((loc) => ({ loc, lastmod: today, priority: "0.7" })),
+  ...sitemapAreaUrls.map((loc) => ({ loc, lastmod: today, priority: "0.8" })),
   ...Array.from(new Set(sitemapArticleUrls)).map((loc) => ({ loc, priority: "0.7" })),
 ];
 const sitemapXml =

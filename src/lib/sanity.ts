@@ -1252,7 +1252,8 @@ export async function getTeamMembers(): Promise<SanityTeamMember[]> {
  */
 export async function getPageTexts(): Promise<Record<string, string>> {
   const localDefault: Record<string, string> = {
-    hero_title: "Segurança para avançar. Clareza para decidir. Parceria para crescer."
+    hero_title: "Advocacia empresarial em Santa Catarina desde 1967",
+    hero_tagline: "Segurança para avançar. Clareza para decidir. Parceria para crescer."
   };
 
   const localData = await fetchLocalCMSData<Record<string, string>>("page_texts.json");

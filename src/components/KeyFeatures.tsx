@@ -25,7 +25,7 @@ export default function KeyFeatures() {
 
   return (
     <section id="diferenciais" className="py-24 bg-white relative">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-8 lg:px-12">
         
         {/* Editorial header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end mb-16 pb-8 border-b border-gdr-border">
