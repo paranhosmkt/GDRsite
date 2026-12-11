@@ -2,6 +2,15 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { ARTICLES_DATA, getArticleBySlug } from "../src/data/articlesData";
+import {
+  areaContent,
+  areaHeading,
+  areaImage,
+  areaPath,
+  areaSeoDescription,
+  areaSeoTitle,
+  matchesAreaTeam,
+} from "../src/lib/areas";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -511,6 +520,128 @@ if (TEAM.length > 0) {
 }
 console.log(`Prerendered ${sitemapProfessionalUrls.length} professional profile pages.`);
 
+// 2c. Página de cada área de atuação: meta, schema Service e conteúdo estático para os buscadores
+const sitemapAreaUrls: string[] = [];
+const practiceAreas: any[] = (() => {
+  const areasPath = path.resolve(rootDir, "public/admin/data/practice_areas.json");
+  if (!fs.existsSync(areasPath)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(areasPath, "utf-8"));
+    return Array.isArray(parsed) ? parsed : parsed.areas || [];
+  } catch {
+    return [];
+  }
+})();
+
+practiceAreas.forEach((area, index) => {
+  if (!area?.id || !area?.title) return;
+  const url = `${SITE_URL}${areaPath(area)}`;
+  const heading = areaHeading(area);
+  const lawyers = TEAM.filter(
+    (m) => (m.category === "juridico" || m.category === "conselho") && matchesAreaTeam(area, m)
+  );
+  const related = areaContent(area, allMaterials);
+  const others = [1, 2, 3, 4]
+    .map((n) => practiceAreas[(index + n) % practiceAreas.length])
+    .filter((a) => a && a.id !== area.id);
+
+  const service = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: heading,
+    serviceType: heading,
+    description: area.extendedDescription || area.description,
+    url,
+    image: areaImage(area, 1200),
+    areaServed: { "@type": "State", name: "Santa Catarina" },
+    provider: ORGANIZATION_REF,
+    hasOfferCatalog: area.howWeAct?.length
+      ? {
+          "@type": "OfferCatalog",
+          name: `Como atuamos em ${heading}`,
+          itemListElement: area.howWeAct.map((item: string) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: item },
+          })),
+        }
+      : undefined,
+  };
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Áreas de atuação", item: `${SITE_URL}/areas-de-atuacao` },
+      { "@type": "ListItem", position: 3, name: area.title, item: url },
+    ],
+  };
+
+  const linkList = (items: string[]) => (items.length ? `<ul>${items.join("")}</ul>` : "");
+  const bodyHtml =
+    `<main class="max-w-7xl mx-auto px-8 pt-36 pb-16">` +
+    `<nav><a href="/areas-de-atuacao">Áreas de atuação</a> / ${escapeHtml(area.title)}</nav>` +
+    `<p>Área de atuação</p><h1>${escapeHtml(heading)}</h1>` +
+    (area.description ? `<p>${escapeHtml(area.description)}</p>` : "") +
+    (area.extendedDescription ? `<h2>Sobre a área</h2><p>${escapeHtml(area.extendedDescription)}</p>` : "") +
+    (area.howWeAct?.length
+      ? `<h2>Como atuamos</h2>${linkList(area.howWeAct.map((i: string) => `<li>${escapeHtml(i)}</li>`))}`
+      : "") +
+    (lawyers.length
+      ? `<h2>Profissionais da área</h2>${linkList(
+          lawyers.map((m) => `<li><a href="/profissionais/${professionalSlug(m.name)}">${escapeHtml(m.name)}</a></li>`)
+        )}`
+      : "") +
+    (related.length
+      ? `<h2>Conteúdos sobre ${escapeHtml(heading)}</h2>${linkList(
+          related.map((m: any) => {
+            const href = m.category === "artigos" && m.slug ? `/artigo/${m.slug}` : `/materiais/${m.slug || m.id}`;
+            return `<li><a href="${href}">${escapeHtml(m.title || "")}</a></li>`;
+          })
+        )}`
+      : "") +
+    `<h2>Outras áreas</h2>${linkList(others.map((a) => `<li><a href="${areaPath(a)}">${escapeHtml(a.title)}</a></li>`))}` +
+    `</main>`;
+
+  const html = generateHtmlWithMeta(templateHtml, {
+    title: areaSeoTitle(area),
+    rawTitle: true,
+    description: areaSeoDescription(area),
+    imageUrl: areaImage(area, 1200),
+    url,
+    type: "website",
+    jsonLd: [JSON.parse(JSON.stringify(service)), breadcrumbs],
+    bodyHtml,
+  });
+
+  ensureDirAndWriteFile(path.join(distDir, "areas-de-atuacao", areaPath(area).split("/").pop()!, "index.html"), html);
+  ensureDirAndWriteFile(path.join(distDir, "areas-de-atuacao", `${areaPath(area).split("/").pop()}.html`), html);
+  sitemapAreaUrls.push(url);
+});
+
+// /areas-de-atuacao mostra a home na grade de áreas; o HTML estático lista os links para cada área.
+if (practiceAreas.length > 0) {
+  const areasIndex = generateHtmlWithMeta(templateHtml, {
+    title: "Áreas de Atuação",
+    description:
+      "Áreas de atuação do Gouvêa dos Reis Advogados em Santa Catarina: empresarial, tributário, trabalhista, imobiliário, administrativo, família e sucessões, LGPD e penal empresarial.",
+    imageUrl: DEFAULT_SHARE_IMAGE,
+    url: `${SITE_URL}/areas-de-atuacao`,
+    canonicalUrl: `${SITE_URL}/`,
+    type: "website",
+    bodyHtml:
+      `<main class="max-w-7xl mx-auto px-8 pt-36 pb-16"><h1>Áreas de atuação</h1><ul>` +
+      practiceAreas
+        .filter((a) => a?.id && a?.title)
+        .map((a) => `<li><a href="${areaPath(a)}">${escapeHtml(areaHeading(a))}</a></li>`)
+        .join("") +
+      `</ul></main>`,
+  });
+  ensureDirAndWriteFile(path.join(distDir, "areas-de-atuacao", "index.html"), areasIndex);
+  ensureDirAndWriteFile(path.join(distDir, "areas-de-atuacao.html"), areasIndex);
+}
+console.log(`Prerendered ${sitemapAreaUrls.length} practice area pages.`);
+
 // 3. Process top-level pages
 const HOME_URL = "https://www.gdr.adv.br/";
 const staticPages: { route: string; title: string; description: string; canonical?: string }[] = [
@@ -589,6 +720,7 @@ const sitemapEntries: { loc: string; lastmod?: string; priority: string }[] = [
   { loc: "https://www.gdr.adv.br/materiais", lastmod: today, priority: "0.8" },
   { loc: "https://www.gdr.adv.br/profissionais", lastmod: today, priority: "0.8" },
   ...sitemapProfessionalUrls.map((loc) => ({ loc, lastmod: today, priority: "0.7" })),
+  ...sitemapAreaUrls.map((loc) => ({ loc, lastmod: today, priority: "0.8" })),
   ...Array.from(new Set(sitemapArticleUrls)).map((loc) => ({ loc, priority: "0.7" })),
 ];
 const sitemapXml =
