@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import OfficeVideo from "../components/OfficeVideo";
 import { getPageAssets, getSanityImageUrl } from "../lib/sanity";
 import { professionalSlug } from "../lib/team";
 import { applyPageSeo } from "../lib/seo";
@@ -84,6 +85,13 @@ export default function OfficePage() {
             Gouvêa dos Reis Advogados
           </h1>
           <p className="mt-5 max-w-2xl text-sm sm:text-base text-white/80 font-light leading-relaxed">{OFFICE_INTRO}</p>
+        </div>
+      </section>
+
+      {/* Vídeo do escritório, logo abaixo da capa */}
+      <section aria-label="Vídeo do escritório" className="pt-16 lg:pt-24 bg-white">
+        <div className="max-w-7xl mx-auto px-8 lg:px-12">
+          <OfficeVideo />
         </div>
       </section>
 
