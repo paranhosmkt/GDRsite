@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { PRACTICE_AREAS } from "../data";
 import { PracticeArea } from "../types";
 import { getPracticeAreas } from "../lib/sanity";
+import { areaPath } from "../lib/areas";
 
-// Evento ouvido pela seção de Áreas de Atuação para abrir a área clicada.
+// Mantido por compatibilidade com componentes antigos; as áreas agora têm página própria.
 export const SELECT_AREA_EVENT = "gdr:select-area";
 
 export default function AreasMarquee() {
@@ -15,28 +17,18 @@ export default function AreasMarquee() {
     });
   }, []);
 
-  const openArea = (id: string) => {
-    window.dispatchEvent(new CustomEvent(SELECT_AREA_EVENT, { detail: id }));
-    const target = document.getElementById("atuacao");
-    if (target) {
-      const top = target.getBoundingClientRect().top + window.scrollY - 85; // altura do cabeçalho
-      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-    }
-  };
-
   // A lista é repetida para a faixa rolar sem emenda; a cópia fica oculta para leitores de tela.
   const renderList = (copy: boolean) => (
     <ul className="flex shrink-0 items-center" aria-hidden={copy || undefined}>
       {areas.map((area) => (
         <li key={`${copy ? "b" : "a"}-${area.id}`} className="flex items-center">
-          <button
-            type="button"
-            onClick={() => openArea(area.id)}
+          <Link
+            to={areaPath(area)}
             tabIndex={copy ? -1 : undefined}
             className="px-6 sm:px-8 py-5 text-[11px] sm:text-xs uppercase tracking-[0.25em] font-medium text-gdr-dark/70 hover:text-gdr-dark whitespace-nowrap transition-colors cursor-pointer"
           >
             {area.title}
-          </button>
+          </Link>
           <span className="w-1 h-1 rotate-45 bg-gdr-beige shrink-0" aria-hidden="true" />
         </li>
       ))}
