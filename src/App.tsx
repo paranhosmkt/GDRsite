@@ -11,6 +11,7 @@ import MaterialRouteHandler from "./pages/MaterialRouteHandler";
 import BioPage from "./pages/BioPage";
 import ProfessionalsPage from "./pages/ProfessionalsPage";
 import ProfessionalPage from "./pages/ProfessionalPage";
+import AreaPage from "./pages/AreaPage";
 import { ArrowLeft, BookOpen, Users, Compass, Home } from "lucide-react";
 
 function checkIsBioRoute(pathname: string, hash: string, search: string): boolean {
@@ -258,6 +259,7 @@ function AppLayout() {
         <Route path="/atuacao" element={<HomePage defaultSection="atuacao" />} />
         <Route path="/areas" element={<HomePage defaultSection="atuacao" />} />
         <Route path="/areas-de-atuacao" element={<HomePage defaultSection="atuacao" />} />
+        <Route path="/areas-de-atuacao/:slug" element={<AreaPage />} />
         <Route path="/profissionais" element={<ProfessionalsPage />} />
         <Route path="/profissionais/:slug" element={<ProfessionalPage />} />
         <Route path="/equipe" element={<ProfessionalsPage />} />
