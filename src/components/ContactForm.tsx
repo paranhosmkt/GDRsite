@@ -11,15 +11,15 @@ export default function ContactForm() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <div className="flex flex-col gap-8 lg:gap-10">
           {/* Newsletter por área de interesse */}
-          <div className="lg:col-span-7">
+          <div>
             <NewsletterSignup />
           </div>
 
-          {/* WhatsApp Direct Column */}
-          <div className="lg:col-span-5">
-            <div className="h-full border border-gdr-beige bg-gdr-gray p-8 sm:p-12 relative shadow-sm flex flex-col items-center justify-center text-center space-y-6 min-h-[400px]">
+          {/* Atendimento via WhatsApp, abaixo da newsletter */}
+          <div>
+            <div className="border border-gdr-beige bg-gdr-gray p-8 sm:p-12 relative shadow-sm flex flex-col items-center justify-center text-center space-y-6">
               
               <div className="flex items-center justify-center w-16 h-16 rounded-full bg-white border border-[#25D366] text-[#25D366] mb-2">
                 <svg
