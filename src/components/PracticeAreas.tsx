@@ -11,7 +11,7 @@ export function AreaCard({ area }: { area: PracticeArea }) {
   return (
     <Link
       to={areaPath(area)}
-      className="group relative block aspect-[4/3] overflow-hidden bg-gdr-dark"
+      className="group relative block aspect-[8/3] overflow-hidden bg-gdr-dark"
     >
       <img
         src={areaImage(area, 800)}
@@ -24,7 +24,7 @@ export function AreaCard({ area }: { area: PracticeArea }) {
         className="absolute inset-0 bg-gradient-to-t from-gdr-dark/90 via-gdr-dark/40 to-gdr-dark/10 transition-colors duration-500 group-hover:from-gdr-dark"
         aria-hidden="true"
       />
-      <div className="absolute inset-x-0 bottom-0 p-5 lg:p-6 flex items-end justify-between gap-3">
+      <div className="absolute inset-x-0 bottom-0 p-4 lg:p-5 flex items-end justify-between gap-3">
         <h3 className="text-base lg:text-lg font-sans font-light text-white leading-snug">{area.title}</h3>
         <ArrowRight className="w-4 h-4 shrink-0 text-gdr-beige opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
       </div>
