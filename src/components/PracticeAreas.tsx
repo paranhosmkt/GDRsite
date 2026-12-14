@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { PRACTICE_AREAS } from "../data";
 import { PracticeArea } from "../types";
 import { getPracticeAreas } from "../lib/sanity";
-import { areaImage, areaImageAlt, areaPath } from "../lib/areas";
+import { AREA_AUDIENCES, areaImage, areaImageAlt, areaPath, audienceAnchor } from "../lib/areas";
 
 // Caixa de uma área: imagem e nome, com link para a página da área.
 export function AreaCard({ area }: { area: PracticeArea }) {
@@ -42,6 +42,26 @@ export default function PracticeAreas() {
     });
   }, []);
 
+  // Áreas separadas por público ("Para empresas" e "Para famílias e patrimônio").
+  // Uma área nova no CMS que ainda não esteja em nenhum grupo aparece em "Outras áreas".
+  const grouped = new Set<string>(AREA_AUDIENCES.flatMap((g) => [...g.areaIds]));
+  const groups = [
+    ...AREA_AUDIENCES.map((g) => ({
+      id: g.id as string,
+      label: g.label as string,
+      anchor: audienceAnchor(g.id),
+      areas: g.areaIds
+        .map((id) => areas.find((a) => a.id === id))
+        .filter((a): a is PracticeArea => Boolean(a)),
+    })),
+    {
+      id: "outras",
+      label: "Outras áreas",
+      anchor: "atuacao-outras",
+      areas: areas.filter((a) => !grouped.has(a.id)),
+    },
+  ].filter((g) => g.areas.length > 0);
+
   return (
     <section id="atuacao" aria-labelledby="atuacao-titulo" className="py-20 lg:py-24 bg-white scroll-mt-20">
       <div className="max-w-7xl mx-auto px-8 lg:px-12">
@@ -51,13 +71,22 @@ export default function PracticeAreas() {
           </h2>
         </div>
 
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6">
-          {areas.map((area) => (
-            <li key={area.id}>
-              <AreaCard area={area} />
-            </li>
+        <div className="space-y-12 lg:space-y-14">
+          {groups.map((group) => (
+            <div key={group.id} id={group.anchor} className="scroll-mt-24">
+              <h3 className="mb-5 text-[11px] uppercase tracking-[0.25em] text-gdr-dark/60 font-semibold">
+                {group.label}
+              </h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6">
+                {group.areas.map((area) => (
+                  <li key={area.id}>
+                    <AreaCard area={area} />
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );
