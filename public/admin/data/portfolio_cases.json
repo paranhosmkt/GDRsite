@@ -2,7 +2,7 @@
   "cases": [
     {
       "id": "pagamento-variavel",
-      "name": "Sistema de Pagamento Variável",
+      "name": "Sistema de Pagamento Variável (SPV)",
       "representativeness": "Incentivos corporativos de alta produtividade (PLR, Bônus, LTI, Stock Options).",
       "description": "Estruturação sob medida de planos de participação de lucros e resultados, bônus executivos e opções de compra de ações de forma lícita, segura e alinhada às decisões do TST, eliminando reflexos de natureza salarial indesejados.",
       "highlights": [
@@ -28,7 +28,7 @@
     },
     {
       "id": "nr-1",
-      "name": "NR-1 (Segurança e Saúde do Trabalho)",
+      "name": "NR-1 (Saúde e Segurança do Trabalho)",
       "representativeness": "Gerenciamento de Riscos Ocupacionais (GRO) e governança em SST.",
       "description": "Implantação técnica e legal do Programa de Gerenciamento de Riscos (PGR) e conformidade integral com a NR-1. Assessoria preventiva avançada para impedir autuações e mitigar riscos gravíssimos ligados a acidentes do trabalho e passivos de insalubridade.",
       "highlights": [
@@ -41,7 +41,7 @@
     },
     {
       "id": "lgpd-compliance",
-      "name": "LGPD (Privacidade & Proteção de Dados)",
+      "name": "LGPD",
       "representativeness": "Adequação integral multimilionária, treinamento DPO e defesa de incidentes.",
       "description": "Conformidade geral com a Lei Geral de Proteção de Dados por design. Mapeamento analítico de processos de circulação de dados, auditoria de segurança da informação legada, contratos de terceirização blindados e representação firme perante a ANPD em eventuais contestações.",
       "highlights": [
@@ -54,7 +54,7 @@
     },
     {
       "id": "penal-empresarial",
-      "name": "Penal Empresarial",
+      "name": "Criminal Empresarial",
       "representativeness": "Patrocínio defensivo técnico em âmbito penal, financeiro e tributário.",
       "description": "Defesa criminal corporativa de alto nível para fundadores e executivos frente a alegações de fraudes financeiras, crimes ambientais de escala, sonegação tributária e concorrência desleal. Atuação voltada à total confidencialidade e preservação de reputação comercial.",
       "highlights": [
