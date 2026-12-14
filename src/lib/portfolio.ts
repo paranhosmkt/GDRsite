@@ -1,4 +1,5 @@
-// Soluções do portfólio: endereço, foto e área relacionada de cada uma.
+// Soluções do portfólio: endereço (/solucoes/<nome>), foto e área relacionada de cada uma.
+// Não usa /portfolio/<nome> porque o vercel.json redireciona esses endereços antigos do site anterior.
 // Módulo sem dependências do navegador: também é usado pelo prerender (SEO).
 
 export interface PortfolioLike {
@@ -46,7 +47,7 @@ export function portfolioSlug(sector: PortfolioLike): string {
 }
 
 export function portfolioPath(sector: PortfolioLike): string {
-  return `/portfolio/${portfolioSlug(sector)}`;
+  return `/solucoes/${portfolioSlug(sector)}`;
 }
 
 export function portfolioImage(sector: PortfolioLike, width = 700, height?: number): string {
