@@ -77,21 +77,12 @@ export default function Portfolio() {
   const loop = [...portfolioCases, ...portfolioCases];
 
   return (
-    <section id="portfolio" className="py-24 bg-gdr-gray border-y border-gdr-border relative scroll-mt-20 overflow-hidden">
+    <section id="portfolio" aria-labelledby="portfolio-titulo" className="py-24 bg-gdr-gray border-y border-gdr-border relative scroll-mt-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-8 lg:px-12">
-        <div className="text-center md:text-left mb-12 border-b border-gdr-border pb-8">
-          <span className="text-[10px] tracking-[0.3em] uppercase text-gdr-dark/60 font-medium">
-            PORTFÓLIO
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-sans text-gdr-dark font-light mt-2 max-w-2xl leading-tight">
-            Nossos Projetos de Representação & <br />
-            <span className="font-baskerville-italic text-gdr-beige text-4xl sm:text-5xl border-b border-gdr-border/30 pb-2">
-              Casos de Negócios
-            </span>
+        <div className="mb-8 lg:mb-10 border-l-2 border-gdr-beige pl-6">
+          <h2 id="portfolio-titulo" className="text-lg sm:text-xl font-sans font-light text-gdr-dark leading-tight">
+            Portfólio
           </h2>
-          <p className="text-xs text-gdr-dark/60 font-light mt-3 max-w-xl">
-            Em total observância aos preceitos éticos estabelecidos pela OAB, resguardamos com sigilo rigoroso a identidade de nossos parceiros e grupos corporativos. Apresentamos abaixo um detalhamento analítico de nossos casos de sucesso.
-          </p>
         </div>
 
         <div className="gdr-marquee overflow-hidden" aria-label="Soluções do portfólio">
