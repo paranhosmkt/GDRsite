@@ -1,55 +1,25 @@
 import React from "react";
-import { ShieldAlert } from "lucide-react";
+import NewsletterSignup from "./NewsletterSignup";
 
 export default function ContactForm() {
   return (
     <section id="contato" className="py-24 bg-white relative">
       <div className="max-w-7xl mx-auto px-8 lg:px-12">
-        
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Informational Text Column */}
-          <div className="lg:col-span-5 space-y-8">
-            <div className="border-l-2 border-gdr-beige pl-6">
-              <span className="text-[10px] tracking-[0.3em] uppercase text-gdr-dark/60 font-medium">
-                ATENDIMENTO SOB MEDIDA
-              </span>
-              <h2 className="text-3xl font-sans text-gdr-dark font-light mt-2 leading-tight">
-                Inicie uma <br />
-                <span className="font-baskerville-italic text-gdr-beige text-4xl">
-                  reunião consultiva
-                </span>
-              </h2>
-            </div>
+        <div className="border-l-2 border-gdr-beige pl-6 mb-12">
+          <span className="text-[10px] tracking-[0.3em] uppercase text-gdr-dark/60 font-medium">
+            ATENDIMENTO SOB MEDIDA
+          </span>
+        </div>
 
-            <div className="space-y-4 text-xs sm:text-sm text-gdr-dark/70 font-light leading-relaxed">
-              <p>
-                As relações corporativas demandam rapidez e extremo rigor processual. Nossa equipe está pronta para direcioná-lo imediatamente ao sócio especializado em seu setor de operação.
-              </p>
-              <p>
-                Garantimos total integridade de seus dados sob nossa infraestrutura corporativa privada de segurança jurídica preventiva.
-              </p>
-            </div>
-
-            {/* Support notes */}
-            <div className="border border-gdr-beige bg-gdr-gray/40 p-6 relative">
-              <div className="flex items-start space-x-3">
-                <ShieldAlert className="w-5 h-5 text-gdr-beige shrink-0 mt-0.5" />
-                <div className="space-y-1">
-                  <h4 className="text-xs uppercase font-semibold tracking-wider text-gdr-dark">
-                    Acordo de Confidencialidade (NDA)
-                  </h4>
-                  <p className="text-[11px] text-gdr-dark/55 leading-relaxed">
-                    Se desejado por sua corporação, podemos assinar um acordo de sigilo (NDA) formal antes da exposição profunda ou do envio de documentos estratégicos.
-                  </p>
-                </div>
-              </div>
-            </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* Newsletter por área de interesse */}
+          <div className="lg:col-span-7">
+            <NewsletterSignup />
           </div>
 
           {/* WhatsApp Direct Column */}
-          <div className="lg:col-span-7">
-            <div className="border border-gdr-beige bg-gdr-gray p-8 sm:p-12 relative shadow-sm flex flex-col items-center justify-center text-center space-y-6 min-h-[400px]">
+          <div className="lg:col-span-5">
+            <div className="h-full border border-gdr-beige bg-gdr-gray p-8 sm:p-12 relative shadow-sm flex flex-col items-center justify-center text-center space-y-6 min-h-[400px]">
               
               <div className="flex items-center justify-center w-16 h-16 rounded-full bg-white border border-[#25D366] text-[#25D366] mb-2">
                 <svg
@@ -90,7 +60,6 @@ export default function ContactForm() {
           </div>
 
         </div>
-
       </div>
     </section>
   );
