@@ -209,7 +209,7 @@ export default function PortfolioPage() {
                           alt={p.name}
                           loading="lazy"
                           referrerPolicy="no-referrer"
-                          className="w-16 h-20 object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-500"
+                          className="w-16 h-20 object-cover object-top"
                         />
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-gdr-dark group-hover:text-gdr-beige transition-colors">
