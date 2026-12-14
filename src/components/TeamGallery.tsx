@@ -12,6 +12,7 @@ function cardSubtitle(p: Professional): string {
 
 // Cartão usado na home e na página de profissionais: foto, nome e área.
 export function ProfessionalCard({ professional: p }: { professional: Professional }) {
+  // Fotos com as cores originais; só o fundador (in memoriam) segue em preto e branco.
   const alwaysGray = p.category === "founder";
   return (
     <Link to={`/profissionais/${p.slug}`} className="group block">
@@ -22,8 +23,8 @@ export function ProfessionalCard({ professional: p }: { professional: Profession
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
-          className={`absolute inset-0 w-full h-full object-cover object-top grayscale transition-all duration-700 ease-out group-hover:scale-[1.03] ${
-            alwaysGray ? "" : "group-hover:grayscale-0"
+          className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-out group-hover:scale-[1.03] ${
+            alwaysGray ? "grayscale" : ""
           }`}
         />
         <div
