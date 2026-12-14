@@ -408,7 +408,7 @@ export default function ProfessionalPage() {
                         loading="lazy"
                         decoding="async"
                         referrerPolicy="no-referrer"
-                        className="absolute inset-0 w-full h-full object-cover object-top grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-[1.03]"
+                        className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 group-hover:scale-[1.03] ${p.isHonorary ? "grayscale" : ""}`}
                       />
                     </div>
                     <div className="pt-4 space-y-1">
