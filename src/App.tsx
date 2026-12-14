@@ -13,6 +13,7 @@ import ProfessionalsPage from "./pages/ProfessionalsPage";
 import ProfessionalPage from "./pages/ProfessionalPage";
 import AreaPage from "./pages/AreaPage";
 import OfficePage from "./pages/OfficePage";
+import PortfolioPage from "./pages/PortfolioPage";
 import { OFFICE_ALIASES, OFFICE_PATH } from "./lib/office";
 import { ArrowLeft, BookOpen, Users, Compass, Home } from "lucide-react";
 
@@ -263,6 +264,7 @@ function AppLayout() {
         <Route path="/equipe" element={<ProfessionalsPage />} />
         <Route path="/advogados" element={<ProfessionalsPage />} />
         <Route path="/portfolio" element={<HomePage defaultSection="portfolio" />} />
+        <Route path="/portfolio/:slug" element={<PortfolioPage />} />
         <Route path="/contato" element={<HomePage defaultSection="contato" />} />
         <Route path="/fale-conosco" element={<HomePage defaultSection="contato" />} />
 
