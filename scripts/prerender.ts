@@ -23,6 +23,13 @@ import {
   OFFICE_VALUES,
   OFFICE_VISION,
 } from "../src/lib/office";
+import {
+  portfolioAreaId,
+  portfolioImage,
+  portfolioPath,
+  portfolioSeoDescription,
+  portfolioSeoTitle,
+} from "../src/lib/portfolio";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -654,6 +661,84 @@ if (practiceAreas.length > 0) {
 }
 console.log(`Prerendered ${sitemapAreaUrls.length} practice area pages.`);
 
+// 2c2. Página de cada solução do portfólio
+const sitemapPortfolioUrls: string[] = [];
+const portfolioCases: any[] = (() => {
+  const casesPath = path.resolve(rootDir, "public/admin/data/portfolio_cases.json");
+  if (!fs.existsSync(casesPath)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(casesPath, "utf-8"));
+    return Array.isArray(parsed) ? parsed : parsed.cases || [];
+  } catch {
+    return [];
+  }
+})();
+
+portfolioCases.forEach((sector) => {
+  if (!sector?.id || !sector?.name) return;
+  const url = `${SITE_URL}${portfolioPath(sector)}`;
+  const area = practiceAreas.find((a) => a.id === portfolioAreaId(sector));
+  const lawyers = area
+    ? TEAM.filter((m) => (m.category === "juridico" || m.category === "conselho") && matchesAreaTeam(area, m))
+    : [];
+  const others = portfolioCases.filter((o) => o?.id && o.id !== sector.id && o.name);
+  const service = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: sector.name,
+    serviceType: sector.name,
+    description: sector.description,
+    url,
+    image: portfolioImage(sector, 1200, 630),
+    areaServed: { "@type": "State", name: "Santa Catarina" },
+    provider: ORGANIZATION_REF,
+  };
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Portfólio", item: `${SITE_URL}/portfolio` },
+      { "@type": "ListItem", position: 3, name: sector.name, item: url },
+    ],
+  };
+  const list = (items: string[]) => (items.length ? `<ul>${items.join("")}</ul>` : "");
+  const bodyHtml =
+    `<main class="max-w-7xl mx-auto px-8 pt-36 pb-16">` +
+    `<nav><a href="/portfolio">Portfólio</a> / ${escapeHtml(sector.name)}</nav>` +
+    `<p>Portfólio</p><h1>${escapeHtml(sector.name)}</h1>` +
+    (sector.representativeness ? `<p>${escapeHtml(sector.representativeness)}</p>` : "") +
+    (sector.description ? `<h2>Sobre a solução</h2><p>${escapeHtml(sector.description)}</p>` : "") +
+    (sector.highlights?.length
+      ? `<h2>Como atuamos</h2>${list(sector.highlights.map((h: string) => `<li>${escapeHtml(h)}</li>`))}`
+      : "") +
+    (area ? `<h2>Área de atuação</h2><p><a href="${areaPath(area)}">${escapeHtml(area.title)}</a></p>` : "") +
+    (lawyers.length
+      ? `<h2>Profissionais responsáveis</h2>${list(
+          lawyers.map((m) => `<li><a href="/profissionais/${professionalSlug(m.name)}">${escapeHtml(m.name)}</a></li>`)
+        )}`
+      : "") +
+    `<h2>Outras soluções</h2>${list(others.map((o) => `<li><a href="${portfolioPath(o)}">${escapeHtml(o.name)}</a></li>`))}` +
+    `</main>`;
+
+  const html = generateHtmlWithMeta(templateHtml, {
+    title: portfolioSeoTitle(sector),
+    rawTitle: true,
+    description: portfolioSeoDescription(sector),
+    imageUrl: portfolioImage(sector, 1200, 630),
+    url,
+    type: "website",
+    jsonLd: [JSON.parse(JSON.stringify(service)), breadcrumbs],
+    bodyHtml,
+  });
+  const slug = portfolioPath(sector).split("/").pop()!;
+  ensureDirAndWriteFile(path.join(distDir, "portfolio", slug, "index.html"), html);
+  ensureDirAndWriteFile(path.join(distDir, "portfolio", `${slug}.html`), html);
+  sitemapPortfolioUrls.push(url);
+});
+console.log(`Prerendered ${sitemapPortfolioUrls.length} portfolio pages.`);
+
 // 2d. Página "O Escritório" (história, filosofia, missão, visão e valores) e seus endereços antigos
 const officeUrl = `${SITE_URL}${OFFICE_PATH}`;
 {
@@ -778,6 +863,7 @@ const sitemapEntries: { loc: string; lastmod?: string; priority: string }[] = [
   { loc: officeUrl, lastmod: today, priority: "0.8" },
   ...sitemapProfessionalUrls.map((loc) => ({ loc, lastmod: today, priority: "0.7" })),
   ...sitemapAreaUrls.map((loc) => ({ loc, lastmod: today, priority: "0.8" })),
+  ...sitemapPortfolioUrls.map((loc) => ({ loc, lastmod: today, priority: "0.7" })),
   ...Array.from(new Set(sitemapArticleUrls)).map((loc) => ({ loc, priority: "0.7" })),
 ];
 const sitemapXml =
