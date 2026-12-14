@@ -1,64 +1,39 @@
 import React, { useState, useEffect } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { CLIENT_SECTORS } from "../data";
 import { getPortfolioCases } from "../lib/sanity";
 import { ClientSector } from "../types";
+import { portfolioImage, portfolioImageAlt, portfolioPath } from "../lib/portfolio";
 
-// Foto de cada solução (Unsplash, uso livre). Uma solução nova no CMS sem foto aqui usa a padrão.
-const SECTOR_IMAGES: Record<string, { photo: string; alt: string }> = {
-  "pagamento-variavel": { photo: "1758691737492-48e8fdd336f7", alt: "Equipe comemorando resultados no escritório" },
-  "reforma-tributaria": { photo: "1772588627342-5ec373e236d8", alt: "Mãos segurando formulários fiscais ao lado de uma calculadora" },
-  "nr-1": { photo: "1777059017582-51fec9335d35", alt: "Trabalhador de capacete ajustando uma estrutura metálica" },
-  "lgpd-compliance": { photo: "1633265486064-086b219458ec", alt: "Cadeado dourado sobre um teclado de computador" },
-  "penal-empresarial": { photo: "1635859890085-ec8cb5466806", alt: "Pessoa analisando documentos sobre uma mesa escura" },
-  "gestao-passivos": { photo: "1768055104895-e6185762f2a9", alt: "Mãos analisando gráficos e números financeiros" },
-};
-const DEFAULT_IMAGE = { photo: "1431540015161-0bf868a2d407", alt: "Mesa de reunião em escritório" };
-
-const imageUrl = (photo: string) =>
-  `https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=700&h=900&q=70`;
-
-function SectorCard({ sector, hidden }: { sector: ClientSector; hidden?: boolean }) {
-  const img = SECTOR_IMAGES[sector.id] || DEFAULT_IMAGE;
-  const content = (
-    <>
+// Caixa de uma solução: imagem, nome e o botão "Ver presskit", que abre a página da solução.
+export function SectorCard({ sector, hidden }: { sector: ClientSector; hidden?: boolean }) {
+  return (
+    <Link
+      to={portfolioPath(sector)}
+      tabIndex={hidden ? -1 : undefined}
+      aria-label={hidden ? undefined : `${sector.name}: ver presskit`}
+      className="group relative block h-full overflow-hidden bg-gdr-dark"
+    >
       <img
-        src={imageUrl(img.photo)}
-        alt={hidden ? "" : img.alt}
+        src={portfolioImage(sector, 700, 900)}
+        alt={hidden ? "" : portfolioImageAlt(sector)}
         loading="lazy"
         decoding="async"
         className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-gdr-dark/90 via-gdr-dark/30 to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-gdr-dark/90 via-gdr-dark/40 to-transparent"
         aria-hidden="true"
       />
-      <div className="absolute inset-x-0 bottom-0 p-6 lg:p-7 flex items-end justify-between gap-3">
+      <div className="absolute inset-x-0 bottom-0 p-6 lg:p-7 space-y-4">
         <h3 className="text-lg lg:text-xl font-sans font-light text-white leading-snug">{sector.name}</h3>
-        {sector.buttonLink && (
-          <ArrowUpRight
-            className="w-5 h-5 shrink-0 text-gdr-beige opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all"
-            aria-hidden="true"
-          />
-        )}
+        <span className="inline-flex items-center gap-2 whitespace-nowrap border border-white/50 group-hover:border-white group-hover:bg-white group-hover:text-gdr-dark text-white px-4 py-2.5 text-[10px] uppercase tracking-widest font-semibold transition-colors">
+          Ver presskit
+          <ArrowRight className="w-3.5 h-3.5" />
+        </span>
       </div>
-    </>
-  );
-
-  const box = "group relative block h-full overflow-hidden bg-gdr-dark";
-  return sector.buttonLink ? (
-    <a
-      href={sector.buttonLink}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={box}
-      tabIndex={hidden ? -1 : undefined}
-      aria-label={hidden ? undefined : `${sector.name}: abrir presskit em nova aba`}
-    >
-      {content}
-    </a>
-  ) : (
-    <div className={box}>{content}</div>
+    </Link>
   );
 }
 
