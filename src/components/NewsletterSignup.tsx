@@ -47,7 +47,7 @@ export default function NewsletterSignup() {
   return (
     <div className="h-full border border-gdr-beige bg-white p-8 sm:p-10 shadow-sm">
       <h3 className="text-2xl font-sans font-light text-gdr-dark">
-        Assine nossa <span className="font-baskerville-italic text-gdr-beige">Newsletter</span>
+        Assine nossa Newsletter
       </h3>
       <p className="mt-3 text-xs sm:text-sm text-gdr-dark/65 leading-relaxed max-w-xl">
         Escolha a área de interesse e receba toda segunda-feira informações importantes sobre os assuntos que você
