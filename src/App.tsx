@@ -264,7 +264,7 @@ function AppLayout() {
         <Route path="/equipe" element={<ProfessionalsPage />} />
         <Route path="/advogados" element={<ProfessionalsPage />} />
         <Route path="/portfolio" element={<HomePage defaultSection="portfolio" />} />
-        <Route path="/portfolio/:slug" element={<PortfolioPage />} />
+        <Route path="/solucoes/:slug" element={<PortfolioPage />} />
         <Route path="/contato" element={<HomePage defaultSection="contato" />} />
         <Route path="/fale-conosco" element={<HomePage defaultSection="contato" />} />
 
