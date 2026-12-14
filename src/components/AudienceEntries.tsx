@@ -1,70 +1,46 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { ArrowRight } from "lucide-react";
-import { PRACTICE_AREAS } from "../data";
-import { PracticeArea } from "../types";
-import { getPracticeAreas } from "../lib/sanity";
-import { Link } from "react-router-dom";
-import { areaPath } from "../lib/areas";
+import { AreaAudienceId, audienceAnchor } from "../lib/areas";
 
 // Duas entradas logo abaixo do hero: quem chega entende em segundos
 // se o escritório atende uma empresa ou uma família.
-const ENTRIES = [
+const ENTRIES: {
+  id: AreaAudienceId;
+  title: string;
+  description: string;
+  image: string;
+  imagePosition: string;
+  imageAlt: string;
+  cta: string;
+}[] = [
   {
     id: "empresas",
     title: "Para empresas",
     description:
-      "Consultivo e contencioso nas questões do dia a dia e nas decisões estratégicas do negócio.",
+      "Para empresários que precisam tomar decisões assertivas, mudar a rota quando necessário, entender os melhores caminhos e as consequências.",
     image:
       "https://images.unsplash.com/photo-1778594802738-afd08c515d0e?auto=format&fit=crop&w=1200&q=70",
     imagePosition: "object-[center_75%]",
     imageAlt: "Empresário de terno, de costas, olhando a cidade pela janela de vidro do escritório",
     cta: "Ver áreas para empresas",
-    areaIds: [
-      "trabalhista-empresarial",
-      "tributario",
-      "empresarial",
-      "administrativo",
-      "relacoes-gov",
-      "lgpd-dpo",
-      "criminal-empresarial",
-      "valuation-due-diligence",
-    ],
   },
   {
     id: "familias",
     title: "Para famílias e patrimônio",
     description:
-      "Planejamento sucessório, organização do patrimônio e questões de família, tratados com discrição.",
+      "Para pessoas que precisam planejar a sucessão, organizar o patrimônio, cuidar das questões imobiliárias, entender as possibilidades previdenciárias e seus direitos civis.",
     image:
       "https://images.unsplash.com/photo-1629885342406-2c8bc2bd7e8b?auto=format&fit=crop&crop=focalpoint&fp-x=0.42&fp-y=0.6&fp-z=1.6&w=1100&h=1220&q=70",
     imagePosition: "object-center",
     imageAlt: "Família abraçada ao ar livre no fim de tarde, com um bebê sorrindo no colo do pai",
     cta: "Ver áreas para famílias",
-    areaIds: [
-      "sucessao-familiar",
-      "familia",
-      "imobiliario",
-      "previdenciario",
-      "saude",
-      "responsabilidade-civil",
-    ],
   },
 ];
 
 export default function AudienceEntries() {
-  const [areas, setAreas] = useState<PracticeArea[]>(PRACTICE_AREAS);
-
-  useEffect(() => {
-    getPracticeAreas().then((data) => {
-      if (data && data.length > 0) setAreas(data);
-    });
-  }, []);
-
-  const titleOf = (id: string) => areas.find((a) => a.id === id)?.title;
-
-  // Rola até a grade de áreas de atuação.
-  const showAreas = () => {
-    const target = document.getElementById("atuacao");
+  // Rola até o grupo de áreas daquele público na seção "Áreas de atuação".
+  const showAreas = (id: AreaAudienceId) => {
+    const target = document.getElementById(audienceAnchor(id)) || document.getElementById("atuacao");
     if (target) {
       const top = target.getBoundingClientRect().top + window.scrollY - 85; // altura do cabeçalho
       window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
@@ -85,10 +61,6 @@ export default function AudienceEntries() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {ENTRIES.map((entry) => {
-            const entryAreas = entry.areaIds
-              .map((id) => ({ id, title: titleOf(id) }))
-              .filter((a): a is { id: string; title: string } => Boolean(a.title));
-
             return (
               <article
                 key={entry.id}
@@ -114,22 +86,9 @@ export default function AudienceEntries() {
                     <p className="text-sm text-white/75 leading-relaxed max-w-md">{entry.description}</p>
                   </div>
 
-                  <ul className="flex flex-wrap gap-x-4 gap-y-2 max-w-lg">
-                    {entryAreas.map((area) => (
-                      <li key={area.id}>
-                        <Link
-                          to={areaPath(area)}
-                          className="text-xs text-white/80 hover:text-gdr-beige underline-offset-4 hover:underline transition-colors"
-                        >
-                          {area.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-
                   <button
                     type="button"
-                    onClick={showAreas}
+                    onClick={() => showAreas(entry.id)}
                     className="inline-flex items-center gap-2 border border-white/50 hover:border-white hover:bg-white hover:text-gdr-dark px-5 py-3 text-[10px] sm:text-xs uppercase tracking-widest font-semibold transition-colors cursor-pointer"
                   >
                     {entry.cta}
