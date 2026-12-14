@@ -205,3 +205,32 @@ export function findArea<T extends AreaLike>(areas: T[], slug: string): T | unde
   const clean = normalize(slug).replace(/\/+$/, "");
   return areas.find((a) => areaSlug(a) === clean || a.id === clean);
 }
+
+// Divisão das áreas por público, usada nas caixas "Para empresas" e
+// "Para famílias e patrimônio" e na seção "Áreas de atuação" da home.
+export const AREA_AUDIENCES = [
+  {
+    id: "empresas",
+    label: "Para empresas",
+    areaIds: [
+      "trabalhista-empresarial",
+      "tributario",
+      "empresarial",
+      "administrativo",
+      "relacoes-gov",
+      "lgpd-dpo",
+      "criminal-empresarial",
+      "valuation-due-diligence",
+    ],
+  },
+  {
+    id: "familias",
+    label: "Para famílias e patrimônio",
+    areaIds: ["sucessao-familiar", "familia", "imobiliario", "previdenciario", "saude", "responsabilidade-civil"],
+  },
+] as const;
+
+export type AreaAudienceId = (typeof AREA_AUDIENCES)[number]["id"];
+
+// Âncora do grupo de áreas de cada público na seção "Áreas de atuação".
+export const audienceAnchor = (id: AreaAudienceId) => `atuacao-${id}`;
