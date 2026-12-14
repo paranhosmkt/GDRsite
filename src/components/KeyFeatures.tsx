@@ -8,7 +8,7 @@ const NETWORK_TEXTURE = `url("data:image/svg+xml,${encodeURIComponent(
     "</svg>"
 )}")`;
 
-const GRID_FADE = "linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 45%, rgba(0,0,0,0.2) 100%)";
+const GRID_FADE = "linear-gradient(to right, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.75) 55%, rgba(0,0,0,1) 100%)";
 
 export default function KeyFeatures() {
   const highlights = [
@@ -34,7 +34,7 @@ export default function KeyFeatures() {
 
   return (
     <section id="diferenciais" className="relative py-24 lg:py-28 bg-[#232323] text-white overflow-hidden">
-      {/* Textura de rede sutil no fundo, apagando levemente da esquerda para a direita */}
+      {/* Textura de rede sutil no fundo: levemente apagada à esquerda, ganhando força para a direita */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
