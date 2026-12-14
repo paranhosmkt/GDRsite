@@ -60,13 +60,13 @@ export default function Header({ activeSection }: HeaderProps) {
   ];
 
   // No topo da home o cabeçalho fica sobre o hero escuro: logo e textos em branco.
-  // Páginas que começam com imagem escura: home e páginas de cada área de atuação.
+  // Páginas que começam com imagem escura: home, O Escritório e páginas de cada área e de cada solução do portfólio.
   const onDarkHero =
     !isScrolled &&
     !isMobileMenuOpen &&
     (HOME_PATHS.has(location.pathname) ||
       OFFICE_PATHS.has(location.pathname) ||
-      /^\/areas-de-atuacao\/[^/]+\/?$/.test(location.pathname));
+      /^\/(areas-de-atuacao|portfolio)\/[^/]+\/?$/.test(location.pathname));
   const currentLogo = logoUrl === HEADER_LOGO && onDarkHero ? HEADER_LOGO_LIGHT : logoUrl;
 
   const handleLinkClick = (id: string) => {
