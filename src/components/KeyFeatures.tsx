@@ -1,11 +1,10 @@
 import React from "react";
 import { ShieldAlert, Cpu, HeartHandshake } from "lucide-react";
 
-// Rede contínua de quadrados: linhas finas em grade com um ponto discreto em cada cruzamento.
+// Rede contínua de quadrados pequenos: grade de linhas finas, repetida como fundo.
 const NETWORK_TEXTURE = `url("data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">' +
-    '<path d="M0 0.5 H48 M0.5 0 V48" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1" shape-rendering="crispEdges"/>' +
-    '<rect x="0" y="0" width="2" height="2" fill="#ffffff" fill-opacity="0.14"/>' +
+  '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">' +
+    '<path d="M0 0.5 H16 M0.5 0 V16" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" shape-rendering="crispEdges"/>' +
     "</svg>"
 )}")`;
 
@@ -37,7 +36,7 @@ export default function KeyFeatures() {
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
-        style={{ backgroundImage: NETWORK_TEXTURE, backgroundSize: "48px 48px" }}
+        style={{ backgroundImage: NETWORK_TEXTURE, backgroundSize: "16px 16px" }}
       />
 
       <div className="relative max-w-7xl mx-auto px-8 lg:px-12">
