@@ -733,8 +733,8 @@ portfolioCases.forEach((sector) => {
     bodyHtml,
   });
   const slug = portfolioPath(sector).split("/").pop()!;
-  ensureDirAndWriteFile(path.join(distDir, "portfolio", slug, "index.html"), html);
-  ensureDirAndWriteFile(path.join(distDir, "portfolio", `${slug}.html`), html);
+  ensureDirAndWriteFile(path.join(distDir, "solucoes", slug, "index.html"), html);
+  ensureDirAndWriteFile(path.join(distDir, "solucoes", `${slug}.html`), html);
   sitemapPortfolioUrls.push(url);
 });
 console.log(`Prerendered ${sitemapPortfolioUrls.length} portfolio pages.`);
