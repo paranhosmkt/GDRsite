@@ -66,7 +66,7 @@ export default function Header({ activeSection }: HeaderProps) {
     !isMobileMenuOpen &&
     (HOME_PATHS.has(location.pathname) ||
       OFFICE_PATHS.has(location.pathname) ||
-      /^\/(areas-de-atuacao|portfolio)\/[^/]+\/?$/.test(location.pathname));
+      /^\/(areas-de-atuacao|solucoes)\/[^/]+\/?$/.test(location.pathname));
   const currentLogo = logoUrl === HEADER_LOGO && onDarkHero ? HEADER_LOGO_LIGHT : logoUrl;
 
   const handleLinkClick = (id: string) => {
