@@ -1,17 +1,12 @@
 import React from "react";
 import { ShieldAlert, Cpu, HeartHandshake } from "lucide-react";
 
-// Rede sutil: pontos ligados por linhas finas, repetida como fundo.
+// Rede contínua de quadrados: linhas finas em grade com um ponto discreto em cada cruzamento.
 const NETWORK_TEXTURE = `url("data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">' +
-    '<g fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1">' +
-    '<path d="M10 20 L70 45 L130 15 L170 60 M70 45 L55 110 L120 95 L130 15 M120 95 L165 140 L100 170 L55 110 L15 150 L10 20 M165 140 L170 60 M15 150 L100 170"/>' +
-    "</g>" +
-    '<g fill="#ffffff" fill-opacity="0.12">' +
-    '<circle cx="10" cy="20" r="1.6"/><circle cx="70" cy="45" r="1.6"/><circle cx="130" cy="15" r="1.6"/>' +
-    '<circle cx="170" cy="60" r="1.6"/><circle cx="55" cy="110" r="1.6"/><circle cx="120" cy="95" r="1.6"/>' +
-    '<circle cx="165" cy="140" r="1.6"/><circle cx="100" cy="170" r="1.6"/><circle cx="15" cy="150" r="1.6"/>' +
-    "</g></svg>"
+  '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">' +
+    '<path d="M0 0.5 H48 M0.5 0 V48" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1" shape-rendering="crispEdges"/>' +
+    '<rect x="0" y="0" width="2" height="2" fill="#ffffff" fill-opacity="0.14"/>' +
+    "</svg>"
 )}")`;
 
 export default function KeyFeatures() {
@@ -42,7 +37,7 @@ export default function KeyFeatures() {
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
-        style={{ backgroundImage: NETWORK_TEXTURE, backgroundSize: "180px 180px" }}
+        style={{ backgroundImage: NETWORK_TEXTURE, backgroundSize: "48px 48px" }}
       />
 
       <div className="relative max-w-7xl mx-auto px-8 lg:px-12">
