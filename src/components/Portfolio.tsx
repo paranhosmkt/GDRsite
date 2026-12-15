@@ -52,8 +52,8 @@ export default function Portfolio() {
   const loop = [...portfolioCases, ...portfolioCases];
 
   return (
-    <section id="portfolio" aria-labelledby="portfolio-titulo" className="py-24 bg-gdr-gray border-y border-gdr-border relative scroll-mt-20 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-8 lg:px-12">
+    <section id="portfolio" aria-labelledby="portfolio-titulo" className="py-16 sm:py-24 bg-gdr-gray border-y border-gdr-border relative scroll-mt-20 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="mb-8 lg:mb-10 border-l-2 border-gdr-beige pl-6">
           <h2 id="portfolio-titulo" className="text-lg sm:text-xl font-sans font-light text-gdr-dark leading-tight">
             Portfólio
