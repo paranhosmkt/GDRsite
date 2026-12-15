@@ -45,7 +45,7 @@ export default function NewsletterSignup() {
   };
 
   return (
-    <div className="h-full border border-gdr-beige bg-white p-8 sm:p-10 shadow-sm">
+    <div className="h-full border border-gdr-beige bg-white p-6 sm:p-10 shadow-sm">
       <h3 className="text-2xl font-sans font-light text-gdr-dark">
         Assine nossa Newsletter
       </h3>
