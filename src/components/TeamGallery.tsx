@@ -66,8 +66,8 @@ export default function TeamGallery() {
   const lawyers = team.filter((p) => p.category === "juridico");
 
   return (
-    <section id="equipe" aria-labelledby="equipe-titulo" className="bg-white pb-20 lg:pb-24 scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-8 lg:px-12">
+    <section id="equipe" aria-labelledby="equipe-titulo" className="bg-white pb-14 sm:pb-20 lg:pb-24 scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="mb-8 lg:mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="border-l-2 border-gdr-beige pl-6">
             <h2
