@@ -171,7 +171,7 @@ export default function Header({ activeSection }: HeaderProps) {
           <div className="flex items-center space-x-4">
             <button
               id="cta-agendar"
-              onClick={() => handleLinkClick("contato")}
+              onClick={() => handleLinkClick("contato-whatsapp")}
               className={`hidden sm:inline-flex items-center space-x-2 font-sans text-xs uppercase tracking-widest px-5 py-3 transition-all duration-300 border group ${
                 onDarkHero
                   ? "bg-transparent border-white/60 text-white hover:bg-white hover:text-gdr-dark hover:border-white"
@@ -227,7 +227,7 @@ export default function Header({ activeSection }: HeaderProps) {
           <div className="flex flex-col space-y-4">
             <button
               id="mobile-cta-agendar"
-              onClick={() => handleLinkClick("contato")}
+              onClick={() => handleLinkClick("contato-whatsapp")}
               className="w-full text-center bg-gdr-dark hover:bg-gdr-beige text-white hover:text-gdr-dark font-sans text-xs uppercase tracking-widest py-4 transition-all duration-300 block"
             >
               Contato
