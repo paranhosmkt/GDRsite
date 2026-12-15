@@ -126,7 +126,7 @@ export default function PortfolioPage() {
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gdr-dark/75 lg:bg-transparent lg:bg-gradient-to-r lg:from-gdr-dark lg:from-30% lg:via-gdr-dark/80 lg:to-gdr-dark/30" aria-hidden="true" />
-        <div className="relative z-10 max-w-7xl mx-auto px-8 lg:px-12">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <nav aria-label="Trilha de navegação" className="mb-8 text-[11px] uppercase tracking-widest text-white/60">
             <Link to="/portfolio" className="hover:text-white transition-colors">
               Portfólio
@@ -155,7 +155,7 @@ export default function PortfolioPage() {
       </section>
 
       {/* Sobre a solução + profissionais */}
-      <section className="max-w-7xl mx-auto px-8 lg:px-12 py-16 lg:py-20">
+      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-7 space-y-8">
             {sector.description && (
@@ -260,7 +260,7 @@ export default function PortfolioPage() {
       {/* Outras soluções */}
       {others.length > 0 && (
         <section aria-labelledby="outras-solucoes" className="bg-gdr-gray border-t border-gdr-border py-16 lg:py-20">
-          <div className="max-w-7xl mx-auto px-8 lg:px-12">
+          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
             <div className="mb-8 flex items-end justify-between gap-4">
               <div className="border-l-2 border-gdr-beige pl-6">
                 <h2 id="outras-solucoes" className="text-lg sm:text-xl font-sans font-light text-gdr-dark">
