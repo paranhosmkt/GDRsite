@@ -54,7 +54,7 @@ export default function HomePage({ defaultSection }: HomePageProps = {}) {
     <main>
       <Hero
         onLearnMore={() => scrollToSection("atuacao")}
-        onContact={() => scrollToSection("contato")}
+        onContact={() => scrollToSection("contato-whatsapp")}
       />
       <AreasMarquee />
       <AudienceEntries />
