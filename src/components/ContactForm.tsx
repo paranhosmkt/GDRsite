@@ -3,9 +3,9 @@ import NewsletterSignup from "./NewsletterSignup";
 
 export default function ContactForm() {
   return (
-    <section id="contato" className="py-24 bg-white relative">
-      <div className="max-w-7xl mx-auto px-8 lg:px-12">
-        <div className="border-l-2 border-gdr-beige pl-6 mb-12">
+    <section id="contato" className="py-16 sm:py-24 bg-white relative">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="border-l-2 border-gdr-beige pl-6 mb-8 sm:mb-12">
           <span className="text-[10px] tracking-[0.3em] uppercase text-gdr-dark/60 font-medium">
             ATENDIMENTO SOB MEDIDA
           </span>
@@ -19,7 +19,7 @@ export default function ContactForm() {
 
           {/* Atendimento via WhatsApp, abaixo da newsletter. Os botões "Contato" do site levam para cá. */}
           <div id="contato-whatsapp">
-            <div className="border border-gdr-beige bg-gdr-gray p-8 sm:p-12 relative shadow-sm flex flex-col items-center justify-center text-center space-y-6">
+            <div className="border border-gdr-beige bg-gdr-gray p-6 sm:p-12 relative shadow-sm flex flex-col items-center justify-center text-center space-y-6">
               
               <div className="flex items-center justify-center w-16 h-16 rounded-full bg-white border border-[#25D366] text-[#25D366] mb-2">
                 <svg
