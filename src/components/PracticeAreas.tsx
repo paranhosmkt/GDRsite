@@ -63,7 +63,7 @@ export default function PracticeAreas() {
   ].filter((g) => g.areas.length > 0);
 
   return (
-    <section id="atuacao" aria-labelledby="atuacao-titulo" className="py-14 sm:py-20 lg:py-24 bg-white scroll-mt-20">
+    <section id="atuacao" aria-labelledby="atuacao-titulo" className="pb-14 sm:pb-20 lg:pb-24 bg-white scroll-mt-20">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="mb-8 lg:mb-10 border-l-2 border-gdr-beige pl-6">
           <h2 id="atuacao-titulo" className="text-lg sm:text-xl font-sans font-light text-gdr-dark leading-tight">

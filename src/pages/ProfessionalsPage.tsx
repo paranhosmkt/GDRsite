@@ -6,7 +6,7 @@ import { FALLBACK_PROFESSIONALS, Professional, TeamCategory, getProfessionals } 
 // Seções da página, na ordem em que aparecem.
 const SECTIONS: { category: TeamCategory; title: string }[] = [
   { category: "founder", title: "Sócio fundador" },
-  { category: "juridico", title: "Corpo jurídico" },
+  { category: "juridico", title: "Nossa equipe jurídica" },
   { category: "conselho", title: "Conselho consultivo" },
   { category: "administrativo", title: "Equipe administrativa" },
 ];

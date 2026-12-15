@@ -65,8 +65,8 @@ export default function HomePage({ defaultSection }: HomePageProps = {}) {
       />
       <AreasMarquee />
       <AudienceEntries />
-      <TeamGallery />
       <PracticeAreas />
+      <TeamGallery />
       <Portfolio />
       <KeyFeatures />
       <ContactForm />
