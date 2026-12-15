@@ -6,6 +6,7 @@ import {
   formatPhone,
   subscribeNewsletter,
 } from "../lib/newsletter";
+import { trackEvent } from "../lib/analytics";
 
 const inputClass =
   "w-full border border-gdr-dark/15 bg-white px-4 py-3 text-sm text-gdr-dark placeholder:text-gdr-dark/35 focus:outline-none focus:border-gdr-beige transition-colors";
@@ -43,6 +44,7 @@ export default function NewsletterSignup() {
     setSending(false);
     setResult(r);
     if (r === "ok") {
+      trackEvent("generate_lead", { form: "newsletter", topics_count: topics.length });
       setName("");
       setEmail("");
       setPhone("");
