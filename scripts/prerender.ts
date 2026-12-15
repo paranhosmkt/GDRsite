@@ -229,6 +229,114 @@ const ORGANIZATION_REF = {
   },
 };
 
+// ---------- SEO de conteúdos: artigos, notícias, vídeos e e-books ----------
+const ORG_PUBLISHER = {
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  name: "Gouvêa dos Reis Advogados",
+  url: `${SITE_URL}/`,
+  logo: { "@type": "ImageObject", url: `${SITE_URL}/images/logo/gdr-logo-cinza-escuro.svg` },
+};
+
+// Datas no formato ISO (2026, 2026-05 ou 2026-05-12); outras são ignoradas no schema.
+function isoDate(d?: string): string | undefined {
+  const v = (d || "").trim();
+  return /^\d{4}(-\d{2}(-\d{2})?)?$/.test(v) ? v : undefined;
+}
+
+// ID do vídeo em links do YouTube (watch?v=, youtu.be/, embed/, shorts/).
+function youtubeId(url?: string): string | undefined {
+  const m = (url || "").match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : undefined;
+}
+
+function breadcrumbLd(items: { name: string; url: string }[]): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: it.url })),
+  };
+}
+
+function articleLd(opts: {
+  type?: "Article" | "NewsArticle";
+  title: string;
+  description: string;
+  image: string;
+  url: string;
+  date?: string;
+  author?: string;
+  section?: string;
+  video?: object;
+}): object {
+  const date = isoDate(opts.date);
+  const data: Record<string, any> = {
+    "@context": "https://schema.org",
+    "@type": opts.type || "Article",
+    headline: truncate(opts.title, 110),
+    description: truncate(opts.description, 300),
+    image: [opts.image.trim()],
+    url: opts.url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": opts.url },
+    inLanguage: "pt-BR",
+    publisher: ORG_PUBLISHER,
+    isAccessibleForFree: true,
+  };
+  if (date) {
+    data.datePublished = date;
+    data.dateModified = date;
+  }
+  if (opts.author) data.author = authorsJsonLd(opts.author);
+  else data.author = { "@type": "Organization", name: "Gouvêa dos Reis Advogados", url: `${SITE_URL}/` };
+  if (opts.section) data.articleSection = opts.section;
+  if (opts.video) data.video = opts.video;
+  return data;
+}
+
+function videoLd(opts: { name: string; description: string; id: string; url?: string; date?: string }): Record<string, any> {
+  const data: Record<string, any> = {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: truncate(opts.name, 100),
+    description: truncate(opts.description || opts.name, 300),
+    thumbnailUrl: [`https://i.ytimg.com/vi/${opts.id}/hqdefault.jpg`],
+    embedUrl: `https://www.youtube.com/embed/${opts.id}`,
+    contentUrl: `https://www.youtube.com/watch?v=${opts.id}`,
+    inLanguage: "pt-BR",
+    publisher: ORG_PUBLISHER,
+  };
+  const date = isoDate(opts.date);
+  if (date) data.uploadDate = date;
+  if (opts.url) data.url = opts.url;
+  return data;
+}
+
+// Texto do artigo em HTML simples, lido pelos buscadores antes do React montar.
+function articleBodyHtml(article: any, url: string): string {
+  const p = (t: string) => `<p>${escapeHtml(t)}</p>`;
+  const parts: string[] = [];
+  parts.push(`<nav><a href="/">Início</a> / <a href="/materiais">Materiais</a> / ${escapeHtml(article.title)}</nav>`);
+  parts.push(`<h1>${escapeHtml(article.title)}</h1>`);
+  if (article.author) parts.push(`<p>Por ${escapeHtml(article.author)}</p>`);
+  if (article.lead) parts.push(p(article.lead));
+  for (const sec of article.sections || []) {
+    if (sec.heading) parts.push(`<h2>${escapeHtml(sec.heading)}</h2>`);
+    (sec.content || []).forEach((c: string) => parts.push(p(c)));
+    if (sec.bullets?.length)
+      parts.push(`<ul>${sec.bullets.map((b: any) => `<li>${b.title ? `<strong>${escapeHtml(b.title)}</strong>: ` : ""}${escapeHtml(b.text)}</li>`).join("")}</ul>`);
+    if (sec.numberedList?.length)
+      parts.push(`<ol>${sec.numberedList.map((b: any) => `<li>${b.title ? `<strong>${escapeHtml(b.title)}</strong>: ` : ""}${escapeHtml(b.text)}</li>`).join("")}</ol>`);
+    if (sec.callout) parts.push(p(`${sec.callout.title ? sec.callout.title + ": " : ""}${sec.callout.text}`));
+  }
+  if (article.conclusion) {
+    parts.push(`<h2>${escapeHtml(article.conclusionTitle || "Conclusão")}</h2>`);
+    parts.push(p(article.conclusion));
+  }
+  const vid = youtubeId(article.youtubeVideoUrl);
+  if (vid) parts.push(`<p><a href="https://www.youtube.com/watch?v=${vid}">${escapeHtml(article.youtubeVideoTitle || "Assista ao vídeo")}</a></p>`);
+  return `<article class="max-w-3xl mx-auto px-6 pt-36 pb-16" itemscope itemtype="https://schema.org/Article"><link itemprop="mainEntityOfPage" href="${url}" />${parts.join("")}</article>`;
+}
+
 function generateHtmlWithMeta(template: string, meta: MetaData): string {
   const safeTitle = escapeHtml(meta.title);
   const safeDesc = escapeHtml(meta.description || "Gouvêa dos Reis Advogados — Advocacia Estratégica");
@@ -261,7 +369,8 @@ function generateHtmlWithMeta(template: string, meta: MetaData): string {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:alt" content="${safeTitle}" />
-
+    <meta property="og:locale" content="pt_BR" />
+${safeType === "article" && isoDate(meta.publishDate) ? `    <meta property="article:published_time" content="${isoDate(meta.publishDate)}" />\n` : ""}
     <!-- WhatsApp / Microdata Fallback -->
     <meta itemprop="name" content="${safeTitle}" />
     <meta itemprop="description" content="${safeDesc}" />
@@ -283,7 +392,7 @@ function generateHtmlWithMeta(template: string, meta: MetaData): string {
   html = html
     .replace(/<meta\s+name="title"[^>]*>\s*/gi, "")
     .replace(/<meta\s+name="description"[^>]*>\s*/gi, "")
-    .replace(/<meta\s+property="og:[^"]+"[^>]*>\s*/gi, "")
+    .replace(/<meta\s+property="(?:og|article):[^"]+"[^>]*>\s*/gi, "")
     .replace(/<meta\s+name="twitter:[^"]+"[^>]*>\s*/gi, "")
     .replace(/<meta\s+itemprop="[^"]+"[^>]*>\s*/gi, "")
     .replace(/<link\s+rel="image_src"[^>]*>\s*/gi, "")
@@ -311,6 +420,10 @@ console.log("Starting static prerender of article and material pages for WhatsAp
 
 let count = 0;
 const sitemapArticleUrls: string[] = [];
+// Vídeos, e-books e outros materiais com página própria em /materiais/<id>.
+const sitemapMaterialEntries: { loc: string; video?: { id: string; title: string; description: string } }[] = [];
+// Lista de todos os conteúdos, usada na página /materiais.
+const materialsListing: { title: string; url: string; label: string }[] = [];
 
 // 1. Process all hardcoded articles in ARTICLES_DATA
 for (const article of ARTICLES_DATA) {
@@ -323,9 +436,33 @@ for (const article of ARTICLES_DATA) {
     author: article.author,
     publishDate: article.date,
   };
+  const articleVideoId = youtubeId(article.youtubeVideoUrl);
+  const articleVideo = articleVideoId
+    ? videoLd({ name: article.youtubeVideoTitle || article.title, description: article.description || article.lead, id: articleVideoId, date: article.date })
+    : undefined;
+  if (articleVideo) delete (articleVideo as any)["@context"];
+  meta.jsonLd = [
+    articleLd({
+      title: article.title,
+      description: article.description || article.lead,
+      image: article.imageUrl,
+      url: meta.url,
+      date: article.date,
+      author: article.author,
+      section: article.subcategory,
+      video: articleVideo,
+    }),
+    breadcrumbLd([
+      { name: "Início", url: `${SITE_URL}/` },
+      { name: "Materiais", url: `${SITE_URL}/materiais` },
+      { name: article.title, url: meta.url },
+    ]),
+  ];
+  meta.bodyHtml = articleBodyHtml(article, meta.url);
 
   const renderedHtml = generateHtmlWithMeta(templateHtml, meta);
   sitemapArticleUrls.push(meta.url);
+  materialsListing.push({ title: article.title, url: meta.url, label: "Artigo" });
 
   // Write to /artigo/[slug]/index.html and /artigo/[slug].html
   ensureDirAndWriteFile(path.join(distDir, "artigo", article.slug, "index.html"), renderedHtml);
@@ -363,25 +500,85 @@ if (fs.existsSync(materialsJsonPath)) {
       );
       if (alreadyHandled) continue;
 
+      const isArticleItem = item.category === "artigos" && !!item.slug;
+      const isNews = item.category === "noticias";
+      const vid = youtubeId(item.videoEmbed);
+      const isVideo = item.category === "videos" && !!vid;
+      const description = item.description || item.lead || "Material do Gouvêa dos Reis Advogados";
+      const itemUrl = isArticleItem ? `${SITE_URL}/artigo/${targetSlug}` : `${SITE_URL}/materiais/${targetSlug}`;
+      const image = item.imageUrl || (vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : DEFAULT_SHARE_IMAGE);
+      const crumbs = breadcrumbLd([
+        { name: "Início", url: `${SITE_URL}/` },
+        { name: "Materiais", url: `${SITE_URL}/materiais` },
+        { name: item.title, url: itemUrl },
+      ]);
+
+      let jsonLd: object[];
+      if (isVideo) {
+        jsonLd = [videoLd({ name: item.title, description, id: vid!, url: itemUrl, date: item.date }), crumbs];
+      } else if (isArticleItem || isNews) {
+        jsonLd = [
+          articleLd({
+            type: isNews ? "NewsArticle" : "Article",
+            title: item.title,
+            description,
+            image,
+            url: itemUrl,
+            date: item.date,
+            author: item.author,
+            section: item.subcategory,
+          }),
+          crumbs,
+        ];
+      } else {
+        jsonLd = [
+          {
+            "@context": "https://schema.org",
+            "@type": item.category === "ebooks" ? "DigitalDocument" : "CreativeWork",
+            name: item.title,
+            description: truncate(description, 300),
+            image,
+            url: itemUrl,
+            inLanguage: "pt-BR",
+            publisher: ORG_PUBLISHER,
+          },
+          crumbs,
+        ];
+      }
+
+      const bodyHtml =
+        `<main class="max-w-3xl mx-auto px-6 pt-36 pb-16">` +
+        `<nav><a href="/">Início</a> / <a href="/materiais">Materiais</a> / ${escapeHtml(item.title)}</nav>` +
+        `<p>${escapeHtml(item.categoryLabel || "")}</p><h1>${escapeHtml(item.title)}</h1>` +
+        `<p>${escapeHtml(description)}</p>` +
+        (isVideo
+          ? `<iframe src="https://www.youtube.com/embed/${vid}" title="${escapeHtml(item.title)}" loading="lazy" width="560" height="315" allowfullscreen></iframe>`
+          : "") +
+        `</main>`;
+
       const meta: MetaData = {
         title: item.title,
-        description: item.description || item.lead || "Material exclusivo Gouvêa dos Reis Advogados",
-        imageUrl: item.imageUrl || "https://res.cloudinary.com/sejeqnlu/image/upload/f_auto/q_auto/Gemini_Generated_Image_mj9hm9mj9hm9mj9h.jpg",
-        url: `https://www.gdr.adv.br/artigo/${targetSlug}`,
-        type: "article",
+        description,
+        imageUrl: image,
+        url: itemUrl,
+        type: isArticleItem || isNews ? "article" : isVideo ? "video.other" : "website",
         author: item.author,
         publishDate: item.date,
+        jsonLd,
+        bodyHtml,
       };
 
       const renderedHtml = generateHtmlWithMeta(templateHtml, meta);
-      if (item.slug && item.category === "artigos") {
-        sitemapArticleUrls.push(meta.url);
+      if (isArticleItem) {
+        sitemapArticleUrls.push(itemUrl);
+        ensureDirAndWriteFile(path.join(distDir, "artigo", targetSlug, "index.html"), renderedHtml);
+        ensureDirAndWriteFile(path.join(distDir, "artigo", `${targetSlug}.html`), renderedHtml);
+      } else {
+        sitemapMaterialEntries.push({ loc: itemUrl, video: isVideo ? { id: vid!, title: item.title, description } : undefined });
       }
-
-      ensureDirAndWriteFile(path.join(distDir, "artigo", targetSlug, "index.html"), renderedHtml);
-      ensureDirAndWriteFile(path.join(distDir, "artigo", `${targetSlug}.html`), renderedHtml);
       ensureDirAndWriteFile(path.join(distDir, "materiais", targetSlug, "index.html"), renderedHtml);
       ensureDirAndWriteFile(path.join(distDir, "materiais", `${targetSlug}.html`), renderedHtml);
+      materialsListing.push({ title: item.title, url: itemUrl, label: item.categoryLabel || "" });
 
       count++;
     }
@@ -794,8 +991,8 @@ const HOME_URL = "https://www.gdr.adv.br/";
 const staticPages: { route: string; title: string; description: string; canonical?: string }[] = [
   {
     route: "materiais",
-    title: "Materiais Educativos, Artigos e E-books",
-    description: "Acesse e-books, artigos técnicos trabalhistas, tributários e imobiliários produzidos pelo Gouvêa dos Reis Advogados.",
+    title: "Materiais e conhecimento jurídico",
+    description: "Artigos, vídeos, e-books e palestras do Gouvêa dos Reis Advogados sobre direito trabalhista, tributário, empresarial, imobiliário e outros temas.",
   },
   {
     route: "blog",
@@ -823,8 +1020,8 @@ const staticPages: { route: string; title: string; description: string; canonica
   },
   {
     route: "contato",
-    title: "Fale com Nossos Especialistas",
-    description: "Canais de atendimento direto e consultoria jurídica personalizada do GDR Advogados.",
+    title: "Contato",
+    description: "Canais de atendimento do Gouvêa dos Reis Advogados em Florianópolis: WhatsApp, telefone e e-mail.",
     canonical: HOME_URL,
   },
   {
@@ -849,6 +1046,34 @@ for (const page of staticPages) {
     canonicalUrl: page.canonical,
     type: "website",
   };
+  if (page.route === "materiais") {
+    const listUrl = `${SITE_URL}/materiais`;
+    pageMeta.jsonLd = [
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: page.title,
+        description: page.description,
+        url: listUrl,
+        inLanguage: "pt-BR",
+        isPartOf: { "@type": "WebSite", name: "Gouvêa dos Reis Advogados", url: `${SITE_URL}/` },
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: materialsListing.length,
+          itemListElement: materialsListing.map((m, i) => ({ "@type": "ListItem", position: i + 1, url: m.url, name: m.title })),
+        },
+      },
+      breadcrumbLd([
+        { name: "Início", url: `${SITE_URL}/` },
+        { name: "Materiais", url: listUrl },
+      ]),
+    ];
+    pageMeta.bodyHtml =
+      `<main class="max-w-7xl mx-auto px-6 pt-36 pb-16"><h1>${escapeHtml(page.title)}</h1>` +
+      `<p>${escapeHtml(page.description)}</p><ul>` +
+      materialsListing.map((m) => `<li><a href="${m.url.replace(SITE_URL, "")}">${escapeHtml(m.title)}</a>${m.label ? ` (${escapeHtml(m.label)})` : ""}</li>`).join("") +
+      `</ul></main>`;
+  }
   const rendered = generateHtmlWithMeta(templateHtml, pageMeta);
   ensureDirAndWriteFile(path.join(distDir, page.route, "index.html"), rendered);
   ensureDirAndWriteFile(path.join(distDir, `${page.route}.html`), rendered);
@@ -856,7 +1081,12 @@ for (const page of staticPages) {
 
 // 4. Generate sitemap.xml with the indexable URLs
 const today = new Date().toISOString().slice(0, 10);
-const sitemapEntries: { loc: string; lastmod?: string; priority: string }[] = [
+const sitemapEntries: {
+  loc: string;
+  lastmod?: string;
+  priority: string;
+  video?: { id: string; title: string; description: string };
+}[] = [
   { loc: HOME_URL, lastmod: today, priority: "1.0" },
   { loc: "https://www.gdr.adv.br/materiais", lastmod: today, priority: "0.8" },
   { loc: "https://www.gdr.adv.br/profissionais", lastmod: today, priority: "0.8" },
@@ -865,16 +1095,26 @@ const sitemapEntries: { loc: string; lastmod?: string; priority: string }[] = [
   ...sitemapAreaUrls.map((loc) => ({ loc, lastmod: today, priority: "0.8" })),
   ...sitemapPortfolioUrls.map((loc) => ({ loc, lastmod: today, priority: "0.7" })),
   ...Array.from(new Set(sitemapArticleUrls)).map((loc) => ({ loc, priority: "0.7" })),
+  ...sitemapMaterialEntries.map((e) => ({ loc: e.loc, priority: "0.5", video: e.video })),
 ];
 const sitemapXml =
   `<?xml version="1.0" encoding="UTF-8"?>\n` +
-  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n` +
   sitemapEntries
     .map(
       (e) =>
         `  <url>\n    <loc>${escapeHtml(e.loc)}</loc>\n` +
         (e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>\n` : "") +
-        `    <priority>${e.priority}</priority>\n  </url>`
+        `    <priority>${e.priority}</priority>\n` +
+        (e.video
+          ? `    <video:video>\n` +
+            `      <video:thumbnail_loc>https://i.ytimg.com/vi/${e.video.id}/hqdefault.jpg</video:thumbnail_loc>\n` +
+            `      <video:title>${escapeHtml(truncate(e.video.title, 100))}</video:title>\n` +
+            `      <video:description>${escapeHtml(truncate(e.video.description, 2000))}</video:description>\n` +
+            `      <video:player_loc>https://www.youtube.com/embed/${e.video.id}</video:player_loc>\n` +
+            `    </video:video>\n`
+          : "") +
+        `  </url>`
     )
     .join("\n") +
   `\n</urlset>\n`;
