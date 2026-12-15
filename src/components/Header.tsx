@@ -82,7 +82,7 @@ export default function Header({ activeSection }: HeaderProps) {
       navigate(OFFICE_PATH);
     } else {
       if (location.pathname !== "/") {
-        navigate("/#" + id);
+        navigate(id === "hero" ? "/" : "/#" + id);
       } else {
         const targetElement = document.getElementById(id);
         if (targetElement) {
