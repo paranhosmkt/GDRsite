@@ -284,7 +284,7 @@ export default function Blog({ targetMaterialId }: BlogProps = {}) {
     : null;
 
   return (
-    <section id="blog" className="py-20 sm:py-24 bg-white border-b border-gdr-border relative scroll-mt-20">
+    <section id="blog" className="py-16 lg:py-20 bg-white border-b border-gdr-border relative scroll-mt-20">
       {/* Video Modal overlay */}
       {activeVideo && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm animate-fade-in">
@@ -447,22 +447,6 @@ export default function Blog({ targetMaterialId }: BlogProps = {}) {
 
       <div className="max-w-7xl mx-auto px-8 lg:px-12">
         
-        {/* Section Header */}
-        <div className="text-center md:text-left mb-12 border-b border-gdr-border pb-8">
-          <span className="text-[10px] tracking-[0.3em] uppercase text-gdr-dark/60 font-medium">
-            MATERIAIS E CONHECIMENTO JURÍDICO
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-sans text-gdr-dark font-light mt-2 max-w-2xl leading-tight">
-            Educação Corporativa e <br />
-            <span className="font-baskerville-italic text-gdr-beige text-4xl sm:text-5xl">
-              Materiais Exclusivos
-            </span>
-          </h2>
-          <p className="text-xs text-gdr-dark/60 font-light mt-3 max-w-xl">
-            Produzimos ensaios interpretativos, pareceres de conformidade, e-books e seminários práticos como contribuição de valor para a segurança técnica e discernimento de empresários e gestores.
-          </p>
-        </div>
-
         {/* Targeted Material Banner (When visiting via direct link) */}
         {activeHighlightedMaterial && (
           <div className="mb-8 p-4 sm:p-5 bg-gdr-beige/15 border border-gdr-beige flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all">
