@@ -17,8 +17,8 @@ export default function ContactForm() {
             <NewsletterSignup />
           </div>
 
-          {/* Atendimento via WhatsApp, abaixo da newsletter */}
-          <div>
+          {/* Atendimento via WhatsApp, abaixo da newsletter. Os botões "Contato" do site levam para cá. */}
+          <div id="contato-whatsapp">
             <div className="border border-gdr-beige bg-gdr-gray p-8 sm:p-12 relative shadow-sm flex flex-col items-center justify-center text-center space-y-6">
               
               <div className="flex items-center justify-center w-16 h-16 rounded-full bg-white border border-[#25D366] text-[#25D366] mb-2">
