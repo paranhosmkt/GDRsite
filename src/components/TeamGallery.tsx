@@ -74,7 +74,7 @@ export default function TeamGallery() {
               id="equipe-titulo"
               className="text-lg sm:text-xl font-sans font-light text-gdr-dark leading-tight"
             >
-              Corpo jurídico
+              Nossa equipe jurídica
             </h2>
           </div>
           <Link
