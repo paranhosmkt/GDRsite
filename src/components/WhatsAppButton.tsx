@@ -40,7 +40,7 @@ export default function WhatsAppButton() {
   }, [open]);
 
   return (
-    <div ref={rootRef} className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+    <div ref={rootRef} className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3">
       {open && (
         <div
           id="whatsapp-opcoes"
@@ -81,12 +81,12 @@ export default function WhatsAppButton() {
         {/* Mensagem pequena ao lado do botão */}
         <span
           aria-hidden="true"
-          className="relative bg-white text-gdr-dark text-xs font-medium px-3.5 py-2 rounded-full shadow-lg whitespace-nowrap transition-transform duration-300 group-hover:-translate-x-1"
+          className="relative bg-white text-gdr-dark text-[11px] sm:text-xs font-medium px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full shadow-lg whitespace-nowrap transition-transform duration-300 group-hover:-translate-x-1"
         >
           Precisa conversar?
         </span>
-        <span className="bg-[#25D366] text-white p-3.5 rounded-full shadow-lg group-hover:bg-[#128C7E] group-hover:scale-110 transition-all duration-300 flex items-center justify-center">
-          <WhatsAppIcon className="w-7 h-7 fill-current" />
+        <span className="bg-[#25D366] text-white p-3 sm:p-3.5 rounded-full shadow-lg group-hover:bg-[#128C7E] group-hover:scale-110 transition-all duration-300 flex items-center justify-center">
+          <WhatsAppIcon className="w-6 h-6 sm:w-7 sm:h-7 fill-current" />
         </span>
       </button>
     </div>
