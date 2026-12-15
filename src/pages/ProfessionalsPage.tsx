@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { ProfessionalGrid } from "../components/TeamGallery";
+import PageHero from "../components/PageHero";
 import { FALLBACK_PROFESSIONALS, Professional, TeamCategory, getProfessionals } from "../lib/team";
 
 // Seções da página, na ordem em que aparecem.
@@ -9,6 +10,9 @@ const SECTIONS: { category: TeamCategory; title: string }[] = [
   { category: "conselho", title: "Conselho consultivo" },
   { category: "administrativo", title: "Equipe administrativa" },
 ];
+
+const PROFESSIONALS_IMAGE =
+  "https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&w=1920&q=70";
 
 // Página com todos os profissionais, no mesmo estilo da galeria da home.
 export default function ProfessionalsPage() {
@@ -21,13 +25,10 @@ export default function ProfessionalsPage() {
   }, []);
 
   return (
-    <main className="pt-28 lg:pt-36 pb-20 lg:pb-24 bg-white">
-      <div className="max-w-7xl mx-auto px-8 lg:px-12">
-        <div className="mb-12 lg:mb-16 border-l-2 border-gdr-beige pl-6">
-          <h1 className="text-2xl sm:text-3xl font-sans font-light text-gdr-dark leading-tight">Profissionais</h1>
-        </div>
-
-        <div className="space-y-16 lg:space-y-20">
+    <main className="bg-white">
+      <PageHero title="Profissionais" crumb="Profissionais" image={PROFESSIONALS_IMAGE} />
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-14 lg:pt-20 pb-20 lg:pb-24">
+        <div className="space-y-14 lg:space-y-20">
           {SECTIONS.map(({ category, title }) => {
             const people = team.filter((p) => p.category === category);
             if (people.length === 0) return null;
