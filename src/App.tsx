@@ -82,10 +82,10 @@ function RouteFallback() {
     "portfolio": "portfolio",
     "casos": "portfolio",
     "clientes": "portfolio",
-    "contato": "contato",
-    "fale-conosco": "contato",
-    "agendar": "contato",
-    "atendimento": "contato",
+    "contato": "contato-whatsapp",
+    "fale-conosco": "contato-whatsapp",
+    "agendar": "contato-whatsapp",
+    "atendimento": "contato-whatsapp",
     "inicio": "hero",
     "home": "hero",
   };
@@ -265,8 +265,8 @@ function AppLayout() {
         <Route path="/advogados" element={<ProfessionalsPage />} />
         <Route path="/portfolio" element={<HomePage defaultSection="portfolio" />} />
         <Route path="/solucoes/:slug" element={<PortfolioPage />} />
-        <Route path="/contato" element={<HomePage defaultSection="contato" />} />
-        <Route path="/fale-conosco" element={<HomePage defaultSection="contato" />} />
+        <Route path="/contato" element={<HomePage defaultSection="contato-whatsapp" />} />
+        <Route path="/fale-conosco" element={<HomePage defaultSection="contato-whatsapp" />} />
 
         {/* Bio Link Routes */}
         <Route path="/link" element={<BioPage />} />
