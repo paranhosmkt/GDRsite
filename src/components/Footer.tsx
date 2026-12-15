@@ -251,7 +251,7 @@ export default function Footer() {
             <button onClick={() => handleLinkClick("materiais")} className="hover:text-white transition-colors cursor-pointer">
               Materiais
             </button>
-            <button onClick={() => handleLinkClick("contato")} className="hover:text-white transition-colors cursor-pointer">
+            <button onClick={() => handleLinkClick("contato-whatsapp")} className="hover:text-white transition-colors cursor-pointer">
               Contato
             </button>
             <Link
