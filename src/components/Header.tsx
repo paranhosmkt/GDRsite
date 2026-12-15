@@ -54,6 +54,7 @@ export default function Header({ activeSection }: HeaderProps) {
 
   // "Contato" é o sexto item do menu e aparece como botão de destaque.
   const navItems = [
+    { label: "Início", id: "hero" },
     { label: "Áreas de Atuação", id: "atuacao" },
     { label: "Profissionais", id: "equipe" },
     { label: "Conhecimento", id: "materiais" },
