@@ -33,7 +33,7 @@ export default function KeyFeatures() {
   ];
 
   return (
-    <section id="diferenciais" className="relative py-24 lg:py-28 bg-[#232323] text-white overflow-hidden">
+    <section id="diferenciais" className="relative py-16 sm:py-24 lg:py-28 bg-[#232323] text-white overflow-hidden">
       {/* Textura de rede sutil no fundo: levemente apagada à esquerda, ganhando força para a direita */}
       <div
         aria-hidden="true"
@@ -46,7 +46,7 @@ export default function KeyFeatures() {
         }}
       />
 
-      <div className="relative max-w-7xl mx-auto px-8 lg:px-12">
+      <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-7 space-y-8">
             <span className="text-[10px] tracking-[0.3em] uppercase text-gdr-beige/80 font-semibold block font-sans">
@@ -62,7 +62,7 @@ export default function KeyFeatures() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden border border-white/10">
+            <div className="relative aspect-[4/3] sm:aspect-[4/5] overflow-hidden border border-white/10">
               <img
                 src="https://images.unsplash.com/photo-1560174038-da43ac74f01b?auto=format&fit=crop&w=900&h=1125&q=70"
                 alt="Peça de xadrez de cavalo sobre o tabuleiro, em preto e branco"
