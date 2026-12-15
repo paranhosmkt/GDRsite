@@ -3,6 +3,7 @@ import { Menu, X, ChevronRight } from "lucide-react";
 import { getPageAssets, getSanityImageUrl } from "../lib/sanity";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { OFFICE_PATH, OFFICE_PATHS } from "../lib/office";
+import { isMaterialsPagePath } from "../lib/materials";
 
 interface HeaderProps {
   activeSection: string;
@@ -60,12 +61,13 @@ export default function Header({ activeSection }: HeaderProps) {
   ];
 
   // No topo da home o cabeçalho fica sobre o hero escuro: logo e textos em branco.
-  // Páginas que começam com imagem escura: home, O Escritório e páginas de cada área e de cada solução do portfólio.
+  // Páginas que começam com imagem escura: home, O Escritório, Materiais e páginas de cada área e de cada solução do portfólio.
   const onDarkHero =
     !isScrolled &&
     !isMobileMenuOpen &&
     (HOME_PATHS.has(location.pathname) ||
       OFFICE_PATHS.has(location.pathname) ||
+      isMaterialsPagePath(location.pathname) ||
       /^\/(areas-de-atuacao|solucoes)\/[^/]+\/?$/.test(location.pathname));
   const currentLogo = logoUrl === HEADER_LOGO && onDarkHero ? HEADER_LOGO_LIGHT : logoUrl;
 
