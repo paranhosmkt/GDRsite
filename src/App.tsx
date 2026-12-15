@@ -192,7 +192,7 @@ function AppLayout() {
     if (isBioPage) {
       document.title = "Conheça os materiais do Gouvêa dos Reis Advogados";
     } else if (norm === "/materiais" || norm === "/blog" || norm === "/artigos") {
-      document.title = "Blog & Materiais Jurídicos | GDR Advogados";
+      document.title = "Materiais e conhecimento jurídico | GDR Advogados";
     } else if (norm === "/atuacao" || norm === "/areas" || norm === "/areas-de-atuacao") {
       document.title = "Áreas de Atuação | GDR Advogados";
     } else if (norm === "/equipe" || norm === "/advogados" || norm === "/profissionais") {
