@@ -151,7 +151,7 @@ export default function ArticlePage() {
   const hasMultipleAuthors = authorsList.length > 1;
 
   return (
-    <article className="pt-36 sm:pt-44 md:pt-48 pb-20 min-h-screen bg-white text-gdr-dark font-sans selection:bg-gdr-beige selection:text-gdr-dark">
+    <article className="pt-28 sm:pt-40 md:pt-48 pb-16 sm:pb-20 min-h-screen bg-white text-gdr-dark font-sans selection:bg-gdr-beige selection:text-gdr-dark">
       {/* Container */}
       <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Navigation Breadcrumb & Back */}
