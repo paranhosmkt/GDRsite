@@ -103,7 +103,7 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-8 lg:px-12 relative z-10 w-full flex-grow flex flex-col justify-center pb-2 lg:pb-4">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10 w-full flex-grow flex flex-col justify-center pb-2 lg:pb-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Main Copy Area */}
@@ -146,7 +146,7 @@ export default function Hero({ onLearnMore, onContact }: HeroProps) {
       </div>
 
       {/* Down indicators */}
-      <div className="max-w-7xl mx-auto px-8 lg:px-12 w-full flex justify-end items-center text-xs tracking-widest uppercase relative z-10">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full flex justify-end items-center text-xs tracking-widest uppercase relative z-10">
         <button
           onClick={onLearnMore}
           className="flex items-center space-x-2 text-white/80 hover:text-gdr-beige transition-colors group cursor-pointer"
