@@ -164,7 +164,7 @@ function RouteFallback() {
             className="flex items-center space-x-3 p-3 bg-white border border-gdr-border hover:border-gdr-dark hover:bg-gdr-dark hover:text-white transition-all text-xs uppercase tracking-wider font-medium text-gdr-dark group"
           >
             <Users className="w-4 h-4 text-gdr-beige flex-shrink-0 group-hover:scale-110 transition-transform" />
-            <span>Corpo Jurídico</span>
+            <span>Nossa equipe jurídica</span>
           </Link>
         </div>
 
