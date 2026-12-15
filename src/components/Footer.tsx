@@ -51,7 +51,7 @@ export default function Footer() {
       navigate(OFFICE_PATH);
     } else {
       if (location.pathname !== "/") {
-        navigate("/#" + id);
+        navigate(id === "hero" ? "/" : "/#" + id);
       } else {
         const targetElement = document.getElementById(id);
         if (targetElement) {
