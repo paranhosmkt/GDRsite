@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { ARTICLES_DATA, getArticleBySlug } from "../src/data/articlesData";
+import { YOUTUBE_VIDEOS } from "../src/data/youtubeVideos";
 import {
   areaContent,
   areaHeading,
@@ -244,6 +245,14 @@ function isoDate(d?: string): string | undefined {
   return /^\d{4}(-\d{2}(-\d{2})?)?$/.test(v) ? v : undefined;
 }
 
+// 2057 -> "PT34M17S"
+function isoDuration(seconds: number): string {
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const sec = seconds % 60;
+  return `PT${h ? `${h}H` : ""}${m ? `${m}M` : ""}${sec || (!h && !m) ? `${sec}S` : ""}`;
+}
+
 // ID do vídeo em links do YouTube (watch?v=, youtu.be/, embed/, shorts/).
 function youtubeId(url?: string): string | undefined {
   const m = (url || "").match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{11})/);
@@ -305,8 +314,11 @@ function videoLd(opts: { name: string; description: string; id: string; url?: st
     inLanguage: "pt-BR",
     publisher: ORG_PUBLISHER,
   };
-  const date = isoDate(opts.date);
+  // Data e duração reais do YouTube, quando conhecidas; senão o ano informado no material.
+  const yt = YOUTUBE_VIDEOS[opts.id];
+  const date = yt?.publishedAt || isoDate(opts.date);
   if (date) data.uploadDate = date;
+  if (yt?.duration) data.duration = isoDuration(yt.duration);
   if (opts.url) data.url = opts.url;
   return data;
 }
@@ -1112,6 +1124,10 @@ const sitemapXml =
             `      <video:title>${escapeHtml(truncate(e.video.title, 100))}</video:title>\n` +
             `      <video:description>${escapeHtml(truncate(e.video.description, 2000))}</video:description>\n` +
             `      <video:player_loc>https://www.youtube.com/embed/${e.video.id}</video:player_loc>\n` +
+            (YOUTUBE_VIDEOS[e.video.id]
+              ? `      <video:duration>${YOUTUBE_VIDEOS[e.video.id].duration}</video:duration>\n` +
+                `      <video:publication_date>${YOUTUBE_VIDEOS[e.video.id].publishedAt}</video:publication_date>\n`
+              : "") +
             `    </video:video>\n`
           : "") +
         `  </url>`

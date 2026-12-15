@@ -17,6 +17,8 @@ export default function NewsletterSignup() {
   const [phone, setPhone] = useState("");
   const [topics, setTopics] = useState<string[]>([]);
   const [topicsError, setTopicsError] = useState(false);
+  const [consent, setConsent] = useState(true);
+  const [consentError, setConsentError] = useState(false);
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<NewsletterResult | null>(null);
 
@@ -31,6 +33,10 @@ export default function NewsletterSignup() {
       setTopicsError(true);
       return;
     }
+    if (!consent) {
+      setConsentError(true);
+      return;
+    }
     setSending(true);
     setResult(null);
     const r = await subscribeNewsletter({ name: name.trim(), email: email.trim(), phone, topics });
@@ -41,6 +47,7 @@ export default function NewsletterSignup() {
       setEmail("");
       setPhone("");
       setTopics([]);
+      setConsent(true);
     }
   };
 
@@ -145,6 +152,29 @@ export default function NewsletterSignup() {
             </p>
           )}
         </fieldset>
+
+        <div>
+          <label className="flex items-start gap-3 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={consent}
+              onChange={(e) => {
+                setConsent(e.target.checked);
+                setConsentError(false);
+              }}
+              className="mt-0.5 h-4 w-4 shrink-0 accent-gdr-dark cursor-pointer"
+            />
+            <span className="text-[11px] sm:text-xs text-gdr-dark/70 leading-relaxed max-w-xl">
+              Concordo em receber a newsletter do Gouvêa dos Reis Advogados por e-mail e autorizo o uso dos meus dados
+              para essa finalidade, nos termos da LGPD.
+            </span>
+          </label>
+          {consentError && (
+            <p role="alert" className="mt-2 text-[11px] text-red-700">
+              Para assinar, marque a autorização de envio da newsletter.
+            </p>
+          )}
+        </div>
 
         <div className="space-y-3">
           <button
