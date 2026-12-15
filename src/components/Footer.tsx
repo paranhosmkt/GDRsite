@@ -4,6 +4,7 @@ import { Mail, Phone, Clock } from "lucide-react";
 import { getPageAssets, getSanityImageUrl, SanitySeal, getOfficeAddresses } from "../lib/sanity";
 import { OfficeAddress } from "../types";
 import { useLocation, useNavigate, Link } from "react-router-dom";
+import { OFFICE_PATH } from "../lib/office";
 
 const FOOTER_LOGO = "/images/logo/gdr-logo-branco.svg";
 
@@ -46,6 +47,8 @@ export default function Footer() {
   const handleLinkClick = (id: string) => {
     if (id === "materiais") {
       navigate("/materiais");
+    } else if (id === "sobre") {
+      navigate(OFFICE_PATH);
     } else {
       if (location.pathname !== "/") {
         navigate("/#" + id);
@@ -64,7 +67,7 @@ export default function Footer() {
   };
 
   return (
-    <footer id="gdr-footer" className="bg-gdr-dark text-white pt-24 pb-12 relative overflow-hidden border-t-2 border-gdr-beige/40">
+    <footer id="gdr-footer" className="bg-gdr-dark text-white pt-14 sm:pt-16 pb-12 relative overflow-hidden border-t-2 border-gdr-beige/40">
       
       {/* Decorative texture lines representing absolute engineering precision */}
       <div className="absolute inset-0 pointer-events-none opacity-5">
@@ -72,24 +75,16 @@ export default function Footer() {
         <div className="absolute top-0 right-2/3 w-[1px] h-full bg-white" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
         
         {/* SECTOR A: SEALS AND CERTIFICATES (9 SELOS DO ESCRITÓRIO) */}
         <div className="border-b border-white/10 pb-12 mb-16">
-          <div className="text-center md:text-left mb-8">
-            <span className="text-[10px] tracking-[0.3em] uppercase text-gdr-beige font-semibold">
-              ACREDITAÇÕES & CHANCELAS INSTITUCIONAIS
-            </span>
-            <h3 className="font-sans text-xl sm:text-2xl font-light text-white mt-1">
-              Origem & Reconhecimentos Oficiais
-            </h3>
-            <p className="text-[11px] text-white/50 font-light mt-1 max-w-sm">
-              Espaço reservado para as chancelas de outorgas e certificações que atestam mais de 50 anos de história de excelência da GDR.
-            </p>
-          </div>
+          <h3 className="text-center md:text-left mb-5 font-sans text-lg sm:text-xl font-light text-white">
+            Selos de reconhecimento nos 60 anos de história.
+          </h3>
 
           {/* 10 Seals Grid - small size as requested */}
-          <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-10 gap-4">
+          <div className="grid grid-cols-5 md:grid-cols-10 gap-2 sm:gap-4">
             {Array.from({ length: 10 }).map((_, index) => {
               const customSeal = seals[index];
               let customImageUrl = customSeal ? getSanityImageUrl(customSeal.image) : null;
@@ -115,7 +110,7 @@ export default function Footer() {
                 <div
                   key={index}
                   id={`footer-seal-${index + 1}`}
-                  className="bg-white/5 border border-dashed border-white/20 hover:border-gdr-beige/60 p-4 aspect-square flex flex-col items-center justify-center transition-all duration-300 relative group rounded-sm select-none"
+                  className="bg-white/5 border border-dashed border-white/20 hover:border-gdr-beige/60 p-2 sm:p-4 aspect-square flex flex-col items-center justify-center transition-all duration-300 relative group rounded-sm select-none"
                 >
                   {/* Micro ornament */}
                   <div className="absolute top-1 left-1 w-1.5 h-[1px] bg-gdr-beige/20 group-hover:bg-gdr-beige" />
@@ -160,7 +155,7 @@ export default function Footer() {
                     width={344}
                     height={82}
                     loading="lazy"
-                    className="h-14 md:h-16 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-opacity duration-300"
+                    className="h-10 md:h-12 w-auto max-w-full object-contain opacity-90 hover:opacity-100 transition-opacity duration-300"
                     onError={() => {
                       setHasLogoError(true);
                     }}
@@ -248,7 +243,7 @@ export default function Footer() {
             <button onClick={() => handleLinkClick("materiais")} className="hover:text-white transition-colors cursor-pointer">
               Materiais
             </button>
-            <button onClick={() => handleLinkClick("contato")} className="hover:text-white transition-colors cursor-pointer">
+            <button onClick={() => handleLinkClick("contato-whatsapp")} className="hover:text-white transition-colors cursor-pointer">
               Contato
             </button>
             <Link

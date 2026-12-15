@@ -1,9 +1,10 @@
 import React, { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Hero from "../components/Hero";
-import About from "../components/About";
 import PracticeAreas from "../components/PracticeAreas";
-import Team from "../components/Team";
+import AreasMarquee from "../components/AreasMarquee";
+import AudienceEntries from "../components/AudienceEntries";
+import TeamGallery from "../components/TeamGallery";
 import Portfolio from "../components/Portfolio";
 import KeyFeatures from "../components/KeyFeatures";
 import ContactForm from "../components/ContactForm";
@@ -53,11 +54,12 @@ export default function HomePage({ defaultSection }: HomePageProps = {}) {
     <main>
       <Hero
         onLearnMore={() => scrollToSection("atuacao")}
-        onContact={() => scrollToSection("contato")}
+        onContact={() => scrollToSection("contato-whatsapp")}
       />
-      <About />
+      <AreasMarquee />
+      <AudienceEntries />
+      <TeamGallery />
       <PracticeAreas />
-      <Team />
       <Portfolio />
       <KeyFeatures />
       <ContactForm />

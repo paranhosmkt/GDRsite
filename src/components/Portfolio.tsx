@@ -1,145 +1,85 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { CLIENT_SECTORS } from "../data";
-import { ChevronRight, ShieldCheck, Trophy, Layers, Target, Coins } from "lucide-react";
 import { getPortfolioCases } from "../lib/sanity";
 import { ClientSector } from "../types";
+import { portfolioImage, portfolioImageAlt, portfolioPath } from "../lib/portfolio";
 
+// Caixa de uma solução: imagem, nome e o botão "Ver presskit", que abre a página da solução.
+export function SectorCard({ sector, hidden }: { sector: ClientSector; hidden?: boolean }) {
+  return (
+    <Link
+      to={portfolioPath(sector)}
+      tabIndex={hidden ? -1 : undefined}
+      aria-label={hidden ? undefined : `${sector.name}: ver presskit`}
+      className="group relative block h-full overflow-hidden bg-gdr-dark"
+    >
+      <img
+        src={portfolioImage(sector, 700, 900)}
+        alt={hidden ? "" : portfolioImageAlt(sector)}
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
+      />
+      <div
+        className="absolute inset-0 bg-gradient-to-t from-gdr-dark/90 via-gdr-dark/40 to-transparent"
+        aria-hidden="true"
+      />
+      <div className="absolute inset-x-0 bottom-0 p-6 lg:p-7 space-y-4">
+        <h3 className="text-lg lg:text-xl font-sans font-light text-white leading-snug">{sector.name}</h3>
+        <span className="inline-flex items-center gap-2 whitespace-nowrap border border-white/50 group-hover:border-white group-hover:bg-white group-hover:text-gdr-dark text-white px-4 py-2.5 text-[10px] uppercase tracking-widest font-semibold transition-colors">
+          Ver presskit
+          <ArrowRight className="w-3.5 h-3.5" />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+// Portfólio: carrossel que passa devagar com uma caixa (imagem e nome) por solução.
+// Para ao passar o mouse; quem pede menos movimento no sistema rola com o dedo ou a barra.
 export default function Portfolio() {
   const [portfolioCases, setPortfolioCases] = useState<ClientSector[]>(CLIENT_SECTORS);
 
   useEffect(() => {
     getPortfolioCases().then((data) => {
-      // Validate that we got a populated array
-      if (data && data.length > 0) {
-        setPortfolioCases(data);
-      }
+      if (data && data.length > 0) setPortfolioCases(data);
     });
   }, []);
 
-  // Icon mapping for the 8 specific corporate portfolios for rich aesthetics
-  const getSectorIcon = (id: string) => {
-    switch (id) {
-      case "pagamento-variavel":
-        return <Coins className="w-5 h-5 text-gdr-beige" />;
-      case "reforma-tributaria":
-        return <Layers className="w-5 h-5 text-gdr-beige" />;
-      case "nr-1":
-        return <ShieldCheck className="w-5 h-5 text-gdr-beige" />;
-      case "lgpd-compliance":
-        return <ShieldCheck className="w-5 h-5 text-gdr-beige" />;
-      case "penal-empresarial":
-        return <Target className="w-5 h-5 text-gdr-beige" />;
-      case "holding-patrimonial":
-        return <Trophy className="w-5 h-5 text-gdr-beige" />;
-      case "gestao-passivos":
-        return <Coins className="w-5 h-5 text-gdr-beige" />;
-      case "blindagem-trabalhista":
-        return <ShieldCheck className="w-5 h-5 text-gdr-beige" />;
-      default:
-        return <ShieldCheck className="w-5 h-5 text-gdr-beige" />;
-    }
-  };
+  // A lista vai duas vezes na faixa para o giro não ter emenda.
+  const loop = [...portfolioCases, ...portfolioCases];
 
   return (
-    <section id="portfolio" className="py-24 bg-gdr-gray border-y border-gdr-border relative scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        
-        {/* Editorial Title Header */}
-        <div className="text-center md:text-left mb-16 border-b border-gdr-border pb-8">
-          <span className="text-[10px] tracking-[0.3em] uppercase text-gdr-dark/60 font-medium">
-            PORTFÓLIO
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-sans text-gdr-dark font-light mt-2 max-w-2xl leading-tight">
-            Nossos Projetos de Representação & <br />
-            <span className="font-baskerville-italic text-gdr-beige text-4xl sm:text-5xl border-b border-gdr-border/30 pb-2">
-              Casos de Negócios
-            </span>
+    <section id="portfolio" aria-labelledby="portfolio-titulo" className="py-16 sm:py-24 bg-gdr-gray border-y border-gdr-border relative scroll-mt-20 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="mb-8 lg:mb-10 border-l-2 border-gdr-beige pl-6">
+          <h2 id="portfolio-titulo" className="text-lg sm:text-xl font-sans font-light text-gdr-dark leading-tight">
+            Portfólio
           </h2>
-          <p className="text-xs text-gdr-dark/60 font-light mt-3 max-w-xl">
-            Em total observância aos preceitos éticos estabelecidos pela OAB, resguardamos com sigilo rigoroso a identidade de nossos parceiros e grupos corporativos. Apresentamos abaixo um detalhamento analítico de nossos casos de sucesso.
-          </p>
         </div>
 
-        {/* Sectors Display Bento Form Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20 animate-in fade-in duration-700">
-          {portfolioCases.map((sector) => (
-            <div
-              key={sector.id}
-              id={`portfolio-sector-${sector.id}`}
-              className="bg-white border border-gdr-border p-8 relative hover:border-gdr-beige transition-all duration-300 group shadow-xs flex flex-col justify-between"
-            >
-              {/* Custom border style decoration */}
-              <div className="absolute top-0 left-0 w-[2px] h-6 bg-gdr-beige transition-all group-hover:h-full duration-500" />
-              <div className="absolute top-0 left-0 w-6 h-[2px] bg-gdr-beige transition-all group-hover:w-full duration-500" />
-
-              <div className="space-y-4">
-                <div className="flex items-center space-x-2.5">
-                  <div className="p-2 border border-gdr-border bg-gdr-gray group-hover:bg-gdr-dark group-hover:text-white transition-colors duration-300">
-                    {getSectorIcon(sector.id)}
-                  </div>
-                  <span className="text-[9px] uppercase font-bold tracking-[0.2em] text-gdr-dark/50">
-                    SOLUÇÃO ESTRATÉGICA
-                  </span>
-                </div>
-                
-                <h3 className="text-lg md:text-xl font-sans font-medium text-gdr-dark group-hover:text-gdr-beige transition-colors duration-300">
-                  {sector.name}
-                </h3>
-                
-                <p className="text-[11px] text-gdr-dark/55 italic leading-relaxed">
-                  <strong>Foco Operacional:</strong> {sector.representativeness}
-                </p>
-                
-                <p className="text-xs text-gdr-dark/75 font-light leading-relaxed">
-                  {sector.description}
-                </p>
-              </div>
-
-              {/* Sub features request list */}
-              {sector.highlights && sector.highlights.length > 0 && (
-                <div className="border-t border-gdr-border/60 mt-6 pt-4 space-y-2">
-                  <div className="text-[10px] uppercase tracking-widest font-semibold text-gdr-dark">
-                    Atividades e Medidas Práticas:
-                  </div>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {sector.highlights.map((highlight, idx) => (
-                      <span
-                        key={idx}
-                        className="text-[9px] uppercase tracking-widest bg-gdr-gray border border-gdr-beige/40 text-gdr-dark/90 px-2 py-1 font-sans"
-                      >
-                        {highlight}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              <div className="mt-6 pt-4 border-t border-gdr-border/60">
-                {sector.buttonLink ? (
-                  <a
-                    href={sector.buttonLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full bg-gdr-dark text-white hover:bg-gdr-beige hover:text-gdr-dark border border-gdr-dark py-2 px-3 text-[10px] uppercase font-semibold tracking-wider flex items-center justify-center space-x-1.5 transition-colors duration-300 cursor-pointer text-center"
-                  >
-                    <span>{sector.buttonLabel || "Baixar presskit"}</span>
-                    <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                  </a>
-                ) : (
-                  <button
-                    className="w-full bg-gdr-dark text-white hover:bg-gdr-beige hover:text-gdr-dark border border-gdr-dark py-2 px-3 text-[10px] uppercase font-semibold tracking-wider flex items-center justify-center space-x-1.5 transition-colors duration-300 cursor-pointer text-center"
-                  >
-                    <span>{sector.buttonLabel || "Baixar presskit"}</span>
-                  </button>
-                )}
-              </div>
-
-            </div>
-          ))}
+        <div className="gdr-marquee overflow-hidden" aria-label="Soluções do portfólio">
+          <ul
+            className="gdr-marquee-track flex w-max gap-6 pr-6"
+            style={{ animationDuration: `${portfolioCases.length * 9}s` }}
+          >
+            {loop.map((sector, i) => {
+              const copy = i >= portfolioCases.length;
+              return (
+                <li
+                  key={`${sector.id}-${i}`}
+                  aria-hidden={copy || undefined}
+                  id={copy ? undefined : `portfolio-sector-${sector.id}`}
+                  className="shrink-0 w-[72vw] sm:w-[42vw] lg:w-[calc((min(100vw,80rem)-6rem-4.5rem)/4)] aspect-[3/4]"
+                >
+                  <SectorCard sector={sector} hidden={copy} />
+                </li>
+              );
+            })}
+          </ul>
         </div>
-
-
-
       </div>
     </section>
   );

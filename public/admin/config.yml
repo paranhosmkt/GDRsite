@@ -20,6 +20,7 @@ collections:
         name: "page_texts"
         fields:
           - { label: "Título Principal (Hero)", name: "hero_title", widget: "string" }
+          - { label: "Frase abaixo do título (Hero)", name: "hero_tagline", widget: "string", required: false }
           - { label: "Texto do Botão 1 (Hero)", name: "hero_button_1_label", widget: "string", required: false, default: "Nossa Atuação" }
           - { label: "Link do Botão 1 (Hero)", name: "hero_button_1_link", widget: "string", required: false }
           - { label: "Texto do Botão 2 (Hero)", name: "hero_button_2_label", widget: "string", required: false, default: "Contato" }

@@ -1,9 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { AlertTriangle, X, ShieldAlert } from "lucide-react";
+import { AlertTriangle, X } from "lucide-react";
 
 const STORAGE_KEY = "gdr_fraud_alert_dismissed";
 
-function WhatsAppIcon({ className = "w-5 h-5" }: { className?: string }) {
+const OFFICIAL_CONTACTS = [
+  { label: "(48) 3222-9696", href: "https://wa.me/554832229696" },
+  { label: "(48) 99981-6669", href: "https://wa.me/5548999816669" },
+];
+
+function WhatsAppIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -19,16 +24,15 @@ function WhatsAppIcon({ className = "w-5 h-5" }: { className?: string }) {
   );
 }
 
+// Aviso contra golpes: aparece uma vez por sessão, em vidro claro com desfoque.
+// Fecha no X, clicando fora ou com Esc. Não deixa botão fixo na tela depois de fechado.
 export default function FraudAlertModal() {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     try {
-      const dismissed = sessionStorage.getItem(STORAGE_KEY);
-      if (!dismissed) {
-        const timer = setTimeout(() => {
-          setIsOpen(true);
-        }, 350);
+      if (!sessionStorage.getItem(STORAGE_KEY)) {
+        const timer = setTimeout(() => setIsOpen(true), 350);
         return () => clearTimeout(timer);
       }
     } catch {
@@ -37,24 +41,10 @@ export default function FraudAlertModal() {
   }, []);
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = isOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [isOpen]);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) {
-        handleClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
   const handleClose = () => {
@@ -62,123 +52,79 @@ export default function FraudAlertModal() {
     try {
       sessionStorage.setItem(STORAGE_KEY, "1");
     } catch {
-      // Ignore storage restrictions
+      // Ignora navegadores que bloqueiam o armazenamento
     }
   };
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") handleClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
+
+  if (!isOpen) return null;
+
   return (
-    <>
-      {/* Discreet floating trigger button in bottom-left when modal is closed */}
-      {!isOpen && (
+    <div
+      id="fraud-alert-modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="fraud-alert-title"
+      onClick={handleClose}
+      className="fixed inset-0 z-[70] flex items-center justify-center p-5 bg-black/25 backdrop-blur-[3px]"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-sm bg-white/70 backdrop-blur-2xl backdrop-saturate-150 text-gdr-dark border border-white/70 shadow-[0_24px_60px_rgba(0,0,0,0.25)] animate-in fade-in zoom-in-95 duration-200"
+      >
         <button
-          id="fraud-alert-reopen-btn"
+          id="fraud-alert-close-x"
           type="button"
-          onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 left-6 z-40 inline-flex items-center gap-2.5 bg-gdr-dark/85 hover:bg-neutral-900/95 backdrop-blur-md text-white border border-amber-500/60 px-3.5 py-2.5 shadow-lg transition-all duration-300 group cursor-pointer"
-          aria-label="Abrir alerta contra golpes"
-        >
-          <span className="relative flex items-center justify-center">
-            <AlertTriangle className="w-4 h-4 text-amber-400 animate-alert-blink" />
-          </span>
-          <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-medium text-white group-hover:text-gdr-beige transition-colors">
-            Cuidado com golpes
-          </span>
-        </button>
-      )}
-
-      {/* Fraud Alert Popup Modal */}
-      {isOpen && (
-        <div
-          id="fraud-alert-modal-overlay"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="fraud-alert-title"
           onClick={handleClose}
-          className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 bg-black/45 backdrop-blur-[2px] overflow-y-auto"
+          className="absolute top-3 right-3 p-1.5 text-gdr-dark/50 hover:text-gdr-dark transition-colors cursor-pointer"
+          aria-label="Fechar aviso"
         >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl bg-[#0e0e0e]/85 backdrop-blur-xl text-white border border-white/25 ring-1 ring-gdr-beige/30 shadow-[0_28px_80px_rgba(0,0,0,0.55)] overflow-hidden animate-in fade-in zoom-in-95 duration-200"
-          >
-            {/* Subtle top champagne accent hairline */}
-            <div className="h-[1.5px] w-full bg-gradient-to-r from-transparent via-gdr-beige/90 to-transparent" />
+          <X className="w-4 h-4" />
+        </button>
 
-            {/* Top dark header bar with blinking alert icon */}
-            <div className="bg-[#080808] text-white px-6 sm:px-8 py-5 border-b border-gdr-beige/25 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-4">
-                <div className="relative flex items-center justify-center w-11 h-11 bg-amber-500/15 border border-amber-400/50 shrink-0">
-                  <span className="absolute inset-0 bg-amber-400/20 animate-ping" />
-                  <AlertTriangle className="w-6 h-6 text-amber-400 animate-alert-blink relative z-10" />
-                </div>
-                <h2
-                  id="fraud-alert-title"
-                  className="text-lg sm:text-xl font-display font-light text-white tracking-wider"
-                >
-                  Cuidado com golpes
-                </h2>
-              </div>
+        <div className="px-6 pt-6 pb-6 space-y-4">
+          <div className="flex items-center gap-2.5 pr-6">
+            <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
+            <h2
+              id="fraud-alert-title"
+              className="text-base font-sans font-semibold tracking-wide"
+            >
+              Cuidado com golpes
+            </h2>
+          </div>
 
-              <button
-                id="fraud-alert-close-x"
-                type="button"
-                onClick={handleClose}
-                className="p-2 text-white/75 hover:text-gdr-beige hover:bg-white/10 border border-white/20 hover:border-gdr-beige/50 transition-colors cursor-pointer shrink-0"
-                aria-label="Fechar alerta"
+          <p className="text-[13px] leading-relaxed text-gdr-dark/80">
+            Golpistas usam o nome e a foto de advogados do escritório para pedir
+            depósitos em troca da liberação de valores de processos. Desconfie e
+            confirme sempre pelos nossos contatos oficiais:
+          </p>
+
+          <div className="grid grid-cols-1 gap-2">
+            {OFFICIAL_CONTACTS.map((contact) => (
+              <a
+                key={contact.href}
+                href={contact.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 bg-white/60 hover:bg-white border border-gdr-dark/10 hover:border-[#25D366]/60 px-4 py-2.5 text-sm font-medium text-gdr-dark transition-colors"
               >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Body Content */}
-            <div className="p-6 sm:p-8 space-y-5 text-left">
-              <div className="bg-amber-400/[0.12] border border-amber-400/30 border-l-2 border-l-amber-400 p-5 sm:p-6 flex items-start gap-3.5">
-                <ShieldAlert className="w-5 h-5 text-amber-400 shrink-0 mt-0.5 animate-alert-blink" />
-                <div className="space-y-3.5 text-xs sm:text-sm leading-relaxed">
-                  <p className="text-white font-normal">
-                    Golpistas se passam por advogados, por assistentes, e por secretárias. Por conta disso, é preciso desconfiar de quem oferece a possibilidade de liberar êxito ou valor devido em ação judicial, mediante a cobrança de depósito de honorários.
-                  </p>
-                  <p className="text-white/90 font-light">
-                    Como os dados do processo e do cliente, que são públicos, fraudadores ligam ou mandam mensagem pelo WhatsApp com foto do advogado ou a logomarca do escritório em seu perfil.
-                  </p>
-                </div>
-              </div>
-
-              <div className="space-y-3">
-                <p className="text-xs sm:text-sm font-normal text-gdr-beige leading-snug">
-                  No caso de suspeita entre em contato conosco pelo telefone:
-                </p>
-
-                {/* Official Contact Numbers with WhatsApp icons */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <a
-                    href="https://wa.me/554832229696"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center sm:justify-start gap-3 bg-white/[0.08] hover:bg-white/[0.16] border border-white/20 hover:border-[#25D366]/80 px-4 py-3 text-xs sm:text-sm font-mono font-medium text-white hover:text-[#4ade80] transition-all duration-300 group"
-                  >
-                    <span className="w-7 h-7 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-sm">
-                      <WhatsAppIcon className="w-4 h-4" />
-                    </span>
-                    <span>(+55.48) 3222-9696</span>
-                  </a>
-
-                  <a
-                    href="https://wa.me/5548999816669"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center sm:justify-start gap-3 bg-white/[0.08] hover:bg-white/[0.16] border border-white/20 hover:border-[#25D366]/80 px-4 py-3 text-xs sm:text-sm font-mono font-medium text-white hover:text-[#4ade80] transition-all duration-300 group"
-                  >
-                    <span className="w-7 h-7 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-sm">
-                      <WhatsAppIcon className="w-4 h-4" />
-                    </span>
-                    <span>(+55.48) 9 9981-6669</span>
-                  </a>
-                </div>
-              </div>
-            </div>
+                <span className="w-6 h-6 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0">
+                  <WhatsAppIcon className="w-3.5 h-3.5" />
+                </span>
+                <span>{contact.label}</span>
+              </a>
+            ))}
           </div>
         </div>
-      )}
-    </>
+      </div>
+    </div>
   );
 }
