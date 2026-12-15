@@ -95,6 +95,24 @@
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
+
+    <!-- Google Analytics 4 (G-ERYJ1W69BF) com modo de consentimento: cookies de análise
+         ficam negados até o visitante aceitar no aviso de cookies do site. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      var gdrConsent = null;
+      try { gdrConsent = localStorage.getItem("gdr_cookie_consent"); } catch (e) {}
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: gdrConsent === "granted" ? "granted" : "denied"
+      });
+      gtag("js", new Date());
+      gtag("config", "G-ERYJ1W69BF", { send_page_view: false });
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ERYJ1W69BF"></script>
   </head>
   <body>
     <div id="root"></div>
