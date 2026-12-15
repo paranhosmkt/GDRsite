@@ -202,7 +202,7 @@ export default function ProfessionalPage() {
   return (
     <main className="pt-28 lg:pt-36 bg-white">
       {/* Perfil */}
-      <section className="max-w-7xl mx-auto px-8 lg:px-12 pb-16 lg:pb-20">
+      <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pb-16 lg:pb-20">
         <nav aria-label="Trilha de navegação" className="mb-8 text-[11px] uppercase tracking-widest text-gdr-dark/50">
           <Link to="/profissionais" className="hover:text-gdr-dark transition-colors">
             Profissionais
@@ -292,7 +292,7 @@ export default function ProfessionalPage() {
       {/* Conteúdos do profissional */}
       {!member.isHonorary && (
         <section aria-labelledby="conteudos-titulo" className="bg-gdr-gray border-y border-gdr-border py-16 lg:py-20">
-          <div className="max-w-7xl mx-auto px-8 lg:px-12">
+          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
             <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="border-l-2 border-gdr-beige pl-6">
                 <h2 id="conteudos-titulo" className="text-lg sm:text-xl font-sans font-light text-gdr-dark">
@@ -382,7 +382,7 @@ export default function ProfessionalPage() {
       {/* Outros profissionais */}
       {others.length > 0 && (
         <section aria-labelledby="outros-titulo" className="py-16 lg:py-20">
-          <div className="max-w-7xl mx-auto px-8 lg:px-12">
+          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
             <div className="mb-8 flex items-end justify-between gap-4">
               <div className="border-l-2 border-gdr-beige pl-6">
                 <h2 id="outros-titulo" className="text-lg sm:text-xl font-sans font-light text-gdr-dark">
