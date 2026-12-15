@@ -15,6 +15,7 @@ import AreaPage from "./pages/AreaPage";
 import OfficePage from "./pages/OfficePage";
 import PortfolioPage from "./pages/PortfolioPage";
 import { OFFICE_ALIASES, OFFICE_PATH } from "./lib/office";
+import { CookieNotice, initClickTracking, trackPageView } from "./lib/analytics";
 import { ArrowLeft, BookOpen, Users, Compass, Home } from "lucide-react";
 
 function checkIsBioRoute(pathname: string, hash: string, search: string): boolean {
@@ -187,6 +188,13 @@ function AppLayout() {
   const isBioPage = checkIsBioRoute(location.pathname, location.hash, location.search) ||
                     checkIsBioRoute(window.location.pathname, window.location.hash, window.location.search);
 
+  // Google Analytics: cliques de WhatsApp/Contato e uma visualização a cada troca de página.
+  useEffect(() => initClickTracking(), []);
+  useEffect(() => {
+    const t = setTimeout(() => trackPageView(location.pathname + location.search), 400);
+    return () => clearTimeout(t);
+  }, [location.pathname, location.search]);
+
   useEffect(() => {
     const norm = (location.pathname || "").toLowerCase().replace(/\/+$/, "");
     if (isBioPage) {
@@ -229,7 +237,12 @@ function AppLayout() {
   }, [location.pathname, location.hash, location.search, isBioPage]);
 
   if (isBioPage) {
-    return <BioPage />;
+    return (
+      <>
+        <BioPage />
+        <CookieNotice />
+      </>
+    );
   }
 
   return (
@@ -284,6 +297,7 @@ function AppLayout() {
       <Footer />
       <WhatsAppButton />
       <FraudAlertModal />
+      <CookieNotice />
     </div>
   );
 }
