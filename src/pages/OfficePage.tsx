@@ -72,7 +72,7 @@ export default function OfficePage() {
           className="absolute inset-0 w-full h-full object-cover grayscale"
         />
         <div className="absolute inset-0 bg-gdr-dark/75 lg:bg-transparent lg:bg-gradient-to-r lg:from-gdr-dark lg:from-30% lg:via-gdr-dark/80 lg:to-gdr-dark/30" aria-hidden="true" />
-        <div className="relative z-10 max-w-7xl mx-auto px-8 lg:px-12">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <nav aria-label="Trilha de navegação" className="mb-8 text-[11px] uppercase tracking-widest text-white/60">
             <Link to="/" className="hover:text-white transition-colors">
               Início
@@ -90,14 +90,14 @@ export default function OfficePage() {
 
       {/* Vídeo do escritório, logo abaixo da capa */}
       <section aria-label="Vídeo do escritório" className="pt-16 lg:pt-24 bg-white">
-        <div className="max-w-7xl mx-auto px-8 lg:px-12">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <OfficeVideo />
         </div>
       </section>
 
       {/* História */}
       <section aria-labelledby="historia" className="py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
           <div className="lg:col-span-4">
             <div className="border-l-2 border-gdr-beige pl-6">
               <h2 id="historia" className="text-2xl sm:text-3xl font-sans font-light text-gdr-dark leading-tight">
@@ -128,7 +128,7 @@ export default function OfficePage() {
 
       {/* Filosofia */}
       <section aria-labelledby="filosofia" className="py-16 lg:py-24 bg-gdr-gray border-y border-gdr-border">
-        <div className="max-w-4xl mx-auto px-8 lg:px-12 text-center">
+        <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
           <span id="filosofia" className="block text-[11px] uppercase tracking-[0.25em] text-gdr-dark/60 font-medium">
             Filosofia
           </span>
@@ -141,7 +141,7 @@ export default function OfficePage() {
 
       {/* Missão, visão e valores */}
       <section aria-labelledby="missao-visao-valores" className="py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-8 lg:px-12">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <h2 id="missao-visao-valores" className="sr-only">
             Missão, visão e valores
           </h2>
@@ -172,7 +172,7 @@ export default function OfficePage() {
 
       {/* Próximos passos */}
       <section className="pb-20 lg:pb-24">
-        <div className="max-w-7xl mx-auto px-8 lg:px-12">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="bg-gdr-dark text-white p-8 lg:p-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <p className="text-lg sm:text-xl font-light max-w-xl leading-snug">
               Conheça as pessoas que fazem o escritório e as áreas em que atuamos.
