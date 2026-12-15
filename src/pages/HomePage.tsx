@@ -27,8 +27,15 @@ interface HomePageProps {
 
 export default function HomePage({ defaultSection }: HomePageProps = {}) {
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
+    // A página inicial não usa "#hero" no endereço: remove e volta ao topo.
+    if (!defaultSection && location.hash.toLowerCase() === "#hero") {
+      navigate(location.pathname + location.search, { replace: true });
+      return;
+    }
+
     const targetSection = defaultSection || (location.hash ? location.hash.replace("#", "") : null);
 
     if (targetSection) {
