@@ -61,13 +61,14 @@ export default function Header({ activeSection }: HeaderProps) {
   ];
 
   // No topo da home o cabeçalho fica sobre o hero escuro: logo e textos em branco.
-  // Páginas que começam com imagem escura: home, O Escritório, Materiais e páginas de cada área e de cada solução do portfólio.
+  // Páginas que começam com imagem escura: home, O Escritório, Materiais, Profissionais e páginas de cada área e de cada solução do portfólio.
   const onDarkHero =
     !isScrolled &&
     !isMobileMenuOpen &&
     (HOME_PATHS.has(location.pathname) ||
       OFFICE_PATHS.has(location.pathname) ||
       isMaterialsPagePath(location.pathname) ||
+      /^\/(profissionais|equipe|advogados)\/?$/.test(location.pathname) ||
       /^\/(areas-de-atuacao|solucoes)\/[^/]+\/?$/.test(location.pathname));
   const currentLogo = logoUrl === HEADER_LOGO && onDarkHero ? HEADER_LOGO_LIGHT : logoUrl;
 
@@ -108,7 +109,7 @@ export default function Header({ activeSection }: HeaderProps) {
             : "bg-transparent py-6 md:py-8"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-8 lg:px-12 flex items-center justify-between font-sans">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between font-sans">
           {/* Logo representation */}
           <div
             className="flex items-center space-x-3 cursor-pointer group"
