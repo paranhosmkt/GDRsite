@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { withBrand } from "../lib/seo";
 import { 
   BookOpen, 
   FileCode, 
@@ -132,7 +133,7 @@ export default function Blog({ targetMaterialId }: BlogProps = {}) {
         setHighlightedMaterialId(match.id);
         
         // Update document title for accurate context
-        document.title = `${match.title} | GDR Advogados`;
+        document.title = withBrand(match.title);
 
         // Switch active category to match this material
         if (match.category) {
