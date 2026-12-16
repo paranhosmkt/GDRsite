@@ -16,6 +16,7 @@ import OfficePage from "./pages/OfficePage";
 import PortfolioPage from "./pages/PortfolioPage";
 import { OFFICE_ALIASES, OFFICE_PATH } from "./lib/office";
 import { CookieNotice, initClickTracking, trackPageView } from "./lib/analytics";
+import { CONTACT_SEO_TITLE, HOME_SEO_TITLE } from "./lib/seo";
 import { ArrowLeft, BookOpen, Users, Compass, Home } from "lucide-react";
 
 function checkIsBioRoute(pathname: string, hash: string, search: string): boolean {
@@ -200,17 +201,17 @@ function AppLayout() {
     if (isBioPage) {
       document.title = "Conheça os materiais do Gouvêa dos Reis Advogados";
     } else if (norm === "/materiais" || norm === "/blog" || norm === "/artigos") {
-      document.title = "Materiais e conhecimento jurídico | GDR Advogados";
+      document.title = "Materiais e conhecimento jurídico | Gouvêa dos Reis";
     } else if (norm === "/atuacao" || norm === "/areas" || norm === "/areas-de-atuacao") {
-      document.title = "Áreas de Atuação | GDR Advogados";
+      document.title = "Áreas de atuação | Gouvêa dos Reis";
     } else if (norm === "/equipe" || norm === "/advogados" || norm === "/profissionais") {
       document.title = "Profissionais | Gouvêa dos Reis Advogados";
     } else if (norm === "/portfolio") {
-      document.title = "Portfólio | GDR Advogados";
+      document.title = "Portfólio | Gouvêa dos Reis";
     } else if (norm === "/contato" || norm === "/fale-conosco") {
-      document.title = "Contato | GDR Advogados";
+      document.title = CONTACT_SEO_TITLE;
     } else if (norm === "" || norm === "/") {
-      document.title = "Gouvêa dos Reis Advogados | Advocacia Empresarial em Florianópolis";
+      document.title = HOME_SEO_TITLE;
     }
     
     const handleScroll = () => {
