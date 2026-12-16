@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { getArticleBySlug, ARTICLES_DATA, ArticleAuthor } from "../data/articlesData";
 import { findMaterialByIdOrSlug } from "../lib/sanity";
+import { articleSeoTitle } from "../lib/seo";
 
 function getYouTubeEmbedUrl(url?: string): string | null {
   if (!url) return null;
@@ -40,7 +41,7 @@ export default function ArticlePage() {
     window.scrollTo(0, 0);
 
     // Dynamic Meta Tags update for Social Media/WhatsApp share preview
-    document.title = `${articleTitle} | GDR Advogados`;
+    document.title = article ? articleSeoTitle(article) : articleTitle;
 
     const setMetaTag = (attr: string, key: string, content: string) => {
       let element = document.querySelector(`meta[${attr}="${key}"]`);
