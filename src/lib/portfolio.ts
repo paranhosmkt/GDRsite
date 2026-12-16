@@ -71,7 +71,7 @@ export function findSector<T extends PortfolioLike>(sectors: T[], slug: string):
 
 export function portfolioSeoTitle(sector: PortfolioLike): string {
   const full = `${sector.name} | Gouvêa dos Reis Advogados`;
-  return full.length <= 70 ? full : `${sector.name} | GDR Advogados`;
+  return full.length <= 70 ? full : `${sector.name} | Gouvêa dos Reis`.length <= 70 ? `${sector.name} | Gouvêa dos Reis` : sector.name;
 }
 
 export function portfolioSeoDescription(sector: PortfolioLike): string {
