@@ -153,13 +153,13 @@ export function areaImageAlt(area: AreaLike): string {
 }
 
 export function areaSeoTitle(area: AreaLike): string {
-  const base = `${areaHeading(area)} em Santa Catarina`;
-  const full = `${base} | Gouvêa dos Reis Advogados`;
-  return full.length <= 70 ? full : `${base} | GDR Advogados`;
+  const base = `${areaHeading(area)} em Florianópolis (SC)`;
+  const full = `${base} | Gouvêa dos Reis`;
+  return full.length <= 70 ? full : base;
 }
 
 export function areaSeoDescription(area: AreaLike): string {
-  const text = `${areaHeading(area)} em Santa Catarina com o Gouvêa dos Reis Advogados. ${area.description || ""}`
+  const text = `${areaHeading(area)} em Florianópolis (SC) com o Gouvêa dos Reis Advogados, desde 1967. ${area.description || ""}`
     .replace(/\s+/g, " ")
     .trim();
   if (text.length <= 158) return text;
