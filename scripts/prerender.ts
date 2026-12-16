@@ -3,6 +3,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { ARTICLES_DATA, getArticleBySlug } from "../src/data/articlesData";
 import { YOUTUBE_VIDEOS } from "../src/data/youtubeVideos";
+import { CONTACT_SEO_DESCRIPTION, CONTACT_SEO_TITLE, articleSeoTitle, withBrand } from "../src/lib/seo";
 import {
   areaContent,
   areaHeading,
@@ -58,8 +59,12 @@ interface MetaData {
   jsonLd?: object[];
   /** HTML estático colocado dentro de #root, lido pelos buscadores antes do React montar. */
   bodyHtml?: string;
-  /** Título completo, sem o sufixo " | GDR Advogados". */
+  /** Título completo, sem o sufixo da marca. */
   rawTitle?: boolean;
+  /** Título só da aba/Google (o og:title continua com `title`). */
+  seoTitle?: string;
+  /** Pede ao Google para não mostrar a página nas buscas. */
+  noindex?: boolean;
 }
 
 function escapeHtml(str: string): string {
@@ -356,7 +361,7 @@ function generateHtmlWithMeta(template: string, meta: MetaData): string {
   const safeUrl = meta.url.trim();
   const safeCanonical = (meta.canonicalUrl || meta.url).trim();
   const safeType = meta.type || "article";
-  const fullTitle = meta.rawTitle ? safeTitle : `${safeTitle} | GDR Advogados`;
+  const fullTitle = meta.seoTitle ? escapeHtml(meta.seoTitle) : meta.rawTitle ? safeTitle : escapeHtml(withBrand(meta.title));
 
   let html = template;
 
@@ -366,7 +371,7 @@ function generateHtmlWithMeta(template: string, meta: MetaData): string {
   // Meta tags to inject or replace
   const ogTags = `
     <!-- Primary SEO & Social Meta (Prerendered for WhatsApp & Crawlers) -->
-    <meta name="title" content="${safeTitle}" />
+    <meta name="title" content="${safeTitle}" />${meta.noindex ? '\n    <meta name="robots" content="noindex, follow" />' : ""}
     <meta name="description" content="${safeDesc}" />
 
     <!-- Open Graph / Facebook / WhatsApp -->
@@ -403,6 +408,7 @@ ${safeType === "article" && isoDate(meta.publishDate) ? `    <meta property="art
   // Remove existing static OG and Twitter meta tags to prevent duplicates
   html = html
     .replace(/<meta\s+name="title"[^>]*>\s*/gi, "")
+    .replace(/<meta\s+name="robots"[^>]*>\s*/gi, "")
     .replace(/<meta\s+name="description"[^>]*>\s*/gi, "")
     .replace(/<meta\s+property="(?:og|article):[^"]+"[^>]*>\s*/gi, "")
     .replace(/<meta\s+name="twitter:[^"]+"[^>]*>\s*/gi, "")
@@ -441,6 +447,7 @@ const materialsListing: { title: string; url: string; label: string }[] = [];
 for (const article of ARTICLES_DATA) {
   const meta: MetaData = {
     title: article.title,
+    seoTitle: articleSeoTitle(article),
     description: article.description || article.lead,
     imageUrl: article.imageUrl,
     url: `https://www.gdr.adv.br/artigo/${article.slug}`,
@@ -570,6 +577,7 @@ if (fs.existsSync(materialsJsonPath)) {
 
       const meta: MetaData = {
         title: item.title,
+        seoTitle: isArticleItem ? articleSeoTitle({ slug: targetSlug, title: item.title }) : undefined,
         description,
         imageUrl: image,
         url: itemUrl,
@@ -687,7 +695,7 @@ for (const member of TEAM) {
     `</main>`;
 
   const html = generateHtmlWithMeta(templateHtml, {
-    title: `${title} | Gouvêa dos Reis Advogados`.length <= 70 ? `${title} | Gouvêa dos Reis Advogados` : `${title} | GDR Advogados`,
+    title: `${title} | Gouvêa dos Reis Advogados`.length <= 70 ? `${title} | Gouvêa dos Reis Advogados` : withBrand(title),
     rawTitle: true,
     description,
     imageUrl: image,
@@ -1000,7 +1008,7 @@ console.log("Prerendered office page.");
 
 // 3. Process top-level pages
 const HOME_URL = "https://www.gdr.adv.br/";
-const staticPages: { route: string; title: string; description: string; canonical?: string }[] = [
+const staticPages: { route: string; title: string; description: string; canonical?: string; seoTitle?: string; noindex?: boolean; bodyHtml?: string }[] = [
   {
     route: "materiais",
     title: "Materiais e conhecimento jurídico",
@@ -1009,7 +1017,7 @@ const staticPages: { route: string; title: string; description: string; canonica
   {
     route: "blog",
     title: "Artigos e Análises Jurídicas",
-    description: "Publicações técnicas, notícias jurídicas e análises sobre o cenário empresarial pelo GDR Advogados.",
+    description: "Publicações técnicas, notícias jurídicas e análises sobre o cenário empresarial pelo Gouvêa dos Reis Advogados.",
     canonical: "https://www.gdr.adv.br/materiais",
   },
   {
@@ -1033,19 +1041,27 @@ const staticPages: { route: string; title: string; description: string; canonica
   {
     route: "contato",
     title: "Contato",
-    description: "Canais de atendimento do Gouvêa dos Reis Advogados em Florianópolis: WhatsApp, telefone e e-mail.",
-    canonical: HOME_URL,
+    seoTitle: CONTACT_SEO_TITLE,
+    description: CONTACT_SEO_DESCRIPTION,
+    bodyHtml:
+      `<main class="max-w-3xl mx-auto px-6 pt-36 pb-16"><h1>Contato</h1>` +
+      `<p>Gouvêa dos Reis Advogados — Avenida Rio Branco, 691, 3º andar, Centro Executivo Atlantis, Centro, Florianópolis (SC), 88015-203.</p>` +
+      `<ul><li>WhatsApp e telefone: <a href="https://wa.me/554832229696">(48) 3222-9696</a></li>` +
+      `<li>E-mail: <a href="mailto:secretaria@gdr.adv.br">secretaria@gdr.adv.br</a></li>` +
+      `<li>Atendimento: segunda a sexta, das 8h às 12h e das 13h30 às 18h.</li></ul></main>`,
   },
   {
     route: "link",
     title: "Links Oficiais e Atendimento",
     description: "Canais rápidos de atendimento, WhatsApp e materiais do Gouvêa dos Reis Advogados.",
+    noindex: true,
   },
   {
     route: "bio",
     title: "Links Oficiais e Atendimento",
     description: "Canais rápidos de atendimento, WhatsApp e materiais do Gouvêa dos Reis Advogados.",
     canonical: "https://www.gdr.adv.br/link",
+    noindex: true,
   },
 ];
 
@@ -1057,6 +1073,9 @@ for (const page of staticPages) {
     url: `https://www.gdr.adv.br/${page.route}`,
     canonicalUrl: page.canonical,
     type: "website",
+    seoTitle: page.seoTitle,
+    noindex: page.noindex,
+    bodyHtml: page.bodyHtml,
   };
   if (page.route === "materiais") {
     const listUrl = `${SITE_URL}/materiais`;
@@ -1103,6 +1122,7 @@ const sitemapEntries: {
   { loc: "https://www.gdr.adv.br/materiais", lastmod: today, priority: "0.8" },
   { loc: "https://www.gdr.adv.br/profissionais", lastmod: today, priority: "0.8" },
   { loc: officeUrl, lastmod: today, priority: "0.8" },
+  { loc: "https://www.gdr.adv.br/contato", lastmod: today, priority: "0.6" },
   ...sitemapProfessionalUrls.map((loc) => ({ loc, lastmod: today, priority: "0.7" })),
   ...sitemapAreaUrls.map((loc) => ({ loc, lastmod: today, priority: "0.8" })),
   ...sitemapPortfolioUrls.map((loc) => ({ loc, lastmod: today, priority: "0.7" })),
