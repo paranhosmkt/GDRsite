@@ -121,7 +121,7 @@ export default function ProfessionalPage() {
     const role = cleanRole(member.role);
     const honorary = member.isHonorary || member.category === "founder";
     const base = truncate(role ? `${member.name} – ${role}` : member.name, 58);
-    const title = `${base} | Gouvêa dos Reis Advogados`.length <= 70 ? `${base} | Gouvêa dos Reis Advogados` : `${base} | GDR Advogados`;
+    const title = `${base} | Gouvêa dos Reis Advogados`.length <= 70 ? `${base} | Gouvêa dos Reis Advogados` : `${base} | Gouvêa dos Reis`;
     const description = truncate(
       honorary
         ? `${member.name}, sócio fundador do Gouvêa dos Reis Advogados em Florianópolis/SC. ${member.bio || ""}`
