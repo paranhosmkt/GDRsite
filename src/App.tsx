@@ -15,7 +15,7 @@ import AreaPage from "./pages/AreaPage";
 import OfficePage from "./pages/OfficePage";
 import PortfolioPage from "./pages/PortfolioPage";
 import { OFFICE_ALIASES, OFFICE_PATH } from "./lib/office";
-import { CookieNotice, initClickTracking, trackPageView } from "./lib/analytics";
+import { CookieNotice, initClickTracking, trackEntryPageView } from "./lib/analytics";
 import { CONTACT_SEO_TITLE, HOME_SEO_TITLE } from "./lib/seo";
 import { ArrowLeft, BookOpen, Users, Compass, Home } from "lucide-react";
 
@@ -189,10 +189,10 @@ function AppLayout() {
   const isBioPage = checkIsBioRoute(location.pathname, location.hash, location.search) ||
                     checkIsBioRoute(window.location.pathname, window.location.hash, window.location.search);
 
-  // Google Analytics: cliques de WhatsApp/Contato e uma visualização a cada troca de página.
+  // Google Analytics: cliques de WhatsApp/Contato e a visualização da página de entrada.
   useEffect(() => initClickTracking(), []);
   useEffect(() => {
-    const t = setTimeout(() => trackPageView(location.pathname + location.search), 400);
+    const t = setTimeout(() => trackEntryPageView(location.pathname + location.search), 400);
     return () => clearTimeout(t);
   }, [location.pathname, location.search]);
 
