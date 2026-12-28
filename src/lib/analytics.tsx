@@ -1,7 +1,7 @@
 // Google Analytics 4 (G-ERYJ1W69BF) com modo de consentimento.
 // A tag é carregada no index.html com os cookies de análise negados por padrão;
 // o aviso abaixo grava a escolha do visitante e libera (ou não) os cookies.
-// Eventos enviados: page_view (a cada troca de página), generate_lead (newsletter),
+// Eventos enviados: page_view (só na página de entrada), generate_lead (newsletter),
 // whatsapp_click (botões de WhatsApp) e contact_click (botões "Contato").
 import React, { useEffect, useState } from "react";
 
@@ -35,7 +35,13 @@ export function trackEvent(name: string, params: Record<string, unknown> = {}) {
   gtag("event", name, params);
 }
 
-export function trackPageView(path: string) {
+// Conta só a página de entrada. As trocas de página seguintes já são contadas pela
+// "métrica otimizada" do GA4 (mudanças no histórico do navegador); enviar de novo contava em dobro.
+let entryPageSent = false;
+
+export function trackEntryPageView(path: string) {
+  if (entryPageSent) return;
+  entryPageSent = true;
   gtag("event", "page_view", {
     page_location: window.location.origin + path,
     page_path: path,

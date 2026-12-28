@@ -572,7 +572,7 @@ export default function ArticlePage() {
           </Link>
 
           <a
-            href={`https://wa.me/5547996320088?text=${whatsappConsultation}`}
+            href={`https://wa.me/554832229696?text=${whatsappConsultation}`}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-gdr-dark hover:bg-gdr-beige hover:text-gdr-dark text-white border border-gdr-dark px-6 py-3 text-xs uppercase font-semibold tracking-wider transition-colors duration-300 shadow-sm"
